@@ -1,0 +1,15 @@
+# Ignorar secretos, entornos y archivos del sistema
+.env
+*.env
+*.sql
+*.log
+.DS_Store
+Thumbs.db
+vendor/
+node_modules/
+.idea/
+.vscode/
+*.pem
+*.key
+credentials*.json
+service-account*.json

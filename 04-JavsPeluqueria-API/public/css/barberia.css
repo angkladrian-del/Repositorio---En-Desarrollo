@@ -1,0 +1,36 @@
+/* Reset de márgenes y relleno del elemento raíz y cuerpo del marco */
+html, body {
+    margin: 0;                /* Elimina márgenes externos por defecto del navegador */
+    padding: 0;               /* Elimina rellenos internos por defecto del navegador */
+    background: transparent;  /* Mantiene el fondo transparente para acoplarse al contenedor */
+    width: 100%;              /* Ocupa el 100% del ancho del marco */
+    height: 100%;             /* Ocupa el 100% del alto del marco */
+    overflow: hidden;         /* Oculta barras de desplazamiento innecesarias */
+    box-sizing: border-box;   /* Incluye bordes y rellenos en el cálculo de dimensiones */
+    font-family: inherit;     /* Hereda la tipografía configurada en la aplicación */
+}
+
+/* Alineación interna del contenedor principal del cuerpo */
+body {
+    display: flex;            /* Activa el modelo de caja flexible */
+    flex-direction: row;      /* Organiza los elementos de forma horizontal */
+    align-items: center;      /* Centra los elementos verticalmente */
+    padding: 1.25rem 1.45rem; /* Relleno interno idéntico al de las tarjetas nativas */
+}
+
+/* Despliegue del panel de sub-servicios al pasar el mouse por la superficie del marco */
+body:hover .sub-services-panel {
+    max-width: 100% !important;           /* Expande el ancho máximo al 100% */
+    width: 100% !important;               /* Fuerza el ancho al 100% disponible */
+    opacity: 1 !important;                /* Muestra el panel con opacidad total */
+    visibility: visible !important;       /* Hace visible el elemento en el diseño */
+    margin-left: 1rem !important;         /* Aplica margen izquierdo de separación */
+    padding-left: 1rem !important;        /* Aplica relleno izquierdo de separación */
+    border-left-color: var(--border-color) !important; /* Muestra la línea divisoria izquierda */
+    pointer-events: auto !important;      /* Activa los eventos de puntero e interacción */
+}
+
+/* Ocultar sugerencia de hover al interactuar con el marco */
+body:hover .card-hover-hint {
+    opacity: 0 !important;                /* Oculta la pista de ayuda para el usuario */
+}

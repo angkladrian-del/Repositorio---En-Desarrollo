@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!-- Define que el documento utiliza el estándar HTML5 -->
+<html lang="es-MX">
+<!-- Elemento raíz de la página configurado en español de México -->
+
+<head>
+    <!-- Codificación de caracteres universales UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configuración para diseño responsivo en celulares, tablets y PC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que se muestra en la pestaña del navegador -->
+    <title>JavsBarber - Peluquería & Barbería</title>
+    <!-- Descripción corta para posicionamiento en motores de búsqueda (SEO) -->
+    <meta name="description" content="Servicios profesionales de peluquería, corte de cabello y barbería clásica en México.">
+    <!-- Enlace a la hoja de estilos externa CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Encabezado fijo superior con logotipo y conmutador de tema -->
+    <header>
+        <div class="container header-content">
+            <!-- Marca principal clicable para regresar al inicio con desplazamiento suave -->
+            <div class="brand" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="brand-icon">✂️</div>
+                <h1 class="brand-title">JavsBarber</h1>
+            </div>
+
+            <!-- Acciones del encabezado -->
+            <div class="header-actions">
+                <!-- Botón manual para cambiar entre Modo Claro y Modo Oscuro -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema de color">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Modo Oscuro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor principal que aloja el catálogo y la barra publicitaria derecha -->
+    <div class="container main-layout">
+        
+        <!-- Sección principal del catálogo de servicios -->
+        <main class="catalog-section">
+            <!-- Banner de presentación (Hero) con logo y descripción -->
+            <section class="hero-section">
+                <div class="logo-container">
+                    <!-- Logotipo oficial de la barbería -->
+                    <img src="pictures/logo.png" alt="Logo de JavsBarber Peluquería y Barbería" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <!-- Respaldo con icono si la imagen no carga -->
+                    <div class="logo-placeholder" style="display: none;">💈</div>
+                </div>
+                <span class="hero-tag">Estilo & Barbería Tradicional</span>
+                <h2 class="hero-title">Fusión de Peluquería & Barbería</h2>
+                <p class="hero-subtitle">
+                    Pasa el mouse sobre una categoría y usa la barra inferior o rueda para desplazarte horizontalmente por todos los sub-iconos.
+                </p>
+            </section>
+
+            <!-- Barra de control para conmutar entre vista de cuadrícula y lista -->
+            <div class="view-control-bar">
+                <div class="view-title">Categorías de Servicio</div>
+                <div class="view-toggle-buttons">
+                    <button class="view-btn active" id="btn-grid" onclick="switchView('grid')">
+                        ⊞ Cuadrícula
+                    </button>
+                    <button class="view-btn" id="btn-list" onclick="switchView('list')">
+                        ☰ Lista
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grilla interactiva de categorías de servicios -->
+            <div class="services-container grid-view" id="services-container">
+                
+                <!-- Categoría 1: Cortes de Cabello -->
+                <article class="service-card card-cortes">
+                    <div class="card-main-content">
+                        <div class="card-icon-box">✂️</div>
+                        <div class="card-info">
+                            <h3 class="card-category-title">Cortes de Cabello</h3>
+                            <span class="card-hover-hint">Pasa el mouse ➔</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel horizontal con despliegue de sub-servicios -->
+                    <div class="sub-services-panel">
+                        <div class="sub-service-tile" onclick="openBookingModal('Casquete Clásico', 180)">
+                            <div class="sub-tile-icon-box">✂️</div>
+                            <span class="sub-tile-name">Casquete Clásico</span>
+                            <span class="sub-tile-price">$180</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Skin Fade', 250)">
+                            <div class="sub-tile-icon-box">💈</div>
+                            <span class="sub-tile-name">Skin Fade</span>
+                            <span class="sub-tile-price">$250</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Mullet Moderno', 260)">
+                            <div class="sub-tile-icon-box">💇‍♂️</div>
+                            <span class="sub-tile-name">Mullet Moderno</span>
+                            <span class="sub-tile-price">$260</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Corte Infantil', 160)">
+                            <div class="sub-tile-icon-box">👦</div>
+                            <span class="sub-tile-name">Corte Infantil</span>
+                            <span class="sub-tile-price">$160</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Corte a Tijera', 220)">
+                            <div class="sub-tile-icon-box">✂️</div>
+                            <span class="sub-tile-name">Corte Tijera</span>
+                            <span class="sub-tile-price">$220</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Buzz Cut / Rapado', 140)">
+                            <div class="sub-tile-icon-box">⚡</div>
+                            <span class="sub-tile-name">Buzz Cut</span>
+                            <span class="sub-tile-price">$140</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Corte Ejecutivo', 240)">
+                            <div class="sub-tile-icon-box">👔</div>
+                            <span class="sub-tile-name">Corte Ejecutivo</span>
+                            <span class="sub-tile-price">$240</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Categoría 2: Barbería Tradicional -->
+                <article class="service-card card-barberia">
+                    <div class="card-main-content">
+                        <div class="card-icon-box">🪒</div>
+                        <div class="card-info">
+                            <h3 class="card-category-title">Barbería Tradicional</h3>
+                            <span class="card-hover-hint">Pasa el mouse ➔</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-services-panel">
+                        <div class="sub-service-tile" onclick="openBookingModal('Barba a Navaja', 200)">
+                            <div class="sub-tile-icon-box">🪒</div>
+                            <span class="sub-tile-name">Barba Navaja</span>
+                            <span class="sub-tile-price">$200</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Toalla Caliente', 150)">
+                            <div class="sub-tile-icon-box">🧴</div>
+                            <span class="sub-tile-name">Toalla Caliente</span>
+                            <span class="sub-tile-price">$150</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Delineado Exprés', 120)">
+                            <div class="sub-tile-icon-box">✨</div>
+                            <span class="sub-tile-name">Delineado Exprés</span>
+                            <span class="sub-tile-price">$120</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Pigmentación Barba', 220)">
+                            <div class="sub-tile-icon-box">🧔</div>
+                            <span class="sub-tile-name">Pigmentación</span>
+                            <span class="sub-tile-price">$220</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Bálsamo Hidratante', 130)">
+                            <div class="sub-tile-icon-box">💧</div>
+                            <span class="sub-tile-name">Bálsamo Barba</span>
+                            <span class="sub-tile-price">$130</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Afeitado Cabeza', 210)">
+                            <div class="sub-tile-icon-box">🪒</div>
+                            <span class="sub-tile-name">Afeitado Cabeza</span>
+                            <span class="sub-tile-price">$210</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Categoría 3: Tratamientos & Estilismo -->
+                <article class="service-card card-estilismo">
+                    <div class="card-main-content">
+                        <div class="card-icon-box">🧴</div>
+                        <div class="card-info">
+                            <h3 class="card-category-title">Tratamientos & Estilismo</h3>
+                            <span class="card-hover-hint">Pasa el mouse ➔</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-services-panel">
+                        <div class="sub-service-tile" onclick="openBookingModal('Masaje Capilar', 190)">
+                            <div class="sub-tile-icon-box">💆‍♂️</div>
+                            <span class="sub-tile-name">Masaje Capilar</span>
+                            <span class="sub-tile-price">$190</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Mascarilla Negra', 140)">
+                            <div class="sub-tile-icon-box">🖤</div>
+                            <span class="sub-tile-name">Mascarilla Negra</span>
+                            <span class="sub-tile-price">$140</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Matizado Canas', 280)">
+                            <div class="sub-tile-icon-box">🧪</div>
+                            <span class="sub-tile-name">Matizado Canas</span>
+                            <span class="sub-tile-price">$280</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Exfoliación Facial', 210)">
+                            <div class="sub-tile-icon-box">💧</div>
+                            <span class="sub-tile-name">Exfoliación</span>
+                            <span class="sub-tile-price">$210</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Tratamiento Keratina', 380)">
+                            <div class="sub-tile-icon-box">✨</div>
+                            <span class="sub-tile-name">Keratina Capilar</span>
+                            <span class="sub-tile-price">$380</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Anti Caspa Express', 170)">
+                            <div class="sub-tile-icon-box">🌿</div>
+                            <span class="sub-tile-name">Anti-Caspa</span>
+                            <span class="sub-tile-price">$170</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Categoría 4: Paquetes VIP -->
+                <article class="service-card card-vip">
+                    <div class="card-main-content">
+                        <div class="card-icon-box">👑</div>
+                        <div class="card-info">
+                            <h3 class="card-category-title">Paquetes VIP</h3>
+                            <span class="card-hover-hint">Pasa el mouse ➔</span>
+                        </div>
+                    </div>
+
+                    <div class="sub-services-panel">
+                        <div class="sub-service-tile" onclick="openBookingModal('Combo Corte + Barba', 350)">
+                            <div class="sub-tile-icon-box">💈</div>
+                            <span class="sub-tile-name">Corte + Barba</span>
+                            <span class="sub-tile-price">$350</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('VIP Completo', 480)">
+                            <div class="sub-tile-icon-box">👑</div>
+                            <span class="sub-tile-name">VIP Completo</span>
+                            <span class="sub-tile-price">$480</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Combo Padre e Hijo', 320)">
+                            <div class="sub-tile-icon-box">👥</div>
+                            <span class="sub-tile-name">Padre e Hijo</span>
+                            <span class="sub-tile-price">$320</span>
+                        </div>
+
+                        <div class="sub-service-tile" onclick="openBookingModal('Paquete Novio / Evento', 600)">
+                            <div class="sub-tile-icon-box">🥂</div>
+                            <span class="sub-tile-name">Paquete Novio</span>
+                            <span class="sub-tile-price">$600</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Columna independiente de publicidad separada al borde derecho exterior -->
+        <aside class="ads-sidebar">
+            <div class="ad-banner-slot">
+                <div class="ad-banner-header">
+                    <span class="ad-banner-label">PUBLICIDAD</span>
+                    <span class="ad-info-icon">ℹ️</span>
+                </div>
+                <div class="ad-banner-content">
+                    <span class="ad-dimensions">300 x 600</span>
+                    <p class="ad-text">Zona Reservada de Publicidad</p>
+                    <span class="ad-code-hint">&lt;-- Tu código de anuncios o banner aquí --&gt;</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Ventana flotante (Modal) para reservar citas -->
+    <div class="modal-backdrop" id="booking-modal">
+        <div class="modal-card">
+            <!-- Encabezado del modal -->
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-service-name">Agendar Cita</h3>
+                <!-- Botón para cerrar la ventana modal -->
+                <button class="modal-close-btn" onclick="closeBookingModal()">&times;</button>
+            </div>
+            
+            <!-- Formulario de captura de datos -->
+            <form id="booking-form" onsubmit="handleFormSubmit(event)">
+                <div class="modal-body">
+                    <!-- Selección de especialista -->
+                    <div class="form-group">
+                        <label for="barber-select">Selecciona a tu Barbero o Estilista</label>
+                        <select id="barber-select" class="form-select" required>
+                            <option value="Javs">Javs (Barbero Master & Fundador)</option>
+                            <option value="Carlos">Carlos (Especialista en Fades & Diseños)</option>
+                            <option value="Ana">Ana (Estilista & Colorista Senior)</option>
+                        </select>
+                    </div>
+
+                    <!-- Selección de fecha -->
+                    <div class="form-group">
+                        <label for="appointment-date">Fecha de la Cita</label>
+                        <input type="date" id="appointment-date" class="form-input" required>
+                    </div>
+
+                    <!-- Selección de horarios -->
+                    <div class="form-group">
+                        <label>Horario Disponible</label>
+                        <div class="time-chips" id="time-chips">
+                            <div class="time-chip selected" onclick="selectTimeChip(this)">10:00 AM</div>
+                            <div class="time-chip" onclick="selectTimeChip(this)">11:30 AM</div>
+                            <div class="time-chip" onclick="selectTimeChip(this)">02:00 PM</div>
+                            <div class="time-chip" onclick="selectTimeChip(this)">04:30 PM</div>
+                            <div class="time-chip" onclick="selectTimeChip(this)">06:00 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Nombre del cliente -->
+                    <div class="form-group">
+                        <label for="client-name">Tu Nombre Completo</label>
+                        <input type="text" id="client-name" class="form-input" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                </div>
+
+                <!-- Botones de acción del formulario -->
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeBookingModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">✓ Confirmar Cita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor dinámico de avisos toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Pie de página ubicado en el fondo absoluto del documento -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 JavsBarber - Peluquería & Barbería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica de Javascript para la interactividad de la página -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

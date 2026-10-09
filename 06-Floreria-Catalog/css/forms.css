@@ -1,0 +1,563 @@
+/* ==========================================================================
+   ESTILOS DE FORMULARIO EMPRESARIAL - FLORERÍA
+   ========================================================================== */
+
+/* Formulario Multi-Columna (Grid Layouts) */
+.form-grid-2col {
+    display: grid; /* Layout de rejilla para 2 columnas. */
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual ancho. */
+    gap: 16px; /* Espaciado interno de 16px entre campos. */
+}
+
+.form-grid-3col {
+    display: grid; /* Layout de rejilla para 3 columnas. */
+    grid-template-columns: 1fr 1fr 1fr; /* Tres columnas de igual ancho. */
+    gap: 16px; /* Espaciado interno entre campos. */
+}
+
+@media (max-width: 768px) {
+    .form-grid-2col,
+    .form-grid-3col {
+        grid-template-columns: 1fr; /* Columna única en dispositivos móviles. */
+    }
+}
+
+/* Ocupar ambas columnas cuando sea necesario */
+.span-full {
+    grid-column: 1 / -1; /* Ocupa desde el inicio al final del grid. */
+}
+
+/* Grupos de entrada */
+.input-group {
+    margin-bottom: 14px; /* Margen inferior entre grupos de formulario. */
+}
+
+.input-group label,
+label {
+    display: block; /* Muestra la etiqueta en su propia línea. */
+    font-size: 12px; /* Tamaño pequeño de etiqueta. */
+    font-weight: 600; /* Seminegrita. */
+    margin-bottom: 6px; /* Espacio inferior respecto al input. */
+    color: var(--color-texto-suave); /* Texto atenuado. */
+    text-transform: uppercase; /* Convertir a mayúsculas. */
+    letter-spacing: 0.5px; /* Espaciado entre caracteres. */
+}
+
+/* Campos de Entrada (Input, Select, Textarea) */
+.input-group input,
+.input-group select,
+.input-group textarea,
+input[type="text"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%; /* Ancho completo al 100%. */
+    padding: 9px 12px; /* Relleno interno de entrada. */
+    border-radius: 6px; /* Esquinas redondeadas. */
+    border: 1px solid var(--color-borde); /* Borde fino del sistema. */
+    background-color: var(--fondo-principal); /* Fondo del campo. */
+    color: var(--color-texto); /* Color del texto que escribe el usuario. */
+    font-size: 13px; /* Tamaño de fuente de entrada. */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Transición suave de enfoque. */
+}
+
+/* Foco e interacción */
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    outline: none; /* Remueve el contorno azul nativo. */
+    border-color: var(--accent); /* Cambia el borde al color acentuado. */
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2); /* Resplandor/aura de enfoque. */
+}
+
+/* Campos deshabilitados */
+input:disabled,
+input[readonly] {
+    background-color: var(--fondo-hover); /* Fondo deshabilitado atenuado. */
+    color: var(--color-texto-suave); /* Texto deshabilitado. */
+    cursor: not-allowed; /* Puntero de prohibición/no permitido. */
+    opacity: 0.7; /* Opacidad reducida. */
+}
+
+/* Fieldset estilizados en paneles */
+fieldset {
+    border: 1px solid var(--color-borde); /* Borde perimetral fino. */
+    border-radius: 8px; /* Esquinas redondeadas. */
+    padding: 16px; /* Relleno interno del grupo. */
+    margin-bottom: 18px; /* Margen inferior. */
+    background-color: transparent; /* Fondo transparente. */
+}
+
+legend {
+    font-weight: 700; /* Texto en negrita. */
+    font-size: 12px; /* Tamaño pequeño. */
+    color: var(--accent); /* Texto en color acentuado. */
+    padding: 0 8px; /* Relleno a los lados del texto. */
+    text-transform: uppercase; /* Mayúsculas. */
+    letter-spacing: 0.5px; /* Espaciado entre letras. */
+}
+
+/* Barra de Botones del Formulario */
+.form-actions {
+    display: flex; /* Layout flexible horizontal. */
+    gap: 12px; /* Espaciado entre botones. */
+    margin-top: 20px; /* Margen superior. */
+}
+
+.btn-form {
+    padding: 10px 18px; /* Relleno del botón de formulario. */
+    border-radius: 6px; /* Esquinas redondeadas. */
+    border: none; /* Sin borde. */
+    background-color: var(--accent); /* Color de fondo acentuado. */
+    color: var(--color-texto-boton); /* Color blanco de texto. */
+    font-size: 14px; /* Tamaño de letra. */
+    font-weight: 700; /* Negrita. */
+    cursor: pointer; /* Cursor de puntero. */
+    transition: background-color 0.2s ease; /* Transición suave de hover. */
+}
+
+.btn-form:hover {
+    background-color: var(--accent-dark); /* Fondo acentuado oscuro al enfocar. */
+}
+
+/* Texto de ayuda */
+small,
+.nota {
+    font-size: 11px; /* Tamaño pequeño. */
+    color: var(--color-texto-suave); /* Color de texto secundario. */
+    margin-top: 4px; /* Margen superior. */
+    display: block; /* Muestra como bloque. */
+}
+
+/* ==========================================================================
+   ESTILOS DE PESTAÑAS (TABS), DRAG & DROP Y TOGGLE - EDICIÓN DE REGISTRO
+   ========================================================================== */
+
+/* Panel de Edición flexible con altura máxima de scroll */
+.panel-edicion {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 680px;
+    box-sizing: border-box;
+}
+
+/* Cabecera de Pestañas (Tab Navigation Header) */
+.tabs-header {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--color-borde);
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-texto-suave);
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tab-btn:hover {
+    color: var(--color-texto);
+    background-color: var(--fondo-hover);
+    border-radius: 6px 6px 0 0;
+}
+
+.tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+}
+
+/* Formulario con contenedor de pestañas scrollable */
+.form-tabs-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.tabs-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+    margin-bottom: 10px;
+}
+
+/* Personalización del Scrollbar interno */
+.tabs-body::-webkit-scrollbar {
+    width: 5px;
+}
+.tabs-body::-webkit-scrollbar-track {
+    background: var(--fondo-principal);
+    border-radius: 4px;
+}
+.tabs-body::-webkit-scrollbar-thumb {
+    background: var(--color-borde);
+    border-radius: 4px;
+}
+.tabs-body::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Paneles de Pestañas Animados */
+.tab-pane {
+    display: none;
+    animation: fadeInTab 0.25s ease-in-out;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeInTab {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botones de Acción Fijos (Sticky Bottom Actions) */
+.form-actions-sticky {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--fondo-sidebar);
+    padding-top: 12px;
+    padding-bottom: 4px;
+    border-top: 1px solid var(--color-borde);
+    z-index: 10;
+    margin-top: auto;
+}
+
+/* Zona de Arrastre de Archivos (Drag & Drop Cuadrado) */
+.dropzone-square {
+    position: relative;
+    border: 2px dashed var(--color-borde);
+    border-radius: 8px;
+    background-color: var(--fondo-principal);
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+}
+
+.dropzone-square:hover,
+.dropzone-square.drag-over {
+    border-color: var(--accent);
+    background-color: var(--fondo-hover);
+}
+
+.dropzone-file {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dropzone-content {
+    pointer-events: none;
+}
+
+.dropzone-icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.dropzone-text {
+    font-size: 12px;
+    color: var(--color-texto);
+}
+
+.dropzone-text strong {
+    color: var(--accent);
+}
+
+/* Selector Toggle Switch (Pet-Friendly) */
+.toggle-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    margin-top: 6px;
+}
+
+.toggle-control input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 44px;
+    height: 22px;
+    background-color: var(--color-borde);
+    border-radius: 20px;
+    transition: background-color 0.25s ease;
+    flex-shrink: 0;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.toggle-control input:checked + .toggle-slider {
+    background-color: var(--accent);
+}
+
+.toggle-control input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+}
+
+.toggle-label {
+    font-size: 13px;
+    color: var(--color-texto);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   LAYOUT Y TARJETA DE IMAGEN DROPZONE PARA ALTA DE INVENTARIO
+   ========================================================================== */
+
+/* Layout Dividido para Alta de Inventario (70% / 30%) */
+.dashboard-split-add {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-split-add {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Columna Derecha Flexible para emparejar bordes inferiores */
+.panel-columna-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: 100%;
+}
+
+.panel-box-flex {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.panel-box-flex .input-group-flex {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.panel-box-flex textarea {
+    flex: 1;
+    min-height: 80px;
+    height: 100%;
+    resize: none;
+}
+
+/* Tarjeta de Imagen de Referencia */
+.panel-imagen-referencia {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor Dropzone Grande de Alta */
+.dropzone-large {
+    position: relative;
+    border: 2px dashed var(--color-borde);
+    border-radius: 10px;
+    background-color: var(--fondo-principal);
+    min-height: 220px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    padding: 20px;
+}
+
+.dropzone-large:hover,
+.dropzone-large.drag-over {
+    border-color: var(--accent);
+    background-color: var(--fondo-hover);
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+}
+
+.dropzone-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Contenido en Estado Vacío */
+.dropzone-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.dropzone-placeholder.hidden {
+    display: none;
+}
+
+.dropzone-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--fondo-hover);
+    border: 1px solid var(--color-borde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transition: transform 0.2s ease;
+}
+
+.dropzone-large:hover .dropzone-icon-circle {
+    transform: scale(1.1);
+}
+
+.dropzone-instruction {
+    font-size: 13px;
+    color: var(--color-texto);
+    line-height: 1.4;
+    max-width: 220px;
+}
+
+.dropzone-instruction strong {
+    color: var(--accent);
+}
+
+.dropzone-subtext {
+    font-size: 11px;
+    color: var(--color-texto-suave);
+}
+
+/* Previsualización de Imagen */
+.dropzone-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--fondo-sidebar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropzone-preview.hidden {
+    display: none;
+}
+
+.dropzone-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Botón Flotante para Quitar Imagen */
+.btn-remove-img {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #FFFFFF;
+    border: 1px solid var(--color-borde);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.btn-remove-img:hover {
+    background-color: var(--danger-text);
+    transform: scale(1.1);
+}
+
+/* Capa informativa en hover de la previsualización */
+.preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.dropzone-large:hover .dropzone-preview:not(.hidden) .preview-overlay {
+    opacity: 1;
+}
+
+
