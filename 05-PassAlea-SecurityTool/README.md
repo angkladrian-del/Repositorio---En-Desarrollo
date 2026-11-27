@@ -1,5 +1,7 @@
 # 🔐 Pass_Alea — Generador Criptográfico de Contraseñas
 
+> **🔐 [Abrir Herramienta Funcional en Vivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/05-PassAlea-SecurityTool/)** *(También disponible localmente en [./index.html](./index.html))*
+
 Aplicación web interactiva desarrollada con **JavaScript Vanilla ES6+**, **HTML5 Semántico** y **CSS3 Moderno** para la generación de contraseñas de alta entropía y aleatoriedad criptográfica en el navegador.
 
 ---

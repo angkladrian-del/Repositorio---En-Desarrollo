@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dan&amp;Mon Enterprise — Tour HTML Interactivo (Portafolio)</title>
-    <meta name="description" content="Recorrido interactivo sin backend por la arquitectura y módulos de Dan&amp;Mon Enterprise: Catálogo, Checkout QR, Dashboard KPI, Kardex y Seguridad.">
+    <title>Dan&amp;Mon Enterprise — Tour ERP &amp; E-Commerce Interactivo | Angel Sifuentes</title>
+    <meta name="description" content="Tour interactivo de 8 pasos por Dan&amp;Mon Enterprise: Dashboard KPI, Inventario con Alta por Departamento, Kardex transaccional, Notas de Venta con devolución atómica, Checkout QR y Seguridad Auto-Failover.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -19,9 +19,9 @@
         <div class="recruiter-left">
             <a href="../../index.html" class="back-hub-btn">
                 <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>
-                <span>Volver al Portafolio</span>
+                <span>Portafolio · Angel Sifuentes</span>
             </a>
-            <span class="tour-badge">🛡️ Demo HTML Sandbox (Datos Ficticios · Cero BD Real)</span>
+            <span class="tour-badge">🛡️ Sandbox ERP Completo (Datos Ficticios · Cero BD Real)</span>
         </div>
 
         <div class="recruiter-controls">
@@ -43,7 +43,7 @@
             </button>
 
             <button type="button" class="btn-tour-toggle" id="btn-toggle-tour">
-                🧭 Tour Guiado (6 pasos)
+                🧭 Tour Guiado (8 pasos)
             </button>
         </div>
     </header>
@@ -51,9 +51,9 @@
     <!-- BANNER DE TOUR GUIADO -->
     <section class="guided-tour-banner" id="guided-tour-banner">
         <div class="tour-step-info">
-            <span class="tour-step-pill" id="tour-step-pill">Paso 1 de 6</span>
-            <h3 id="tour-step-title">Vitrina Pública, Catálogo Multidepartamental y ChronoSkin</h3>
-            <p id="tour-step-desc">Explora las líneas de negocio (Papelería, Juguetes, Helados) con búsqueda instantánea, modo reordenamiento Admin y temas ambientales estacionales.</p>
+            <span class="tour-step-pill" id="tour-step-pill">Paso 1 de 8</span>
+            <h3 id="tour-step-title">Dashboard Ejecutivo ERP y Business Intelligence</h3>
+            <p id="tour-step-desc">Comenzamos en el corazón administrativo: métricas de stock, semáforo de salud y gráficas Chart.js que reaccionan en tiempo real ante altas, ventas y cancelaciones.</p>
         </div>
         <div class="tour-step-actions">
             <div class="tour-dots" id="tour-dots"></div>
@@ -74,13 +74,13 @@
                     <div class="dym-logo-dot">D&amp;M</div>
                     <div>
                         <div style="line-height:1;">Dan&amp;Mon</div>
-                        <div style="font-size:10.5px;font-weight:500;color:#94a3b8;">Enterprise Showcase</div>
+                        <div style="font-size:10.5px;font-weight:500;color:#94a3b8;">ERP &amp; E-Commerce Showcase</div>
                     </div>
                 </div>
 
                 <div class="header-search-demo">
                     <i data-lucide="search"></i>
-                    <input type="search" id="global-search" placeholder="Buscar en catálogo demo (cuaderno, paleta, lego)...">
+                    <input type="search" id="global-search" placeholder="Buscar en catálogo demo (cuaderno, paleta, bloques)...">
                 </div>
 
                 <div class="dym-header-actions">
@@ -102,17 +102,8 @@
             <div class="app-body">
                 <!-- Sidebar Fija (Escritorio) -->
                 <aside class="sidebar-demo" id="sidebar-demo">
-                    <div class="sidebar-section-label">Tienda Pública</div>
-                    <button type="button" class="nav-item active" data-view="catalogo">
-                        <span class="nav-item-left"><i data-lucide="store" style="width:16px;height:16px;"></i> Vitrina &amp; Catálogo</span>
-                    </button>
-                    <button type="button" class="nav-item" data-view="checkout">
-                        <span class="nav-item-left"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Carrito &amp; Checkout</span>
-                        <span class="nav-tag">QR/PIN</span>
-                    </button>
-
-                    <div class="sidebar-section-label" id="admin-nav-label">Panel ERP (RBAC Admin)</div>
-                    <button type="button" class="nav-item admin-only-nav" data-view="dashboard">
+                    <div class="sidebar-section-label">Panel ERP (RBAC Admin)</div>
+                    <button type="button" class="nav-item active admin-only-nav" data-view="dashboard">
                         <span class="nav-item-left"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> Dashboard KPI</span>
                         <span class="nav-tag">Admin</span>
                     </button>
@@ -120,31 +111,219 @@
                         <span class="nav-item-left"><i data-lucide="package" style="width:16px;height:16px;"></i> Inventario &amp; Kardex</span>
                         <span class="nav-tag">XLSX</span>
                     </button>
+                    <button type="button" class="nav-item admin-only-nav" data-view="ventas">
+                        <span class="nav-item-left"><i data-lucide="file-check-2" style="width:16px;height:16px;"></i> Notas de Venta Admin</span>
+                        <span class="nav-tag">ACID</span>
+                    </button>
                     <button type="button" class="nav-item admin-only-nav" data-view="operacion">
                         <span class="nav-item-left"><i data-lucide="receipt" style="width:16px;height:16px;"></i> Promos &amp; Encargos</span>
                         <span class="nav-tag">Cron</span>
                     </button>
 
-                    <div class="sidebar-section-label">Ingeniería</div>
+                    <div class="sidebar-section-label">Tienda Pública</div>
+                    <button type="button" class="nav-item" data-view="catalogo">
+                        <span class="nav-item-left"><i data-lucide="store" style="width:16px;height:16px;"></i> Vitrina &amp; Catálogo</span>
+                    </button>
+                    <button type="button" class="nav-item" data-view="checkout">
+                        <span class="nav-item-left"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Carrito &amp; Checkout</span>
+                        <span class="nav-tag">QR/PIN</span>
+                    </button>
+
+                    <div class="sidebar-section-label">Arquitectura &amp; Código</div>
                     <button type="button" class="nav-item" data-view="tech">
-                        <span class="nav-item-left"><i data-lucide="shield-check" style="width:16px;height:16px;"></i> Seguridad &amp; Failover</span>
-                        <span class="nav-tag">SHA-256</span>
+                        <span class="nav-item-left"><i data-lucide="shield-check" style="width:16px;height:16px;"></i> Failover, SHA-256 &amp; PHP</span>
+                        <span class="nav-tag">Code</span>
                     </button>
                 </aside>
 
                 <!-- Área de Trabajo -->
                 <main class="main-workspace">
                     <div class="cintillo-demo">
-                        <span id="cintillo-msg">Vista activa en modo sandbox con datos sintéticos. Cambia el rol arriba para validar la segregación RBAC.</span>
-                        <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:700;text-decoration:none;">Ver código y arquitectura en GitHub →</a>
+                        <span id="cintillo-msg">Sandbox operativo: los cambios en Inventario, Altas, Ventas y Checkout actualizan el Dashboard y la bitácora SHA-256 en tiempo real.</span>
+                        <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:700;text-decoration:none;">Ver arquitectura en GitHub →</a>
                     </div>
 
-                    <!-- VISTA 1: CATÁLOGO -->
-                    <section class="view-section active" id="view-catalogo">
+                    <!-- VISTA 1: DASHBOARD KPI (AHORA INICIA AQUÍ PARA IMPACTO INMEDIATO) -->
+                    <section class="view-section active" id="view-dashboard">
+                        <div class="section-header">
+                            <div>
+                                <h2>Dashboard Ejecutivo ERP y Métricas en Vivo</h2>
+                                <p>Consolidación analítica de stock, alertas de reorden y rotación por departamento (Chart.js).</p>
+                            </div>
+                            <span class="status-pill pill-ok" id="health-semaphore">Semáforo: Saludable</span>
+                        </div>
+
+                        <div class="quick-jump-strip">
+                            <button type="button" class="btn btn-primary btn-sm" data-view="inventario">📦 Ir a Alta / Kardex</button>
+                            <button type="button" class="btn btn-amber btn-sm" data-view="ventas">🧾 Gestionar Notas de Venta</button>
+                            <button type="button" class="btn btn-outline btn-sm" data-view="checkout">🛒 Probar Checkout QR</button>
+                            <button type="button" class="btn btn-outline btn-sm" data-view="tech">🔐 Ver Código PHP &amp; Failover</button>
+                        </div>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-label">Productos Activos</div>
+                                <div class="kpi-val" id="kpi-products">6</div>
+                                <div class="kpi-sub">3 departamentos</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Piezas en Stock</div>
+                                <div class="kpi-val" id="kpi-stock">0</div>
+                                <div class="kpi-sub">Actualizado en vivo</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Alertas Stock Crítico</div>
+                                <div class="kpi-val" style="color:var(--accent-amber);" id="kpi-critical">0</div>
+                                <div class="kpi-sub">Bajo punto de reorden</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Valor Proyectado (Demo)</div>
+                                <div class="kpi-val" style="color:var(--accent-green);" id="kpi-value">$0</div>
+                                <div class="kpi-sub">Incluye altas y ventas</div>
+                            </div>
+                        </div>
+
+                        <div class="two-col-grid">
+                            <div class="panel-card">
+                                <h3>📊 Distribución de Stock por Departamento</h3>
+                                <canvas id="chart-departments" height="190"></canvas>
+                            </div>
+                            <div class="panel-card">
+                                <h3>📈 Tendencia de Ventas Demo (7 días)</h3>
+                                <canvas id="chart-sales" height="190"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 2: INVENTARIO, ALTA DINÁMICA, KARDEX Y XLSX -->
+                    <section class="view-section" id="view-inventario">
+                        <div class="section-header">
+                            <div>
+                                <h2>Inventario Multidepartamental, Alta Dinámica y Kardex</h2>
+                                <p>Da de alta productos con atributos especializados por línea o ajusta stock para ver el Kardex atómico.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-xlsx">
+                                📄 Generar Preview / Descarga .xls (XML Nativo)
+                            </button>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>➕ Alta Rápida de Producto (Formulario Adaptativo por Departamento)</h3>
+                            <form id="form-add-product" class="form-grid">
+                                <div>
+                                    <label class="field-label" for="new-prod-dept">Departamento</label>
+                                    <select id="new-prod-dept" class="field-input">
+                                        <option value="papeleria">📚 Papelería</option>
+                                        <option value="juguetes">🧸 Juguetes</option>
+                                        <option value="helados">🍦 Helados</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="new-prod-name">Nombre del Producto</label>
+                                    <input type="text" id="new-prod-name" class="field-input" placeholder="Ej. Marcadores Acrílicos x12" required>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="new-prod-price">Precio Venta (MXN)</label>
+                                    <input type="number" id="new-prod-price" class="field-input" min="1" step="1" value="95" required>
+                                </div>
+                                <div>
+                                    <label class="field-label" for="new-prod-stock">Stock Inicial</label>
+                                    <input type="number" id="new-prod-stock" class="field-input" min="1" step="1" value="15" required>
+                                </div>
+                                <div>
+                                    <label class="field-label" id="new-prod-attr-label" for="new-prod-attr">Regla Mayoreo / Margen</label>
+                                    <input type="text" id="new-prod-attr" class="field-input" value="Mayoreo: 6+ pzs (-10%)" required>
+                                </div>
+                                <div style="display:flex;align-items:flex-end;">
+                                    <button type="submit" class="btn btn-success" style="width:100%;">+ Guardar en Catálogo &amp; Kardex</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="panel-card" id="xlsx-preview-card" style="display:none;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <h3 style="margin:0;">📑 Salida XML OpenSpreadsheet (xlsx_engine.php)</h3>
+                                <button type="button" class="btn btn-amber btn-sm" id="btn-download-xls">⬇ Descargar Inventario_Demo.xls</button>
+                            </div>
+                            <pre class="code-viewer" id="xlsx-xml-preview"></pre>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>📦 Catálogo Operativo</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Producto</th>
+                                            <th>Depto. / Atributo Específico</th>
+                                            <th>Stock</th>
+                                            <th>Estado</th>
+                                            <th>Ajuste Kardex</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>📜 Últimos Movimientos Kardex</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Hora</th>
+                                            <th>Tipo</th>
+                                            <th>Producto</th>
+                                            <th>Cantidad</th>
+                                            <th>Motivo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kardex-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 3: NOTAS DE VENTA ADMIN (CON CANCELACIÓN ATÓMICA) -->
+                    <section class="view-section" id="view-ventas">
+                        <div class="section-header">
+                            <div>
+                                <h2>Gestión Administrativa de Notas de Venta</h2>
+                                <p>Control de pagos y entregas en mostrador. Cancelar una nota ejecuta devolución atómica de stock al Inventario y Kardex.</p>
+                            </div>
+                        </div>
+
+                        <div class="code-note">
+                            <strong>Transacción ACID (<code>admin/ventas/index.php</code>):</strong> Al marcar una nota como <em>Cancelada</em>, el sistema reintegra automáticamente las piezas de <code>ventas_detalle</code> al stock y registra la entrada en Kardex dentro de una misma transacción SQL.
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>🧾 Notas de Venta Registradas</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Folio / PIN</th>
+                                            <th>Cliente &amp; Artículos</th>
+                                            <th>Total / Pago</th>
+                                            <th>Estado</th>
+                                            <th>Acciones Admin</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ventas-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 4: CATÁLOGO PÚBLICO -->
+                    <section class="view-section" id="view-catalogo">
                         <div class="section-header">
                             <div>
                                 <h2>Vitrina y Catálogo Multidepartamental</h2>
-                                <p>Soporta 3 líneas comerciales, buscador reactivo, ChronoSkin y reordenamiento exclusivo Admin.</p>
+                                <p>Refleja al instante altas de inventario, descuentos de stock y reordenamiento exclusivo Admin.</p>
                             </div>
                             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                                 <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-reorder">
@@ -154,7 +333,7 @@
                         </div>
 
                         <div class="dept-tabs" id="dept-tabs">
-                            <button type="button" class="dept-tab active" data-dept="todos">Todos (6)</button>
+                            <button type="button" class="dept-tab active" data-dept="todos">Todos</button>
                             <button type="button" class="dept-tab" data-dept="papeleria">📚 Papelería</button>
                             <button type="button" class="dept-tab" data-dept="juguetes">🧸 Juguetes</button>
                             <button type="button" class="dept-tab" data-dept="helados">🍦 Helados</button>
@@ -163,12 +342,12 @@
                         <div class="products-grid" id="products-grid"></div>
                     </section>
 
-                    <!-- VISTA 2: CHECKOUT & NOTA DE VENTA -->
+                    <!-- VISTA 5: CHECKOUT & NOTA DE VENTA -->
                     <section class="view-section" id="view-checkout">
                         <div class="section-header">
                             <div>
                                 <h2>Flujo E-Commerce: Carrito, Checkout y Nota QR</h2>
-                                <p>Simulación del flujo <code>checkout.php</code> + <code>servicio_ventas.php</code> con recolección en tienda y pasarelas.</p>
+                                <p>Confirmar un pedido genera su Nota de Venta con PIN/QR y la registra en el panel Admin.</p>
                             </div>
                         </div>
 
@@ -201,7 +380,7 @@
                                     <label class="option-tile disabled" title="Módulo pre-armado configurable desde Admin">
                                         <strong>🚚 Envío a Domicilio <span class="status-pill pill-low">Pre-armado (Inhabilitado)</span></strong>
                                         <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
-                                            Arquitectura lista para habilitar reparto local desde configuración del administrador.
+                                            Módulo preparado en el sistema, configurable desde el panel administrativo.
                                         </div>
                                     </label>
                                 </div>
@@ -227,7 +406,7 @@
                                         </div>
                                     </div>
                                     <button type="button" class="btn btn-success" id="btn-confirm-order" style="width:100%;">
-                                        ✓ Confirmar Pedido y Generar Nota de Venta
+                                        ✓ Confirmar Pedido y Enviar a Notas Admin
                                     </button>
                                 </div>
                             </div>
@@ -259,7 +438,7 @@
                                         <div>
                                             <div style="font-size:11px;color:var(--text-muted);">PIN de Recolección</div>
                                             <div style="font-size:24px;font-weight:800;letter-spacing:4px;color:var(--accent-amber);" id="receipt-pin">4829</div>
-                                            <div style="font-size:11px;color:var(--accent-green);">Comprobante listo (simulado)</div>
+                                            <div style="font-size:11px;color:var(--accent-green);">Registrada en Notas Admin</div>
                                         </div>
                                     </div>
                                 </div>
@@ -267,106 +446,7 @@
                         </div>
                     </section>
 
-                    <!-- VISTA 3: DASHBOARD KPI -->
-                    <section class="view-section" id="view-dashboard">
-                        <div class="section-header">
-                            <div>
-                                <h2>Dashboard Ejecutivo y Métricas en Tiempo Real</h2>
-                                <p>Consolidación analítica de stock, salud del almacén y rotación por departamento (Chart.js).</p>
-                            </div>
-                            <span class="status-pill pill-ok" id="health-semaphore">Semáforo: Saludable</span>
-                        </div>
-
-                        <div class="kpi-grid">
-                            <div class="kpi-card">
-                                <div class="kpi-label">Productos Activos</div>
-                                <div class="kpi-val" id="kpi-products">6</div>
-                                <div class="kpi-sub">3 departamentos</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-label">Piezas en Stock</div>
-                                <div class="kpi-val" id="kpi-stock">0</div>
-                                <div class="kpi-sub">Actualizado en vivo</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-label">Alertas Stock Crítico</div>
-                                <div class="kpi-val" style="color:var(--accent-amber);" id="kpi-critical">0</div>
-                                <div class="kpi-sub">Bajo punto de reorden</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-label">Valor Proyectado (Demo)</div>
-                                <div class="kpi-val" style="color:var(--accent-green);" id="kpi-value">$0</div>
-                                <div class="kpi-sub">Margen simulado</div>
-                            </div>
-                        </div>
-
-                        <div class="two-col-grid">
-                            <div class="panel-card">
-                                <h3>📊 Distribución de Stock por Departamento</h3>
-                                <canvas id="chart-departments" height="190"></canvas>
-                            </div>
-                            <div class="panel-card">
-                                <h3>📈 Tendencia de Ventas Demo (7 días)</h3>
-                                <canvas id="chart-sales" height="190"></canvas>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- VISTA 4: INVENTARIO, KARDEX Y XLSX -->
-                    <section class="view-section" id="view-inventario">
-                        <div class="section-header">
-                            <div>
-                                <h2>Inventario Multidepartamental, Kardex y Motor XLSX</h2>
-                                <p>Ajusta existencias en vivo para observar las transacciones atómicas en el historial Kardex.</p>
-                            </div>
-                            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-xlsx">
-                                📄 Simular Exportación .xlsx Nativa
-                            </button>
-                        </div>
-
-                        <div class="code-note">
-                            <strong>Control de Concurrencia:</strong> Las salidas y cancelaciones usan transacciones SQL con bloqueo pesimista (<code>SELECT ... FOR UPDATE</code>) para impedir sobreventa simultánea. El procesador <code>xlsx_engine.php</code> lee y genera Excel nativo vía XML sin Composer.
-                        </div>
-
-                        <div class="panel-card">
-                            <h3>📦 Catálogo Operativo y Campos Especializados</h3>
-                            <div class="table-wrap">
-                                <table class="demo-table">
-                                    <thead>
-                                        <tr>
-                                            <th>SKU</th>
-                                            <th>Producto</th>
-                                            <th>Depto. / Atributo Específico</th>
-                                            <th>Stock</th>
-                                            <th>Estado</th>
-                                            <th>Ajuste Kardex</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="inventory-tbody"></tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="panel-card">
-                            <h3>📜 Últimos Movimientos Kardex</h3>
-                            <div class="table-wrap">
-                                <table class="demo-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Fecha / Hora</th>
-                                            <th>Tipo</th>
-                                            <th>Producto</th>
-                                            <th>Cantidad</th>
-                                            <th>Motivo</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="kardex-tbody"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- VISTA 5: PROMOS, ENCARGOS Y CRON -->
+                    <!-- VISTA 6: PROMOS, ENCARGOS Y CRON -->
                     <section class="view-section" id="view-operacion">
                         <div class="section-header">
                             <div>
@@ -379,7 +459,7 @@
                             <div class="panel-card">
                                 <h3>🎟️ Protección Antifraude en Cupones</h3>
                                 <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
-                                    En <code>auth/seguridad.php</code>, <code>normalizarCorreoCanonico()</code> neutraliza trucos de alias en Gmail (puntos intermedios y sufijos <code>+etiqueta</code>) para evitar el canje repetido de cupones de bienvenida con una misma cuenta.
+                                    <code>normalizarCorreoCanonico()</code> neutraliza trucos de alias en Gmail (puntos intermedios y sufijos <code>+etiqueta</code>) para evitar el canje repetido de cupones de bienvenida.
                                 </p>
                                 <div style="display:flex;gap:8px;margin-top:10px;">
                                     <input type="text" id="alias-test-input" class="field-input" value="u.s.u.a.r.i.o+promo@gmail.com">
@@ -391,7 +471,7 @@
                             <div class="panel-card">
                                 <h3>⏰ Motor Cron de Recordatorios (Simulado)</h3>
                                 <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
-                                    <code>cron_recordatorios.php</code> evalúa ventanas horarias, días permitidos y enfriamiento diario para notificar saldos pendientes sin duplicar envíos.
+                                    Evalúa ventanas horarias, días permitidos y enfriamiento diario para notificar saldos pendientes sin duplicar envíos.
                                 </p>
                                 <button type="button" class="btn btn-amber btn-sm" id="btn-run-cron">
                                     ▶ Ejecutar Simulación Cron
@@ -419,12 +499,12 @@
                         </div>
                     </section>
 
-                    <!-- VISTA 6: SEGURIDAD & AUTO-FAILOVER -->
+                    <!-- VISTA 7: SEGURIDAD, AUTO-FAILOVER Y VISOR PHP -->
                     <section class="view-section" id="view-tech">
                         <div class="section-header">
                             <div>
-                                <h2>Arquitectura Resiliente, Auto-Failover y Auditoría SHA-256</h2>
-                                <p>Demostración interactiva de los mecanismos de disponibilidad y ciberseguridad del sistema.</p>
+                                <h2>Arquitectura Resiliente, Auditoría SHA-256 y Código PHP</h2>
+                                <p>Simulación de disponibilidad y muestras reales sanitizadas (cero secretos o datos de producción).</p>
                             </div>
                             <button type="button" class="btn btn-amber btn-sm" id="btn-toggle-failover">
                                 ⚡ Simular Caída de Nube
@@ -451,12 +531,25 @@
                             </div>
                         </div>
 
-                        <div class="panel-card">
-                            <h3>🔐 Consola de Auditoría en Vivo con Hash-Chaining SHA-256</h3>
-                            <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
-                                Cada acción que realizas en esta demo genera un registro encadenado con Web Crypto <code>SHA-256(prevHash | payload)</code> y enmascaramiento de secretos (<code>[PROTEGIDO]</code>), replicando la lógica de <code>logs/logger.php</code>.
-                            </p>
-                            <div class="log-console" id="audit-log-console"></div>
+                        <div class="two-col-grid">
+                            <div class="panel-card">
+                                <h3>🔐 Consola de Auditoría SHA-256 en Vivo</h3>
+                                <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+                                    Encadena cada evento con <code>SHA-256(prevHash | payload)</code> y censura campos sensibles.
+                                </p>
+                                <div class="log-console" id="audit-log-console"></div>
+                            </div>
+
+                            <div class="panel-card">
+                                <h3>🧩 Visor de Patrones PHP Sanitizados</h3>
+                                <div class="code-tabs" id="code-tabs">
+                                    <button type="button" class="code-tab-btn active" data-sample="failover">Auto-Failover</button>
+                                    <button type="button" class="code-tab-btn" data-sample="acid">Transacción ACID</button>
+                                    <button type="button" class="code-tab-btn" data-sample="hash">Hash-Chain SHA-256</button>
+                                    <button type="button" class="code-tab-btn" data-sample="css">Zero-FOUC CSS</button>
+                                </div>
+                                <pre class="code-viewer" id="php-code-viewer"></pre>
+                            </div>
                         </div>
                     </section>
                 </main>
@@ -464,7 +557,7 @@
 
             <!-- Barra Inferior Móvil (Visible en modo Móvil) -->
             <nav class="bottom-nav-demo">
-                <button type="button" class="bottom-item active" data-view="catalogo">
+                <button type="button" class="bottom-item" data-view="catalogo">
                     <i data-lucide="store" style="width:18px;height:18px;"></i>
                     <span>Catálogo</span>
                 </button>
@@ -476,7 +569,7 @@
                     <i data-lucide="shield" style="width:18px;height:18px;"></i>
                     <span>Seguridad</span>
                 </button>
-                <button type="button" class="bottom-item admin-btn" id="btn-mobile-admin-sheet">
+                <button type="button" class="bottom-item admin-btn active" id="btn-mobile-admin-sheet">
                     <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
                     <span>Admin</span>
                 </button>
@@ -497,13 +590,13 @@
                             📊 Dashboard<small>Métricas KPI y Salud</small>
                         </button>
                         <button type="button" class="sheet-tile" data-sheet-view="inventario">
-                            📦 Almacén &amp; Kardex<small>Stock y Excel nativo</small>
+                            📦 Almacén &amp; Alta<small>Stock, Kardex y Excel</small>
+                        </button>
+                        <button type="button" class="sheet-tile" data-sheet-view="ventas">
+                            🧾 Notas de Venta<small>Entregas y Cancelaciones</small>
                         </button>
                         <button type="button" class="sheet-tile" data-sheet-view="operacion">
                             🎟️ Promos &amp; Encargos<small>Cupones y Cron</small>
-                        </button>
-                        <button type="button" class="sheet-tile" data-sheet-view="tech">
-                            🔐 Failover &amp; Logs<small>TiDB Cloud + SHA-256</small>
                         </button>
                     </div>
                 </div>

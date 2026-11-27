@@ -1,5 +1,5 @@
 /**
- * Dan&Mon Enterprise — Tour HTML Interactivo (Sandbox 100% Frontend)
+ * Dan&Mon Enterprise — Tour HTML Interactivo de 8 pasos (Sandbox 100% Frontend)
  * Toda la información mostrada es sintética para fines de demostración de portafolio.
  * Cero conexión a bases de datos, credenciales o cuentas reales.
  */
@@ -25,7 +25,7 @@
         container.appendChild(el);
         setTimeout(() => {
             if (el.parentElement) el.remove();
-        }, 3600);
+        }, 3800);
     }
 
     async function sha256Hex(text) {
@@ -34,7 +34,7 @@
                 const enc = new TextEncoder().encode(text);
                 const buf = await window.crypto.subtle.digest('SHA-256', enc);
                 return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-            } catch (_) { /* Fallback para contextos file:// sin TLS */ }
+            } catch (_) { /* Fallback en contextos file:// sin TLS */ }
         }
         let h1 = 0xdeadbeef ^ text.length;
         let h2 = 0x41c6ce57 ^ text.length;
@@ -81,11 +81,46 @@
         return `<svg width="92" height="92" viewBox="0 0 92 92" style="background:#ffffff;border-radius:8px;padding:2px;" aria-label="Código QR de Nota Demo">${rects}</svg>`;
     }
 
+    // ─── MUESTRAS PHP SANITIZADAS PARA EL VISOR INTEGRADO ───
+    const PHP_SAMPLES = {
+        failover: `// src-samples/auth/conexion_failover_sample.php
+$resNube = self::conectarNube(); // TiDB Cloud TLS (timeout 4s)
+if ($resNube['success']) {
+    return [true, $resNube['cx'], 'cloud_tls'];
+}
+// Conmutación transparente sin errores HTTP 500
+$resLocal = self::conectarLocal();
+if ($resLocal['success']) {
+    return [true, $resLocal['cx'], 'local_fallback'];
+}`,
+        acid: `// src-samples/controllers/ventas_transaccion_sample.php
+$conn->begin_transaction();
+$stmt = $conn->prepare('SELECT stock FROM productos WHERE id_producto = ? FOR UPDATE');
+$stmt->bind_param('i', $idProducto);
+$stmt->execute();
+// Descuento atómico verificando concurrencia (stock >= cantidad)
+$upd = $conn->prepare('UPDATE productos SET stock = stock - ? WHERE id_producto = ? AND stock >= ?');
+if ($upd->affected_rows === 0) throw new RuntimeException('Conflicto de concurrencia');
+$conn->commit();`,
+        hash: `// src-samples/security/logger_hashchain_sample.php
+public static function computeChainedLine(string $prevHash, string $eventLine): array {
+    $cleanLine = self::sanitizeLogString($eventLine); // Anti-CRLF (CWE-117)
+    $nextHash  = hash('sha256', $prevHash . '|' . $cleanLine);
+    return ['line' => "{$cleanLine} | hash={$nextHash}", 'hash' => $nextHash];
+}`,
+        css: `// src-samples/ui/cargador_css_sample.php
+$profiles = [
+    'CSSP' => 'screen and (min-width: 1025px)',
+    'CSST' => 'screen and (min-width: 769px) and (max-width: 1024px) and (min-height: 501px)',
+    'CSSM' => 'screen and (max-width: 768px), screen and (max-height: 500px) and (max-width: 960px)',
+];`
+    };
+
     // ─── ESTADO SINTÉTICO DEL SANDBOX ───
     const state = {
         role: 'admin',
         viewport: 'desktop',
-        activeView: 'catalogo',
+        activeView: 'dashboard',
         activeDept: 'todos',
         searchQuery: '',
         reorderMode: false,
@@ -95,6 +130,7 @@
         tourOpen: true,
         tourStep: 0,
         prevHash: '0'.repeat(64),
+        nextId: 7,
         products: [
             { id: 1, sku: 'PAP-101', name: 'Cuaderno Profesional Demo', dept: 'papeleria', attr: 'Mayoreo: 10+ pzs (-12%)', emoji: '📓', price: 48, oldPrice: 60, stock: 34, reorder: 10 },
             { id: 2, sku: 'PAP-102', name: 'Set Plumas Gel 12 pzs', dept: 'papeleria', attr: 'Margen: 35%', emoji: '🖊️', price: 85, oldPrice: 0, stock: 8, reorder: 10 },
@@ -106,6 +142,30 @@
         cart: [
             { productId: 1, qty: 2 },
             { productId: 3, qty: 1 }
+        ],
+        ventas: [
+            {
+                folio: '#DNY-DEMO-0088',
+                pin: '7314',
+                client: 'Sofía G. (Ejemplo)',
+                payment: 'Mercado Pago (Sandbox)',
+                total: 156,
+                status: 'pagado',
+                delivery: 'listo_para_entregar',
+                stockReturned: false,
+                items: [{ productId: 5, qty: 6, name: 'Paleta Cremosa Chocolate Demo' }]
+            },
+            {
+                folio: '#DNY-DEMO-0089',
+                pin: '2940',
+                client: 'Mateo L. (Ejemplo)',
+                payment: 'Pago en Mostrador',
+                total: 240,
+                status: 'pendiente',
+                delivery: 'pendiente_recoleccion',
+                stockReturned: false,
+                items: [{ productId: 3, qty: 1, name: 'Bloques de Construcción 180 pzs' }]
+            }
         ],
         kardex: [
             { time: '10:05:12', type: 'entrada', product: 'Cuaderno Profesional Demo', qty: 20, reason: 'Importación .xlsx lote #402' },
@@ -121,40 +181,60 @@
 
     const TOUR_STEPS = [
         {
-            view: 'catalogo',
-            role: 'admin',
-            title: 'Paso 1: Vitrina Pública, Catálogo Multidepartamental y ChronoSkin',
-            desc: 'Muestra 3 verticales (Papelería, Juguetes, Helados) con búsqueda instantánea, reordenamiento de vitrina para Admin y selector de temas estacionales ChronoSkin.'
-        },
-        {
-            view: 'checkout',
-            role: 'cliente',
-            title: 'Paso 2: Flujo E-Commerce (Checkout, Cupón DEMO20 y Nota con QR)',
-            desc: 'Cambiando al rol Cliente se restringen los módulos ERP y se habilita el Checkout con PIN de 4 dígitos, QR generado en SVG y soporte multi-pasarela.'
-        },
-        {
             view: 'dashboard',
             role: 'admin',
-            title: 'Paso 3: Dashboard Ejecutivo y KPIs en Tiempo Real',
-            desc: 'Exclusivo para rol Admin/Root. Consolida existencias, alertas de punto de reorden y distribución departamental con gráficas interactivas Chart.js.'
+            viewport: 'desktop',
+            title: 'Paso 1: Dashboard Ejecutivo ERP y Business Intelligence',
+            desc: 'Arrancamos en el panel administrativo real: KPIs, semáforo de salud de stock y gráficas Chart.js que se actualizan cuando agregas productos, vendes o cancelas notas.'
         },
         {
             view: 'inventario',
             role: 'admin',
-            title: 'Paso 4: Inventario Especializado, Kardex Transaccional y Motor .xlsx',
-            desc: 'Cada departamento maneja atributos propios (mayoreo, edad, congelador). Modifica el stock para ver cómo se registra al instante el movimiento en el Kardex.'
+            viewport: 'desktop',
+            title: 'Paso 2: Alta Dinámica por Departamento, Kardex y Exportación XML',
+            desc: 'Cambia el departamento en el formulario para ver cómo mutan los campos de negocio (mayoreo, edad, congelador), crea un producto o ajusta stock para observar el Kardex.'
+        },
+        {
+            view: 'ventas',
+            role: 'admin',
+            viewport: 'desktop',
+            title: 'Paso 3: Notas de Venta Admin y Devolución Atómica de Stock',
+            desc: 'Marca notas como Pagadas/Entregadas o presiona "Cancelar" para ejecutar el reintegro automático de piezas al inventario y registrar la devolución en Kardex.'
+        },
+        {
+            view: 'catalogo',
+            role: 'admin',
+            viewport: 'desktop',
+            title: 'Paso 4: Vitrina Pública, ChronoSkin y Reordenamiento Admin',
+            desc: 'Los productos creados en el Paso 2 aparecen aquí al instante. Prueba el filtro por departamento, el buscador y el selector ChronoSkin en la cabecera.'
+        },
+        {
+            view: 'checkout',
+            role: 'cliente',
+            viewport: 'desktop',
+            title: 'Paso 5: Flujo de Compra (Cupón Antifraude DEMO20 y Nota QR)',
+            desc: 'Con rol Cliente se bloquean los módulos ERP. Confirma un pedido con PIN de 4 dígitos y QR SVG, y revisa después cómo aparece en Notas de Venta Admin.'
         },
         {
             view: 'operacion',
             role: 'admin',
-            title: 'Paso 5: Cupones Antifraude, Encargos y Cron de Recordatorios',
-            desc: 'Incluye normalización canónica de correos Gmail (puntos y +etiquetas) para prevenir abuso de cupones, control de abonos y despacho automatizado por Cron.'
+            viewport: 'desktop',
+            title: 'Paso 6: Cupones Antifraude, Encargos y Cron de Recordatorios',
+            desc: 'Normaliza alias de Gmail (puntos y +etiquetas), simula abonos a encargos y dispara la ejecución JSON del motor Cron de cobros.'
         },
         {
             view: 'tech',
             role: 'admin',
-            title: 'Paso 6: Resiliencia Auto-Failover y Auditoría Criptográfica SHA-256',
-            desc: 'Simula la caída de TiDB Cloud para ver la conmutación a MySQL local y revisa los logs encadenados con SHA-256 generados por tus propios clics en esta demo.'
+            viewport: 'desktop',
+            title: 'Paso 7: Auto-Failover TiDB/Local, Logs SHA-256 y Código PHP',
+            desc: 'Simula la caída de la nube, inspecciona la bitácora encadenada con SHA-256 generada por tus clics y revisa los patrones PHP sanitizados.'
+        },
+        {
+            view: 'dashboard',
+            role: 'admin',
+            viewport: 'mobile',
+            title: 'Paso 8: Responsividad CSSM y Admin Launcher Táctil',
+            desc: 'Previsualiza el perfil móvil: desaparece la barra lateral y se activa la barra inferior con el botón "Admin" para abrir el lanzador táctil.'
         }
     ];
 
@@ -182,9 +262,17 @@
         consoleEl.prepend(line);
     }
 
+    function setViewport(mode) {
+        state.viewport = mode;
+        document.querySelectorAll('[data-viewport]').forEach(b => {
+            b.classList.toggle('active', b.dataset.viewport === mode);
+        });
+        document.getElementById('app-frame').classList.toggle('is-mobile', mode === 'mobile');
+    }
+
     // ─── CAMBIO DE VISTA Y CONTROL RBAC ───
     function setView(viewName) {
-        const adminOnlyViews = ['dashboard', 'inventario', 'operacion'];
+        const adminOnlyViews = ['dashboard', 'inventario', 'ventas', 'operacion'];
         if (adminOnlyViews.includes(viewName) && state.role !== 'admin') {
             showToast('🔒 Acceso denegado por RBAC: cambia el rol superior a "Admin" para abrir este módulo ERP.');
             logEvent('user', 'RBAC_BLOCK', `Intento de acceso a vista restringida: ${viewName}`);
@@ -228,6 +316,7 @@
                 else {
                     if (btn.dataset.view === 'dashboard') tag.textContent = 'Admin';
                     if (btn.dataset.view === 'inventario') tag.textContent = 'XLSX';
+                    if (btn.dataset.view === 'ventas') tag.textContent = 'ACID';
                     if (btn.dataset.view === 'operacion') tag.textContent = 'Cron';
                 }
             }
@@ -251,7 +340,7 @@
                 : '<strong>Sesión Verificada:</strong> Usuario autenticado con protección CSRF y revalidación de sesión activa.';
         }
 
-        if (!isAdmin && ['dashboard', 'inventario', 'operacion'].includes(state.activeView)) {
+        if (!isAdmin && ['dashboard', 'inventario', 'ventas', 'operacion'].includes(state.activeView)) {
             setView('catalogo');
         } else {
             renderCatalog();
@@ -472,7 +561,7 @@
             `;
         }).join('');
 
-        kardexBody.innerHTML = state.kardex.slice(0, 8).map(k => {
+        kardexBody.innerHTML = state.kardex.slice(0, 10).map(k => {
             const pill = k.type === 'entrada' ? 'pill-ok' : (k.type === 'salida' ? 'pill-info' : 'pill-crit');
             return `
                 <tr>
@@ -481,6 +570,48 @@
                     <td>${escapeHtml(k.product)}</td>
                     <td><strong>${k.qty} pzs</strong></td>
                     <td>${escapeHtml(k.reason)}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function buildSpreadsheetXml() {
+        const rowsXml = state.products.map(p =>
+            `<Row><Cell><Data ss:Type="String">${escapeHtml(p.sku)}</Data></Cell>` +
+            `<Cell><Data ss:Type="String">${escapeHtml(p.name)}</Data></Cell>` +
+            `<Cell><Data ss:Type="String">${escapeHtml(p.dept)}</Data></Cell>` +
+            `<Cell><Data ss:Type="Number">${p.stock}</Data></Cell>` +
+            `<Cell><Data ss:Type="Number">${p.price.toFixed(2)}</Data></Cell></Row>`
+        ).join('\n      ');
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n  <Worksheet ss:Name="Inventario_DanYMon">\n    <Table>\n      <Row><Cell><Data ss:Type="String">SKU</Data></Cell><Cell><Data ss:Type="String">Producto</Data></Cell><Cell><Data ss:Type="String">Departamento</Data></Cell><Cell><Data ss:Type="String">Stock</Data></Cell><Cell><Data ss:Type="String">Precio</Data></Cell></Row>\n      ${rowsXml}\n    </Table>\n  </Worksheet>\n</Workbook>`;
+    }
+
+    // ─── NOTAS DE VENTA ADMIN ───
+    function renderVentas() {
+        const tbody = document.getElementById('ventas-tbody');
+        if (!tbody) return;
+
+        tbody.innerHTML = state.ventas.map((v, idx) => {
+            const itemsSummary = v.items.map(it => `${it.qty}x ${escapeHtml(it.name)}`).join(', ');
+            const isCanceled = v.delivery === 'cancelado';
+            const badge = isCanceled
+                ? '<span class="status-pill pill-crit">CANCELADA (Stock reintegrado)</span>'
+                : (v.delivery === 'entregado'
+                    ? '<span class="status-pill pill-ok">ENTREGADO</span>'
+                    : `<span class="status-pill ${v.status === 'pagado' ? 'pill-info' : 'pill-low'}">${escapeHtml(v.status.toUpperCase())} · ${escapeHtml(v.delivery)}</span>`);
+
+            return `
+                <tr>
+                    <td><code>${escapeHtml(v.folio)}</code><br><small style="color:var(--accent-amber);">PIN: ${escapeHtml(v.pin)}</small></td>
+                    <td><strong>${escapeHtml(v.client)}</strong><br><small style="color:var(--text-muted);">${itemsSummary}</small></td>
+                    <td><strong>$${v.total.toFixed(2)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(v.payment)}</small></td>
+                    <td>${badge}</td>
+                    <td>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-success btn-sm" data-venta-deliver="${idx}" ${isCanceled || v.delivery === 'entregado' ? 'disabled' : ''}>✓ Entregar</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-venta-cancel="${idx}" ${isCanceled ? 'disabled' : ''}>✕ Cancelar (Devolver Stock)</button>
+                        </div>
+                    </td>
                 </tr>
             `;
         }).join('');
@@ -530,9 +661,8 @@
             `<button type="button" class="tour-dot ${i === state.tourStep ? 'active' : ''}" data-tour-goto="${i}" aria-label="Ir al paso ${i + 1}"></button>`
         ).join('');
 
-        if (state.role !== step.role) {
-            setRole(step.role);
-        }
+        if (state.role !== step.role) setRole(step.role);
+        if (state.viewport !== step.viewport) setViewport(step.viewport);
         setView(step.view);
     }
 
@@ -600,30 +730,23 @@
     document.addEventListener('DOMContentLoaded', () => {
         if (window.lucide) window.lucide.createIcons();
 
-        // Navegación sidebar y bottom bar
         document.querySelectorAll('[data-view]').forEach(btn => {
             btn.addEventListener('click', () => setView(btn.dataset.view));
         });
 
-        // Selector de Rol
         document.querySelectorAll('[data-role]').forEach(btn => {
             btn.addEventListener('click', () => setRole(btn.dataset.role));
         });
 
-        // Selector de Viewport Escritorio / Móvil
         document.querySelectorAll('[data-viewport]').forEach(btn => {
             btn.addEventListener('click', () => {
-                state.viewport = btn.dataset.viewport;
-                document.querySelectorAll('[data-viewport]').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById('app-frame').classList.toggle('is-mobile', state.viewport === 'mobile');
+                setViewport(btn.dataset.viewport);
                 showToast(state.viewport === 'mobile'
                     ? '📱 Perfil CSSM activado: Bottom Nav + Admin Launcher táctil'
                     : '🖥️ Perfil CSSP Escritorio activado');
             });
         });
 
-        // Tema Claro / Oscuro
         const themeBtn = document.getElementById('btn-theme-mode');
         themeBtn.addEventListener('click', () => {
             const isDark = document.body.classList.toggle('theme-dark');
@@ -631,7 +754,6 @@
             logEvent('user', 'THEME_TOGGLE', `Tema cambiado a ${isDark ? 'Oscuro' : 'Claro'}`);
         });
 
-        // ChronoSkin
         document.getElementById('chronoskin-select').addEventListener('change', e => {
             const skin = e.target.value;
             const frame = document.getElementById('app-frame');
@@ -642,7 +764,6 @@
             showToast(`🎨 ChronoSkin aplicado: ${skin}`);
         });
 
-        // Tour Guiado
         const banner = document.getElementById('guided-tour-banner');
         document.getElementById('btn-toggle-tour').addEventListener('click', () => {
             state.tourOpen = !state.tourOpen;
@@ -664,7 +785,83 @@
             }
         });
 
-        // Filtros de Catálogo y Búsqueda
+        // Formulario adaptativo Alta de Producto
+        const deptSelect = document.getElementById('new-prod-dept');
+        const attrLabel = document.getElementById('new-prod-attr-label');
+        const attrInput = document.getElementById('new-prod-attr');
+        deptSelect.addEventListener('change', () => {
+            if (deptSelect.value === 'papeleria') {
+                attrLabel.textContent = 'Regla Mayoreo / Margen';
+                attrInput.value = 'Mayoreo: 6+ pzs (-10%)';
+            } else if (deptSelect.value === 'juguetes') {
+                attrLabel.textContent = 'Edad Recomendada / Apartado';
+                attrInput.value = 'Edad: 5+ años · Apartado OK';
+            } else {
+                attrLabel.textContent = 'Congelador y Piezas/Caja';
+                attrInput.value = 'Congelador #3 · 20 pzs/caja';
+            }
+        });
+
+        document.getElementById('form-add-product').addEventListener('submit', e => {
+            e.preventDefault();
+            const dept = deptSelect.value;
+            const name = document.getElementById('new-prod-name').value.trim();
+            const price = Math.max(1, Number(document.getElementById('new-prod-price').value) || 50);
+            const stock = Math.max(1, Number(document.getElementById('new-prod-stock').value) || 10);
+            const attr = attrInput.value.trim() || 'Estándar';
+            if (!name) return;
+
+            const prefix = dept === 'papeleria' ? 'PAP' : (dept === 'juguetes' ? 'JUG' : 'HEL');
+            const emoji = dept === 'papeleria' ? '📐' : (dept === 'juguetes' ? '🎮' : '🍨');
+            const sku = `${prefix}-${100 + state.nextId}`;
+
+            state.products.unshift({
+                id: state.nextId++,
+                sku,
+                name,
+                dept,
+                attr,
+                emoji,
+                price,
+                oldPrice: 0,
+                stock,
+                reorder: 8
+            });
+            state.kardex.unshift({
+                time: new Date().toTimeString().slice(0, 8),
+                type: 'entrada',
+                product: name,
+                qty: stock,
+                reason: `Alta manual en depto. ${dept}`
+            });
+
+            document.getElementById('new-prod-name').value = '';
+            renderInventory();
+            renderCatalog();
+            renderDashboard();
+            showToast(`✅ Producto ${sku} dado de alta en ${dept} y registrado en Kardex.`);
+            logEvent('admin', 'PRODUCT_CREATED', `Alta ${sku} (${name}) con ${stock} pzs`);
+        });
+
+        // Exportar XML Excel
+        document.getElementById('btn-sim-xlsx').addEventListener('click', () => {
+            const card = document.getElementById('xlsx-preview-card');
+            card.style.display = card.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('xlsx-xml-preview').textContent = buildSpreadsheetXml();
+            logEvent('admin', 'XLSX_PREVIEW', 'Generación de libro XML OpenSpreadsheet simulada');
+        });
+        document.getElementById('btn-download-xls').addEventListener('click', () => {
+            const blob = new Blob([buildSpreadsheetXml()], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'DanYMon_Inventario_Demo.xls';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('⬇ Descargado DanYMon_Inventario_Demo.xls (datos ficticios).');
+        });
+
+        // Filtros catálogo
         document.getElementById('dept-tabs').addEventListener('click', e => {
             if (!e.target.dataset.dept) return;
             state.activeDept = e.target.dataset.dept;
@@ -688,7 +885,6 @@
 
         document.getElementById('btn-open-cart').addEventListener('click', () => setView('checkout'));
 
-        // Delegación en catálogo
         document.getElementById('products-grid').addEventListener('click', e => {
             const addId = e.target.dataset.addCart;
             const upId = e.target.dataset.moveUp;
@@ -706,7 +902,6 @@
             }
         });
 
-        // Delegación carrito
         document.getElementById('cart-items-list').addEventListener('click', e => {
             const inc = e.target.dataset.cartInc;
             const dec = e.target.dataset.cartDec;
@@ -725,7 +920,6 @@
             }
         });
 
-        // Cupón demo y Confirmación de Compra
         document.getElementById('btn-apply-coupon').addEventListener('click', () => {
             const code = document.getElementById('chk-coupon').value.trim().toUpperCase();
             if (code === 'DEMO20') {
@@ -753,11 +947,13 @@
             const totalText = document.getElementById('cart-total').textContent;
 
             let numericTotal = 0;
+            const soldItems = [];
             state.cart.forEach(item => {
                 const p = state.products.find(prod => prod.id === item.productId);
                 if (p) {
                     p.stock = Math.max(0, p.stock - item.qty);
                     numericTotal += p.price * item.qty;
+                    soldItems.push({ productId: p.id, qty: item.qty, name: p.name });
                     state.kardex.unshift({
                         time: new Date().toTimeString().slice(0, 8),
                         type: 'salida',
@@ -767,7 +963,19 @@
                     });
                 }
             });
-            state.salesSeries[6] += Math.round(numericTotal * (1 - state.couponDiscountRate));
+            const finalAmount = Math.round(numericTotal * (1 - state.couponDiscountRate));
+            state.salesSeries[6] += finalAmount;
+            state.ventas.unshift({
+                folio,
+                pin,
+                client: name,
+                payment,
+                total: finalAmount,
+                status: payment === 'Pago en Mostrador' ? 'pendiente' : 'pagado',
+                delivery: 'pendiente_recoleccion',
+                stockReturned: false,
+                items: soldItems
+            });
 
             document.getElementById('receipt-box').style.display = 'block';
             document.getElementById('receipt-folio').textContent = folio;
@@ -780,11 +988,52 @@
             renderCart();
             renderCatalog();
             renderInventory();
-            showToast(`✅ Nota ${folio} generada con PIN y QR.`);
+            renderVentas();
+            showToast(`✅ Nota ${folio} generada y visible en Notas de Venta Admin.`);
             logEvent('user', 'CHECKOUT_SUCCESS', `Nota ${folio} generada (${payment})`, true);
         });
 
-        // Inventario & XLSX
+        // Notas de Venta Admin (Entregar / Cancelar con Devolución Atómica)
+        document.getElementById('ventas-tbody').addEventListener('click', e => {
+            const delIdx = e.target.dataset.ventaDeliver;
+            const canIdx = e.target.dataset.ventaCancel;
+            if (delIdx !== undefined) {
+                const v = state.ventas[Number(delIdx)];
+                if (!v) return;
+                v.status = 'pagado';
+                v.delivery = 'entregado';
+                renderVentas();
+                showToast(`✅ Nota ${v.folio} marcada como pagada y entregada.`);
+                logEvent('admin', 'VENTA_ENTREGADA', `Nota ${v.folio} entregada en mostrador`);
+            } else if (canIdx !== undefined) {
+                const v = state.ventas[Number(canIdx)];
+                if (!v || v.stockReturned) return;
+                v.status = 'reembolsado';
+                v.delivery = 'cancelado';
+                v.stockReturned = true;
+                v.items.forEach(item => {
+                    const p = state.products.find(prod => prod.id === item.productId);
+                    if (p) {
+                        p.stock += item.qty;
+                        state.kardex.unshift({
+                            time: new Date().toTimeString().slice(0, 8),
+                            type: 'entrada',
+                            product: p.name,
+                            qty: item.qty,
+                            reason: `Devolución atómica por cancelación ${v.folio}`
+                        });
+                    }
+                });
+                renderVentas();
+                renderInventory();
+                renderCatalog();
+                renderDashboard();
+                showToast(`🔄 ${v.folio} cancelada: stock devuelto automáticamente al Inventario y Kardex.`);
+                logEvent('admin', 'VENTA_CANCELADA_ROLLBACK', `Stock reintegrado para ${v.folio}`);
+            }
+        });
+
+        // Inventario ajustes rápidos
         document.getElementById('inventory-tbody').addEventListener('click', e => {
             const inId = e.target.dataset.kardexIn;
             const outId = e.target.dataset.kardexOut;
@@ -803,11 +1052,6 @@
             }
             renderInventory();
             renderCatalog();
-        });
-
-        document.getElementById('btn-sim-xlsx').addEventListener('click', () => {
-            showToast('📄 xlsx_engine.php (simulado): 6 productos exportados a formato XML OpenSpreadsheet sin dependencias externas.');
-            logEvent('admin', 'XLSX_EXPORT', 'Generación de hoja de cálculo nativa .xlsx simulada');
         });
 
         // Operación: Normalización canónica + Cron + Abonos
@@ -880,6 +1124,19 @@
             }
         });
 
+        // Visor de código PHP sanitizado
+        const phpViewer = document.getElementById('php-code-viewer');
+        if (phpViewer) {
+            phpViewer.textContent = PHP_SAMPLES.failover;
+            document.getElementById('code-tabs').addEventListener('click', e => {
+                const key = e.target.dataset.sample;
+                if (!key || !PHP_SAMPLES[key]) return;
+                document.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                phpViewer.textContent = PHP_SAMPLES[key];
+            });
+        }
+
         // Admin Launcher Móvil
         document.getElementById('btn-mobile-admin-sheet').addEventListener('click', openAdminSheet);
         document.getElementById('btn-close-sheet').addEventListener('click', closeAdminSheet);
@@ -894,8 +1151,9 @@
         renderCatalog();
         renderCart();
         renderInventory();
+        renderVentas();
         renderEncargos();
         renderTourStep();
-        logEvent('admin', 'SANDBOX_BOOT', 'Tour HTML Interactivo inicializado sin credenciales ni base de datos real', true);
+        logEvent('admin', 'SANDBOX_BOOT', 'Tour ERP Interactivo (8 pasos) inicializado sin credenciales ni BD real', true);
     });
 })();

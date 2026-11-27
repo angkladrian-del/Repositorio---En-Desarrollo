@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Técnico &amp; Demos Interactivas — Desarrollo Full-Stack</title>
-    <meta name="description" content="Portafolio interactivo de proyectos Full-Stack (PHP, MySQL, JavaScript, Android Kotlin) con Tour HTML de Dan&amp;Mon, demos funcionales y arquitectura segura.">
+    <title>Angel Sifuentes — Portafolio Full-Stack &amp; Demos Interactivas</title>
+    <meta name="description" content="Portafolio de Angel Sifuentes: Desarrollo Web Full-Stack (PHP 8+, MySQL, Vanilla JS) y Android (Kotlin). Prueba en vivo el Tour ERP de 8 pasos de Dan&amp;Mon Enterprise y 5 demos funcionales.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,6 +49,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
         .brand-badge {
             padding: 4px 10px;
@@ -95,7 +96,7 @@
         }
         .hero h1 {
             margin: 0 0 10px;
-            font-size: clamp(24px, 4vw, 34px);
+            font-size: clamp(24px, 4vw, 33px);
             line-height: 1.15;
         }
         .hero p {
@@ -107,7 +108,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .pill {
             font-size: 11.5px;
@@ -228,12 +229,13 @@
     <div class="container">
         <header class="topbar">
             <div class="brand">
-                <span>💼 Portafolio Técnico</span>
-                <span class="brand-badge">Live Showcase &amp; Demos</span>
+                <span>👨‍💻 Angel Sifuentes</span>
+                <span class="brand-badge">Full-Stack PHP / JS &amp; Android Kotlin</span>
             </div>
             <nav class="nav-links">
-                <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🚀 Tour Interactivo Dan&amp;Mon</a>
-                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositorio en GitHub</a>
+                <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🚀 Tour ERP Dan&amp;Mon (8 pasos)</a>
+                <a href="https://github.com/angkladrian-del" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Perfil GitHub</a>
+                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código Fuente</a>
             </nav>
         </header>
 
@@ -247,31 +249,31 @@
                     <span class="pill">Google APIs &amp; OAuth 2.0</span>
                     <span class="pill">Seguridad OWASP</span>
                 </div>
-                <h1>Proyectos Web, ERP &amp; Móvil listos para explorar en vivo</h1>
+                <h1>Desarrollo sistemas web ERP, E-Commerce y APIs seguras listas para producción</h1>
                 <p>
-                    Este sitio reúne demostraciones interactivas y muestras sanitizadas de arquitectura.
-                    El proyecto principal (<strong>Dan&amp;Mon Enterprise</strong>) cuenta con un <strong>Tour HTML interactivo</strong> de 6 pasos para explorar sus capacidades reales sin exponer infraestructura privada.
+                    Portafolio técnico de <strong>Angel Sifuentes</strong>. Cada tarjeta te permite probar una <strong>demo interactiva en vivo</strong> en tu navegador (sin instalar nada) y revisar muestras sanitizadas de arquitectura e ingeniería backend.
                 </p>
                 <div class="card-actions">
-                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Iniciar Tour de Dan&amp;Mon (6 pasos)</a>
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Probar Tour ERP Dan&amp;Mon (8 pasos)</a>
                     <a href="05-PassAlea-SecurityTool/index.html" class="btn btn-cyan">🔐 Probar Pass_Alea en vivo</a>
                 </div>
             </div>
 
             <aside class="hero-preview-box">
-                <h3>✨ ¿Qué incluye el Tour HTML de Dan&amp;Mon?</h3>
+                <h3>✨ ¿Qué puedes operar en el Tour de Dan&amp;Mon?</h3>
                 <ul class="hero-preview-list">
-                    <li>✅ Selector de Rol en vivo (Visitante / Cliente / Admin)</li>
-                    <li>✅ Vista Escritorio (CSSP) y Móvil con Admin Launcher (CSSM)</li>
-                    <li>✅ Checkout con PIN de 4 dígitos, QR SVG y cupón antifraude</li>
-                    <li>✅ Dashboard Chart.js + Inventario con Kardex en vivo</li>
-                    <li>✅ Simulador Auto-Failover Nube/Local y Logs SHA-256</li>
+                    <li>📊 Dashboard KPI (Chart.js) reactivo desde el primer segundo</li>
+                    <li>➕ Alta dinámica por departamento + Kardex + Exportación XML</li>
+                    <li>🧾 Notas Admin con cancelación y devolución atómica de stock</li>
+                    <li>🛡️ Selector de Rol en vivo (Visitante / Cliente / Admin)</li>
+                    <li>🔄 Simulador Auto-Failover, Logs SHA-256 y Visor PHP</li>
+                    <li>📱 Vista Móvil CSSM con Bottom Nav y Admin Launcher</li>
                 </ul>
             </aside>
         </section>
 
         <div class="security-banner">
-            <strong>🔒 Confidencialidad y Ciberseguridad:</strong> Todas las demos operan 100% en el navegador con datos sintéticos. Por protección de propiedad intelectual y seguridad operativa, el código de producción, las credenciales, las llaves de API y las bases de datos reales permanecen en repositorios privados.
+            <strong>🔒 Confidencialidad y Ciberseguridad:</strong> Todas las demos operan 100% en el navegador con datos sintéticos. Por protección de propiedad intelectual y seguridad operativa, el código fuente comercial completo, credenciales y bases de datos reales permanecen en repositorios privados.
         </div>
 
         <h2 class="section-title">📂 Proyectos y Demos Interactivas</h2>
@@ -281,16 +283,16 @@
             <article class="project-card">
                 <div>
                     <div class="card-top">
-                        <span class="card-tag card-tag-live">Tour HTML Interactivo</span>
+                        <span class="card-tag card-tag-live">Tour ERP (8 pasos)</span>
                         <span style="font-size:12px;color:var(--muted);">PHP 8 · MySQL · JS</span>
                     </div>
                     <h3>📚 Dan&amp;Mon Enterprise (ERP &amp; Tienda)</h3>
                     <p>
-                        Plataforma full-stack multidepartamental (Papelería, Juguetes, Helados) con Checkout, Dashboard KPI, Kardex, motor .xlsx nativo, ChronoSkin y conexión Auto-Failover TiDB Cloud / Local.
+                        Plataforma full-stack multidepartamental con Dashboard KPI, Alta adaptativa, Notas con devolución atómica de stock, Checkout QR, Auto-Failover TiDB/Local y bitácora SHA-256.
                     </p>
                 </div>
                 <div class="card-actions">
-                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">Abrir Tour HTML →</a>
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">Abrir Tour ERP →</a>
                     <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código muestra</a>
                 </div>
             </article>
@@ -304,7 +306,7 @@
                     </div>
                     <h3>🐾 HappyDanYMonPets</h3>
                     <p>
-                        Proyecto personal en desarrollo del mismo universo de Dan&amp;Mon, adaptado a mascotas y especies exóticas con temas ambientales por hábitat, modo Día/Noche y matriz RBAC de 4 roles.
+                        Proyecto personal en desarrollo del mismo universo técnico que Dan&amp;Mon, adaptado a mascotas y especies exóticas con temas ambientales por hábitat, Día/Noche y matriz RBAC de 4 roles.
                     </p>
                 </div>
                 <div class="card-actions">
@@ -387,7 +389,7 @@
         </div>
 
         <footer>
-            &copy; 2026 — Portafolio de Muestra Técnica &amp; Arquitectura de Software · Todos los entornos demo operan con datos ficticios.
+            &copy; 2026 <strong>Angel Sifuentes</strong> — Portafolio de Muestra Técnica &amp; Arquitectura de Software · Todos los entornos demo operan con datos ficticios.
         </footer>
     </div>
 </body>

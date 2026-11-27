@@ -962,6 +962,56 @@ body.theme-dark .pill-info { color: var(--accent-cyan); }
 .log-line-admin { color: #fbbf24; }
 .log-line-hash { color: #34d399; font-size: 10.5px; }
 
+.code-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.code-tab-btn {
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.code-tab-btn.active {
+    background: var(--accent-cyan);
+    color: #041322;
+    border-color: var(--accent-cyan);
+}
+
+.code-viewer {
+    background: #040c16;
+    color: #e2e8f0;
+    border: 1px solid #1e3a5f;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    max-height: 280px;
+    margin: 0;
+}
+
+.quick-jump-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.btn-danger {
+    background: var(--accent-red);
+    color: #ffffff;
+}
+
 /* ─── BOTTOM NAV & ADMIN LAUNCHER MÓVIL ─── */
 .bottom-nav-demo {
     display: none;

@@ -1,5 +1,7 @@
 # 💈 Javs Peluquería — Sistema de Citas & API Google Calendar
 
+> **💈 [Probar Demo UI Interactiva en Vivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/04-JavsPeluqueria-API/public/)** *(También disponible localmente en [./public/index.html](./public/index.html))*
+
 Plataforma web de reservaciones y agendado automatizado en tiempo real con integración directa a **Google Calendar API v3** mediante cuentas de servicio OAuth 2.0 (Service Accounts).
 
 ---

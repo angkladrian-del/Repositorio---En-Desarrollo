@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="Vista previa del Tour Interactivo Dan&amp;Mon Enterprise">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040d17"/>
+      <stop offset="100%" stop-color="#0b2239"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="520" rx="18" fill="url(#bgGrad)" stroke="#204264" stroke-width="2"/>
+
+  <!-- Top Recruiter Tour Bar -->
+  <rect x="20" y="18" width="1080" height="46" rx="10" fill="#071827" stroke="#2c527a" stroke-width="1"/>
+  <rect x="34" y="29" width="170" height="24" rx="12" fill="rgba(245,166,35,0.18)" stroke="#f5a623" stroke-width="1"/>
+  <text x="119" y="45" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">TOUR GUIADO · 8 PASOS</text>
+  <rect x="735" y="29" width="175" height="24" rx="7" fill="#102a45" stroke="#2c527a"/>
+  <text x="822" y="45" fill="#4cbfdc" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">RBAC: Visitante | Cliente | Admin</text>
+  <rect x="922" y="29" width="164" height="24" rx="7" fill="url(#accentAmber)"/>
+  <text x="1004" y="45" fill="#071827" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" text-anchor="middle">DEMO EN VIVO (HTML)</text>
+
+  <!-- Sidebar -->
+  <rect x="20" y="78" width="220" height="422" rx="12" fill="#071728" stroke="#1e3a5f"/>
+  <text x="38" y="106" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PANEL ERP (RBAC ADMIN)</text>
+  <rect x="32" y="118" width="196" height="34" rx="8" fill="rgba(245,166,35,0.2)" stroke="#f5a623" stroke-width="1"/>
+  <text x="46" y="139" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">📊 Dashboard KPI</text>
+  <text x="46" y="176" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">📦 Inventario &amp; Kardex</text>
+  <text x="46" y="210" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">🧾 Notas de Venta ACID</text>
+  <text x="46" y="244" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">🎟️ Promos &amp; Cron</text>
+  <text x="38" y="286" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">TIENDA &amp; ARQUITECTURA</text>
+  <text x="46" y="314" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">🏪 Vitrina &amp; ChronoSkin</text>
+  <text x="46" y="348" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">🛒 Checkout &amp; Nota QR</text>
+  <text x="46" y="382" fill="#4cbfdc" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">🔐 Auto-Failover &amp; SHA-256</text>
+
+  <!-- Main Workspace Header -->
+  <text x="262" y="108" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">Dan&amp;Mon Enterprise — Dashboard Ejecutivo ERP</text>
+  <text x="262" y="128" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="12">Métricas en tiempo real · Alta dinámica · Transacciones FOR UPDATE · Logs SHA-256</text>
+
+  <!-- KPI Cards -->
+  <rect x="262" y="146" width="194" height="82" rx="10" fill="#0d233a" stroke="#204264"/>
+  <text x="278" y="168" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PRODUCTOS ACTIVOS</text>
+  <text x="278" y="202" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">6+</text>
+  <text x="278" y="218" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">3 líneas de negocio</text>
+
+  <rect x="470" y="146" width="194" height="82" rx="10" fill="#0d233a" stroke="#204264"/>
+  <text x="486" y="168" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">PIEZAS EN STOCK</text>
+  <text x="486" y="202" fill="#4cbfdc" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">120</text>
+  <text x="486" y="218" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Kardex sincronizado</text>
+
+  <rect x="678" y="146" width="194" height="82" rx="10" fill="#0d233a" stroke="#204264"/>
+  <text x="694" y="168" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">STOCK CRÍTICO</text>
+  <text x="694" y="202" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">2</text>
+  <text x="694" y="218" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Alertas de reorden</text>
+
+  <rect x="886" y="146" width="214" height="82" rx="10" fill="#0d233a" stroke="#10b981" stroke-width="1"/>
+  <text x="902" y="168" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">ESTADO FAILOVER</text>
+  <text x="902" y="200" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">● TiDB Cloud TLS</text>
+  <text x="902" y="218" fill="#9eb7cf" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Fallback Local &lt; 4s</text>
+
+  <!-- Chart & Tech Cards -->
+  <rect x="262" y="244" width="402" height="256" rx="12" fill="#0d233a" stroke="#204264"/>
+  <text x="282" y="272" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">📈 Analítica Chart.js + Devolución Atómica</text>
+  <polyline points="286,440 342,404 398,416 454,364 510,378 566,326 634,296" fill="none" stroke="#4cbfdc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="634" cy="296" r="6" fill="#f5a623"/>
+  <rect x="282" y="458" width="362" height="26" rx="6" fill="#071728"/>
+  <text x="294" y="475" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">✓ SELECT ... FOR UPDATE | Rollback automático al cancelar</text>
+
+  <!-- Mobile & SHA-256 Preview -->
+  <rect x="678" y="244" width="422" height="256" rx="12" fill="#0d233a" stroke="#204264"/>
+  <text x="698" y="272" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">🔐 Auditoría SHA-256 + Vista Móvil (Admin Launcher)</text>
+  <rect x="698" y="288" width="382" height="96" rx="8" fill="#040c16" stroke="#1e3a5f"/>
+  <text x="710" y="310" fill="#fbbf24" font-family="Consolas, monospace" font-size="11">[ADMIN] CHECKOUT_SUCCESS | password=[PROTEGIDO]</text>
+  <text x="710" y="330" fill="#34d399" font-family="Consolas, monospace" font-size="10.5">↳ chain_sha256: 9f4c2b81e7a03d55c1...</text>
+  <text x="710" y="352" fill="#93c5fd" font-family="Consolas, monospace" font-size="11">[ADMIN] VENTA_CANCELADA_ROLLBACK | stock +2</text>
+  <text x="710" y="372" fill="#34d399" font-family="Consolas, monospace" font-size="10.5">↳ chain_sha256: 3a81e04b92c71f890e...</text>
+
+  <rect x="698" y="398" width="382" height="86" rx="10" fill="#071728" stroke="#4cbfdc" stroke-width="1"/>
+  <text x="714" y="422" fill="#4cbfdc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">📱 Simulador CSSM (390px) + Bottom Sheet Admin</text>
+  <text x="714" y="444" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Alta dinámica por departamento (Papelería / Juguetes / Helados)</text>
+  <text x="714" y="464" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Checkout con PIN de 4 dígitos, QR SVG y Exportación XML</text>
+</svg>

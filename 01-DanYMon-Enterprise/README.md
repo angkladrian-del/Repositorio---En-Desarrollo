@@ -1,32 +1,35 @@
 # 📚 Dan&Mon Enterprise — Plataforma ERP & E-Commerce Comercial
 
-> **🚀 [Abrir Tour HTML Interactivo en Vivo](./demo/index.html)** *(No requiere servidor PHP ni base de datos)*
+> **🚀 [Abrir Tour ERP Interactivo de 8 pasos (En Vivo)](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/01-DanYMon-Enterprise/demo/)** *(También disponible localmente en [./demo/index.html](./demo/index.html))*
 
-Sistema web integral de gestión empresarial, tienda online y analítica en tiempo real diseñado para un comercio multidepartamental (**Papelería**, **Juguetería** y **Heladería**), construido sin frameworks pesados sobre **PHP 8+**, **MySQL / TiDB Cloud** y **Vanilla JS ES6+**.
+[![Vista previa del Tour Interactivo Dan&Mon Enterprise](./assets/tour-preview.svg)](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/01-DanYMon-Enterprise/demo/)
+
+Sistema web integral de gestión empresarial, tienda online y analítica en tiempo real diseñado para un comercio multidepartamental (**Papelería**, **Juguetería** y **Heladería**), desarrollado por **Angel Sifuentes** sobre **PHP 8+**, **MySQL / TiDB Cloud** y **Vanilla JS ES6+** sin frameworks pesados.
 
 ---
 
 > ### 🔒 Aviso de Confidencialidad y Ciberseguridad
-> **Esta carpeta contiene un Tour HTML interactivo con datos sintéticos, documentación arquitectónica y muestras de código sanitizadas con fines de evaluación laboral.**  
-> Por protección de propiedad intelectual, datos personales y seguridad operativa, el código de producción completo, variables `.env`, certificados, llaves de API y bases de datos reales se mantienen estrictamente en repositorios privados.
+> **Esta carpeta contiene un Tour HTML interactivo de 8 pasos con datos sintéticos, documentación arquitectónica y muestras PHP sanitizadas.**  
+> El código fuente completo de producción, variables `.env`, certificados, llaves de API y bases de datos reales permanecen en repositorios privados.
 
 ---
 
-## 🚀 Capacidades y Módulos Exhibidos
+## 🧭 Qué puedes probar en el Tour ERP (8 Pasos)
 
-- **Tour HTML Interactivo ([demo/](./demo/index.html)):** Recorrido guiado de 6 pasos con selector de rol en vivo (`Visitante` / `Cliente` / `Admin`), simulador de vista Móvil (`CSSM`) con **Admin Launcher táctil**, **ChronoSkin** y gráficas interactivas **Chart.js**.
-- **Flujo E-Commerce Completo:** Carrito persistente, Checkout autenticado, modalidad de recolección en tienda con **PIN de 4 dígitos y Código QR**, soporte multipasarela (Mercado Pago Sandbox, SPEI, Mostrador, PayPal) y generación de Nota de Venta.
-- **Dashboard Ejecutivo & KPIs:** Indicadores de existencias, semáforo de stock crítico, márgenes proyectados y distribución departamental en tiempo real.
-- **Inventario Multidepartamental & Kardex:** Campos adaptativos por departamento, bloqueo transaccional pesimista (`FOR UPDATE`) contra condiciones de carrera y motor nativo XML para lectura/exportación `.xlsx` sin dependencias externas.
-- **Cupones Antifraude & Directorio con Cron:** Normalización canónica de correos electrónicos (anti-aliasing `+etiqueta` y puntos en Gmail), gestión de encargos/abonos y motor Cron de recordatorios con control de enfriamiento diario.
-- **Arquitectura Resiliente (Auto-Failover):** Conmutación automática entre clúster en la nube (**TiDB Cloud Serverless con TLS**) y nodo local (**MySQL / XAMPP**).
-- **Auditoría Criptográfica SHA-256:** Logs diarios segregados (`logAdmin` / `logUser`) con sanitización de claves sensibles, prevención CRLF y encadenamiento criptográfico (`Hash-Chaining SHA-256`).
+1. **Dashboard Ejecutivo ERP:** KPIs de stock y valorización, semáforo de reorden y gráficas Chart.js que reaccionan ante cambios reales del sandbox.
+2. **Inventario Multidepartamental & Alta Dinámica:** Formulario adaptativo por línea de negocio (mayoreo, edad/apartado, congelador/piezas por caja), ajustes Kardex `+5 / -1` y generación/descarga de reporte XML OpenSpreadsheet.
+3. **Notas de Venta Admin (ACID):** Cambio de estado de entrega y cancelación con **devolución atómica de stock** al inventario y al Kardex.
+4. **Vitrina Pública, ChronoSkin y Reordenamiento Admin:** Reflejo instantáneo de productos nuevos, búsqueda, filtro y temas estacionales con partículas.
+5. **Checkout E-Commerce:** Cupón antifraude `DEMO20`, selección de pasarela y generación de Nota con PIN de 4 dígitos y QR en SVG.
+6. **Promos, Encargos & Cron:** Normalización canónica de correos Gmail (puntos y `+etiquetas`), registro de abonos y salida JSON simulada del motor Cron.
+7. **Auto-Failover, Logs SHA-256 & Código PHP:** Simulador de caída de TiDB Cloud a MySQL Local, consola en vivo con **Hash-Chaining SHA-256** y visor de patrones PHP sanitizados.
+8. **Responsividad CSSM & Admin Launcher Táctil:** Simulador móvil con barra inferior y hoja táctil administrativa.
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-- **Backend:** PHP 8.2+ (Modular / POO, Prepared Statements, Transacciones ACID).
+- **Backend:** PHP 8.2+ (Modular / POO, Prepared Statements, Transacciones ACID `FOR UPDATE`).
 - **Bases de Datos:** MySQL 8.0 / TiDB Cloud Serverless (TLS) + Local Fallback.
 - **Frontend:** Vanilla JavaScript (ES6+), HTML5 Semántico, CSS3 Adaptativo Zero-FOUC (`CSSP` Escritorio, `CSST` Tablet, `CSSM` Móvil).
 - **Integraciones & Librerías:** Google Identity Services (OAuth 2.0), Mercado Pago API, Chart.js, Lucide Icons, Docker.
@@ -37,8 +40,10 @@ Sistema web integral de gestión empresarial, tienda online y analítica en tiem
 
 ```
 01-DanYMon-Enterprise/
-├── README.md                                  # Ficha técnica y aviso de seguridad
-├── demo/                                      # Tour HTML Interactivo (100% Frontend Sandbox)
+├── README.md                                  # Ficha técnica y guía del Tour
+├── assets/
+│   └── tour-preview.svg                       # Vista previa visual del sistema
+├── demo/                                      # Tour ERP Interactivo (8 pasos, 100% Frontend)
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js

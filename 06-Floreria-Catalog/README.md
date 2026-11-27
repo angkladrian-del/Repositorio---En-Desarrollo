@@ -1,4 +1,6 @@
-# 🌸 Florería Enterprise — Catálogo & UI Showcase
+# 🌸 Florería — Catálogo & UI Showcase
+
+> **🌸 [Ver Catálogo Responsivo en Vivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/06-Floreria-Catalog/)** *(También disponible localmente en [./index.html](./index.html))*
 
 Módulo de interfaz y catálogo digital responsivo para floristería y botánica comercial, enfocado en presentación estética de productos y navegación intuitiva.
 
