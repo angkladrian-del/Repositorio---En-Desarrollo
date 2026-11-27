@@ -1,22 +1,13 @@
-# 🌸 Florería — Catálogo & UI Showcase
+# 🌸 Florería — Ejercicio Secundario de Maquetación CSS3
 
-> **🌸 [Ver Catálogo Responsivo en Vivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/06-Floreria-Catalog/)** *(También disponible localmente en [./index.html](./index.html))*
+> **🌸 [Ver Maquetación en Vivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/06-Floreria-Catalog/)** *(También local en [./index.html](./index.html))*
 
-Módulo de interfaz y catálogo digital responsivo para floristería y botánica comercial, enfocado en presentación estética de productos y navegación intuitiva.
-
----
-
-## 🚀 Características
-
-- **Diseño UI Temático:** Paleta de colores armónica adaptada a retail floral con tipografía moderna y microinteracciones.
-- **Estructura Modular:** Cabecera fija, catálogo segmentado por categorías y tarjetas de producto con precios y descripciones.
-- **CSS Nativo:** Construido sin dependencias de frameworks CSS externos, demostrando dominio de Flexbox, CSS Grid y variables nativas.
-- **Responsive Design:** Adaptabilidad completa para dispositivos móviles, tablets y monitores de escritorio.
+Práctica de interfaz y catálogo digital responsivo construida con **HTML5 semántico** y **CSS3 puro** (sin frameworks externos), presentada como ejercicio secundario de diseño visual.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## 🚀 Qué incluye
 
-- **HTML5:** Marcado semántico optimizado para accesibilidad.
-- **CSS3:** Sistema de estilos puro (`styles.css`), layouts modernos y transiciones fluidas.
-- **JavaScript:** Interactividad de catálogo y control de interfaz.
+- **Tarjetas de Catálogo Visual:** Grilla responsiva con tarjetas de producto, precios e iconografía SVG propia (`icons/`).
+- **Tema Claro / Oscuro Automático:** Adaptación vía `@media (prefers-color-scheme: dark)` con variables CSS nativas.
+- **Sin Backend:** Maquetación puramente estática orientada a demostrar layout con Flexbox/Grid.

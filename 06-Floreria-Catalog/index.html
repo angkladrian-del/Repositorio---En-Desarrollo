@@ -3,9 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Florería — Catálogo UI Showcase</title>
+    <title>Florería — Ejercicio de Maquetación CSS3</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/forms.css">
+    <style>
+        .catalog-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .flower-card {
+            background-color: var(--fondo-sidebar);
+            border: 1px solid var(--color-borde);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.18s ease;
+        }
+        .flower-card:hover {
+            transform: translateY(-2px);
+        }
+        .flower-visual {
+            height: 110px;
+            border-radius: 10px;
+            background-color: var(--fondo-hover);
+            border: 1px solid var(--color-borde);
+            display: grid;
+            place-items: center;
+            padding: 12px;
+        }
+        .flower-visual img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+        .flower-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            width: fit-content;
+        }
+        .flower-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .demo-note-pill {
+            display: inline-block;
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--warning-bg);
+            color: var(--warning-text);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
     <header class="cabecera-global">
@@ -14,8 +75,8 @@
             <h1><a href="index.html">Florería</a></h1>
         </div>
         <div class="acciones-derecha">
-            <button type="button" class="btn-secundario" onclick="mostrarSeccion('sesion')">Iniciar Sesión</button>
-            <button type="button" class="btn-primario" onclick="mostrarSeccion('registro')">Registrarse</button>
+            <button type="button" class="btn-secundario" onclick="mostrarSeccion('sesion')">Iniciar Sesión (UI)</button>
+            <button type="button" class="btn-primario" onclick="mostrarSeccion('registro')">Registrarse (UI)</button>
         </div>
     </header>
 
@@ -27,72 +88,76 @@
                     <li><a href="#arreglos" data-tab="arreglos" onclick="mostrarSeccion('arreglos', this); return false;">💐 Arreglos Florales</a></li>
                     <li><a href="#flores" data-tab="flores" onclick="mostrarSeccion('flores', this); return false;">🌹 Flores Individuales</a></li>
                     <li><a href="#plantas" data-tab="plantas" onclick="mostrarSeccion('plantas', this); return false;">🪴 Plantas y Macetas</a></li>
-                    <li><a href="#config" data-tab="config" onclick="mostrarSeccion('config', this); return false;">⚙️ Configuración UI</a></li>
+                    <li><a href="#config" data-tab="config" onclick="mostrarSeccion('config', this); return false;">⚙️ Maquetación Config</a></li>
                 </ul>
             </nav>
         </aside>
 
         <main class="area-trabajo">
             <div class="contenido">
-                <div class="form-box" id="vista-contenido">
-                    <h2>Bienvenido a la Florería</h2>
-                    <p style="color: var(--color-texto-suave); font-size: 16px; margin-bottom: 20px;">
-                        Vitrina comercial responsiva construida con HTML5 y CSS3 nativo (sin frameworks externos), con adaptación automática claro/oscuro.
-                    </p>
-                    <h3>Catálogo Destacado (Modo Demo Estático)</h3>
-                    <p style="color: var(--color-texto-suave);">Selecciona cualquier categoría del menú lateral para previsualizar las secciones de la interfaz.</p>
-                </div>
+                <div class="panel-box" id="vista-contenido"></div>
             </div>
         </main>
     </div>
 
     <footer>
-        <p>&copy; 2026 Florería — UI Showcase de Portafolio (Sin datos reales ni backend).</p>
+        <p>&copy; 2026 Florería — Ejercicio secundario de maquetación HTML5 y CSS3 nativo (sin backend).</p>
     </footer>
 
     <script>
+        const CATALOGO = {
+            arreglos: [
+                { nombre: 'Ramo Primaveral', categoria: 'Arreglo de Mano', precio: '$380 MXN', detalle: 'Combinación de rosas y follaje fresco en papel kraft.', icono: 'icons/inicio.svg' },
+                { nombre: 'Centro Botánico Minimalista', categoria: 'Centro de Mesa', precio: '$520 MXN', detalle: 'Base cerámica con flores de temporada y eucalipto.', icono: 'icons/plantas.svg' },
+                { nombre: 'Caja Floral Clásica', categoria: 'Edición Regalo', precio: '$450 MXN', detalle: 'Presentación en caja rígida con lazo satinado.', icono: 'icons/inicio.svg' }
+            ],
+            flores: [
+                { nombre: 'Rosa Roja Clásica', categoria: 'Tallo Individual', precio: '$35 MXN', detalle: 'Tallo largo seleccionado con hidratación.', icono: 'icons/inicio.svg' },
+                { nombre: 'Girasol Natural', categoria: 'Tallo Individual', precio: '$45 MXN', detalle: 'Flor de temporada ideal para ramos personalizados.', icono: 'icons/inicio.svg' },
+                { nombre: 'Tulipán Holandés', categoria: 'Edición Especial', precio: '$60 MXN', detalle: 'Disponible en tonos amarillo, rosa y blanco.', icono: 'icons/plantas.svg' }
+            ],
+            plantas: [
+                { nombre: 'Venus Atrapamoscas', categoria: 'Planta Carnívora', precio: '$165 MXN', detalle: 'Maceta de 3" con sustrato de turba húmeda.', icono: 'icons/carnivoras.svg' },
+                { nombre: 'Monstera Deliciosa', categoria: 'Interior', precio: '$290 MXN', detalle: 'Follaje tropical resistente a luz indirecta.', icono: 'icons/plantas.svg' },
+                { nombre: 'Trío de Suculentas', categoria: 'Maceta Cerámica', precio: '$195 MXN', detalle: 'Bajo riego, ideal para escritorio.', icono: 'icons/plantas.svg' }
+            ]
+        };
+
         const SECCIONES = {
             inicio: {
-                titulo: 'Bienvenido a la Florería',
-                desc: 'Vitrina comercial responsiva construida con HTML5 y CSS3 nativo (sin frameworks externos), con adaptación automática claro/oscuro.',
-                sub: 'Catálogo Destacado (Modo Demo Estático)',
-                detalle: 'Selecciona cualquier categoría del menú lateral para previsualizar las secciones de la interfaz.'
+                titulo: 'Catálogo Botánico — Ejercicio de Maquetación CSS3',
+                desc: 'Práctica visual responsiva construida sin frameworks CSS, con adaptación automática a modo claro y oscuro mediante variables nativas.',
+                items: [...CATALOGO.arreglos.slice(0, 2), ...CATALOGO.plantas.slice(0, 2)]
             },
             arreglos: {
                 titulo: '💐 Arreglos Florales',
-                desc: 'Selección de diseños florales por temporada con tarjetas responsivas en Flexbox/Grid.',
-                sub: 'Ejemplos de presentación (Demo)',
-                detalle: 'Ramo Primaveral ($380 MXN) · Centro Botánico Minimalista ($520 MXN) · Caja Floral Clásica ($450 MXN).'
+                desc: 'Tarjetas de presentación responsivas en CSS Grid con iconografía vectorial.',
+                items: CATALOGO.arreglos
             },
             flores: {
                 titulo: '🌹 Flores Individuales',
-                desc: 'Vista optimizada para selección por tallo o especie individual con contraste adaptativo.',
-                sub: 'Variedades de muestra',
-                detalle: 'Rosa Roja ($35 MXN) · Girasol ($45 MXN) · Tulipán ($60 MXN) · Lisianthus ($40 MXN).'
+                desc: 'Vista por tallo o especie individual con contraste adaptativo.',
+                items: CATALOGO.flores
             },
             plantas: {
                 titulo: '🪴 Plantas, Macetas y Carnívoras',
-                desc: 'Catálogo botánico con iconografía vectorial SVG personalizada incluida en el proyecto.',
-                sub: 'Ejemplos de colección',
-                detalle: 'Venus Atrapamoscas (Maceta 3") · Monstera Deliciosa · Suculentas de Interior.'
+                desc: 'Catálogo botánico utilizando los iconos SVG propios incluidos en icons/.',
+                items: CATALOGO.plantas
             },
             config: {
-                titulo: '⚙️ Configuración del Sistema (Demo UI)',
-                desc: 'Maquetación de formularios de administración en CSS3 puro.',
-                sub: 'Nota de arquitectura',
-                detalle: 'En este repositorio de portafolio se exhibe exclusivamente la capa de presentación estática.'
+                titulo: '⚙️ Maquetación de Configuración (Solo UI)',
+                desc: 'En este ejercicio secundario se muestra únicamente la capa de presentación estática sin formularios conectados a servidor.',
+                items: []
             },
             sesion: {
-                titulo: '🔐 Acceso de Usuario (Demo UI)',
-                desc: 'Vista de autenticación deshabilitada en el entorno estático de GitHub Pages.',
-                sub: 'Modo Showcase',
-                detalle: 'No recopila ni procesa credenciales reales.'
+                titulo: '🔐 Pantalla de Acceso (Solo UI)',
+                desc: 'Vista estática sin autenticación ni envío de credenciales.',
+                items: []
             },
             registro: {
-                titulo: '📝 Registro de Cliente (Demo UI)',
-                desc: 'Formulario modelo con estilos nativos de forms.css.',
-                sub: 'Modo Showcase',
-                detalle: 'Simulación puramente visual para evaluación de diseño CSS.'
+                titulo: '📝 Pantalla de Registro (Solo UI)',
+                desc: 'Maquetación de ejemplo basada en forms.css sin persistencia.',
+                items: []
             }
         };
 
@@ -101,18 +166,54 @@
             const box = document.getElementById('vista-contenido');
             box.innerHTML = '';
 
+            const pill = document.createElement('span');
+            pill.className = 'demo-note-pill';
+            pill.textContent = 'Ejercicio secundario de maquetación CSS3 · Sin backend';
+
             const h2 = document.createElement('h2');
             h2.textContent = info.titulo;
-            const p1 = document.createElement('p');
-            p1.style.cssText = 'color: var(--color-texto-suave); font-size: 16px; margin-bottom: 20px;';
-            p1.textContent = info.desc;
-            const h3 = document.createElement('h3');
-            h3.textContent = info.sub;
-            const p2 = document.createElement('p');
-            p2.style.color = 'var(--color-texto-suave)';
-            p2.textContent = info.detalle;
 
-            box.append(h2, p1, h3, p2);
+            const p1 = document.createElement('p');
+            p1.style.cssText = 'color: var(--color-texto-suave); font-size: 15px; margin: 6px 0 12px;';
+            p1.textContent = info.desc;
+
+            box.append(pill, h2, p1);
+
+            if (info.items && info.items.length > 0) {
+                const grid = document.createElement('div');
+                grid.className = 'catalog-cards-grid';
+                info.items.forEach(item => {
+                    const card = document.createElement('article');
+                    card.className = 'flower-card';
+
+                    const vis = document.createElement('div');
+                    vis.className = 'flower-visual';
+                    const img = document.createElement('img');
+                    img.src = item.icono;
+                    img.alt = item.nombre;
+                    vis.appendChild(img);
+
+                    const tag = document.createElement('span');
+                    tag.className = 'flower-tag';
+                    tag.textContent = item.categoria;
+
+                    const title = document.createElement('h3');
+                    title.textContent = item.nombre;
+                    title.style.margin = '0';
+
+                    const det = document.createElement('p');
+                    det.textContent = item.detalle;
+                    det.style.cssText = 'font-size:13px;color:var(--color-texto-suave);margin:0;flex:1;';
+
+                    const price = document.createElement('div');
+                    price.className = 'flower-price';
+                    price.textContent = item.precio;
+
+                    card.append(vis, tag, title, det, price);
+                    grid.appendChild(card);
+                });
+                box.appendChild(grid);
+            }
 
             document.querySelectorAll('.navegacion a').forEach(a => a.classList.remove('activo'));
             if (el) {
@@ -122,6 +223,8 @@
                 if (match) match.classList.add('activo');
             }
         }
+
+        document.addEventListener('DOMContentLoaded', () => mostrarSeccion('inicio'));
     </script>
 </body>
 </html>

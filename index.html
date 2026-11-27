@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Angel Sifuentes — Portafolio Full-Stack &amp; Demos Interactivas</title>
-    <meta name="description" content="Portafolio de Angel Sifuentes: Desarrollo Web Full-Stack (PHP 8+, MySQL, Vanilla JS) y Android (Kotlin). Prueba en vivo el Tour ERP de 8 pasos de Dan&amp;Mon Enterprise y 5 demos funcionales.">
+    <title>Angel Sifuentes — Portafolio Full-Stack Jr / Trainee</title>
+    <meta name="description" content="Portafolio de Angel Sifuentes: Desarrollador Web Full-Stack Jr / Trainee (PHP 8+, MySQL, JavaScript) y bases de Android Kotlin. Demos interactivas, muestras sanitizadas y pruebas unitarias.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -96,8 +96,8 @@
         }
         .hero h1 {
             margin: 0 0 10px;
-            font-size: clamp(24px, 4vw, 33px);
-            line-height: 1.15;
+            font-size: clamp(24px, 4vw, 32px);
+            line-height: 1.18;
         }
         .hero p {
             margin: 0 0 18px;
@@ -140,14 +140,24 @@
             gap: 7px;
         }
 
-        .security-banner {
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .evidence-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 13px 16px;
+            padding: 15px;
             font-size: 12.8px;
-            color: #d1fae5;
-            margin-bottom: 26px;
+            color: var(--muted);
+        }
+        .evidence-card h3 {
+            margin: 0 0 6px;
+            font-size: 13.5px;
+            color: var(--text);
         }
 
         .section-title {
@@ -172,6 +182,10 @@
             gap: 14px;
             transition: border-color 0.2s ease, transform 0.2s ease;
         }
+        .project-card.featured {
+            border-color: rgba(245, 166, 35, 0.55);
+            grid-column: span 2;
+        }
         .project-card:hover {
             border-color: var(--cyan);
             transform: translateY(-2px);
@@ -181,6 +195,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
         .card-tag {
             font-size: 11px;
@@ -196,6 +211,11 @@
             color: #6ee7b7;
             border-color: rgba(16, 185, 129, 0.35);
         }
+        .card-tag-sim {
+            background: rgba(76, 191, 220, 0.15);
+            color: var(--cyan);
+            border-color: rgba(76, 191, 220, 0.35);
+        }
         .project-card h3 {
             margin: 8px 0 6px;
             font-size: 17px;
@@ -210,6 +230,18 @@
             gap: 8px;
             flex-wrap: wrap;
         }
+        .secondary-bar {
+            margin-top: 22px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
 
         footer {
             margin-top: 42px;
@@ -221,7 +253,8 @@
         }
 
         @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; }
+            .hero, .evidence-grid { grid-template-columns: 1fr; }
+            .project-card.featured { grid-column: span 1; }
         }
     </style>
 </head>
@@ -230,128 +263,91 @@
         <header class="topbar">
             <div class="brand">
                 <span>👨‍💻 Angel Sifuentes</span>
-                <span class="brand-badge">Full-Stack PHP / JS &amp; Android Kotlin</span>
+                <span class="brand-badge">Desarrollador Web Full-Stack Jr / Trainee</span>
             </div>
             <nav class="nav-links">
-                <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🚀 Tour ERP Dan&amp;Mon (8 pasos)</a>
+                <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Tour Dan&amp;Mon (8 pasos)</a>
                 <a href="https://github.com/angkladrian-del" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Perfil GitHub</a>
-                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código Fuente</a>
+                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código y Pruebas</a>
             </nav>
         </header>
 
         <section class="hero">
             <div>
                 <div class="stack-pills">
-                    <span class="pill">PHP 8.2+</span>
-                    <span class="pill">MySQL / TiDB Cloud</span>
-                    <span class="pill">Vanilla JS ES6+</span>
-                    <span class="pill">Kotlin / Android</span>
-                    <span class="pill">Google APIs &amp; OAuth 2.0</span>
-                    <span class="pill">Seguridad OWASP</span>
+                    <span class="pill">PHP 8+</span>
+                    <span class="pill">MySQL</span>
+                    <span class="pill">JavaScript ES6+</span>
+                    <span class="pill">HTML5 / CSS3</span>
+                    <span class="pill">Kotlin / Android (Bases)</span>
                 </div>
-                <h1>Desarrollo sistemas web ERP, E-Commerce y APIs con enfoque en arquitectura y seguridad</h1>
+                <h1>Busco oportunidad como Desarrollador Full-Stack Jr / Trainee</h1>
                 <p>
-                    Portafolio técnico de <strong>Angel Sifuentes</strong>. Cada tarjeta te permite probar una <strong>demo interactiva en vivo</strong> con datos sintéticos (simulando interfaz y flujo operativo en navegador) y revisar muestras sanitizadas de arquitectura backend.
+                    Soy <strong>Angel Sifuentes</strong>. Construyo aplicaciones web administrativas, tiendas en línea e integraciones API con PHP, MySQL y JavaScript. En este sitio puedes explorar demos interactivas sin instalar servidor, revisar muestras sanitizadas de backend y ejecutar pruebas unitarias del repositorio.
                 </p>
                 <div class="card-actions">
-                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Probar Tour ERP Dan&amp;Mon (8 pasos)</a>
-                    <a href="05-PassAlea-SecurityTool/index.html" class="btn btn-cyan">🔐 Probar Pass_Alea en vivo</a>
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Abrir Tour Interactivo Dan&amp;Mon</a>
+                    <a href="05-PassAlea-SecurityTool/index.html" class="btn btn-cyan">🔐 Probar Pass_Alea (100% Real)</a>
                 </div>
             </div>
 
             <aside class="hero-preview-box">
-                <h3>✨ ¿Qué puedes operar en el Tour de Dan&amp;Mon?</h3>
+                <h3>🤖 Cómo trabajo con IA</h3>
                 <ul class="hero-preview-list">
-                    <li>📊 Dashboard KPI (Chart.js) reactivo desde el primer segundo</li>
-                    <li>➕ Alta dinámica por departamento + Kardex + Exportación XML</li>
-                    <li>🧾 Notas Admin con cancelación y devolución atómica de stock</li>
-                    <li>🛡️ Selector de Rol en vivo (Visitante / Cliente / Admin)</li>
-                    <li>🔄 Simulador Auto-Failover, Logs SHA-256 y Visor PHP</li>
-                    <li>📱 Vista Móvil CSSM con Bottom Nav y Admin Launcher</li>
+                    <li><strong>Apoyo:</strong> estructuración modular, prototipado UI y análisis de casos borde.</li>
+                    <li><strong>Corrección propia:</strong> manejo de errores en <code>Clipboard API</code> / <code>fetch</code>, revisión de consultas SQL y ajuste CSS por dispositivo.</li>
+                    <li><strong>Validación:</strong> pruebas unitarias (<code>tests/</code>), sintaxis (<code>php -l</code>, JS AST) y pruebas en XAMPP/MySQL.</li>
                 </ul>
             </aside>
         </section>
 
-        <div class="security-banner">
-            <strong>🔒 Alcance y Ciberseguridad:</strong> Estas demos operan 100% en el navegador con datos ficticios para evaluar la interfaz, los flujos RBAC y la arquitectura sin requerir instalación. El código comercial completo, credenciales y bases de datos reales permanecen en repositorios privados.
-        </div>
-
-        <section class="hero-preview-box" style="margin-bottom:26px;">
-            <h3>🤖 Flujo de Ingeniería Asistida por IA (Cómo trabajo, qué corrijo y cómo verifico)</h3>
-            <ul class="hero-preview-list">
-                <li><strong>Uso de IA:</strong> apoyo en estructuración modular, prototipado UI y análisis de casos borde.</li>
-                <li><strong>Revisión y corrección humana:</strong> auditoría de transacciones SQL (<code>FOR UPDATE</code>), manejo explícito de errores en navegador (fallbacks de <code>Clipboard API</code> y <code>fetch</code>), responsividad por perfil (<code>CSSP/CSST/CSSM</code>) y sanitización de muestras.</li>
-                <li><strong>Validación técnica:</strong> comprobación de sintaxis (<code>php -l</code>, JS AST), integridad DOM/enlaces, escaneo de secretos y pruebas funcionales locales por rol en XAMPP/MySQL.</li>
-            </ul>
+        <!-- MATRIZ TRANSPARENTE: QUÉ ES REAL VS SIMULADO VS DOCUMENTADO -->
+        <section class="evidence-grid">
+            <article class="evidence-card">
+                <h3>✅ 1. Funcional real en navegador</h3>
+                <strong>Pass_Alea</strong> ejecuta criptografía del navegador (<code>crypto.getRandomValues</code>) y <strong>Florería</strong> muestra maquetación HTML/CSS pura. Además hay pruebas automatizadas en <code>tests/</code>.
+            </article>
+            <article class="evidence-card">
+                <h3>🖥️ 2. Demos simuladas en JS</h3>
+                El <strong>Tour de Dan&amp;Mon</strong>, <strong>HappyDanYMonPets</strong>, <strong>Javs</strong> y el <strong>Preview Android</strong> simulan flujos en frontend con datos ficticios; no ejecutan PHP, MySQL, Google Calendar ni Android real en GitHub Pages.
+            </article>
+            <article class="evidence-card">
+                <h3>🔒 3. Muestras y código privado</h3>
+                Los patrones PHP/Kotlin sanitizados están en <code>src-samples/</code>. Las bases de datos, llaves <code>.env</code> y aplicaciones completas permanecen en repositorios privados.
+            </article>
         </section>
 
-        <h2 class="section-title">📂 Proyectos y Demos Interactivas</h2>
+        <h2 class="section-title">⭐ Proyectos Principales</h2>
 
         <div class="projects-grid">
-            <!-- 1. Dan&Mon Enterprise -->
-            <article class="project-card">
+            <!-- 1. Dan&Mon (PROTAGONISTA) -->
+            <article class="project-card featured">
                 <div>
                     <div class="card-top">
-                        <span class="card-tag card-tag-live">Tour ERP (8 pasos)</span>
-                        <span style="font-size:12px;color:var(--muted);">PHP 8 · MySQL · JS</span>
+                        <span class="card-tag card-tag-sim">Proyecto Principal · Simulación Tour 8 pasos + Muestras PHP</span>
+                        <span style="font-size:12px;color:var(--muted);">PHP 8 · MySQL · Vanilla JS · Chart.js</span>
                     </div>
-                    <h3>📚 Dan&amp;Mon Enterprise (ERP &amp; Tienda)</h3>
+                    <h3>📚 Dan&amp;Mon — Sistema Comercial y Panel Administrativo</h3>
                     <p>
-                        Plataforma full-stack multidepartamental con Dashboard KPI, Alta adaptativa, Notas con devolución atómica de stock, Checkout QR, Auto-Failover TiDB/Local y bitácora SHA-256.
+                        Proyecto más completo del portafolio. El Tour HTML simula desde el navegador el flujo de Dashboard KPI, Alta adaptativa por departamento, Cancelación de notas con retorno de stock, Checkout QR, Auto-Failover y bitácora SHA-256. Las implementaciones PHP sanitizadas y sus pruebas viven en la carpeta del repositorio.
                     </p>
                 </div>
                 <div class="card-actions">
-                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">Abrir Tour ERP →</a>
-                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código muestra</a>
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">Abrir Tour HTML (8 pasos) →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise/src-samples" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver muestras PHP</a>
                 </div>
             </article>
 
-            <!-- 2. HappyDanYMonPets -->
+            <!-- 2. Pass_Alea -->
             <article class="project-card">
                 <div>
                     <div class="card-top">
-                        <span class="card-tag card-tag-live">Demo UI / RBAC</span>
-                        <span style="font-size:12px;color:var(--muted);">Proyecto en desarrollo</span>
-                    </div>
-                    <h3>🐾 HappyDanYMonPets</h3>
-                    <p>
-                        Proyecto personal en desarrollo del mismo universo técnico que Dan&amp;Mon, adaptado a mascotas y especies exóticas con temas ambientales por hábitat, Día/Noche y matriz RBAC de 4 roles.
-                    </p>
-                </div>
-                <div class="card-actions">
-                    <a href="03-HappyDanYMonPets/demo/index.html" class="btn btn-cyan">Explorar Demo UI →</a>
-                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/03-HappyDanYMonPets" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver ficha</a>
-                </div>
-            </article>
-
-            <!-- 3. DanYMon Mobile App -->
-            <article class="project-card">
-                <div>
-                    <div class="card-top">
-                        <span class="card-tag card-tag-live">Simulador Android</span>
-                        <span style="font-size:12px;color:var(--muted);">Kotlin · Android SDK 34</span>
-                    </div>
-                    <h3>📱 Dan&amp;Mon Mobile App</h3>
-                    <p>
-                        Aplicación móvil nativa en Kotlin con Splash Screen API de Android 12+, diseño inmersivo Edge-to-Edge y manejo reactivo de WindowInsetsCompat para barras gestuales y notch.
-                    </p>
-                </div>
-                <div class="card-actions">
-                    <a href="02-DanYMon-MobileApp/demo/index.html" class="btn btn-cyan">Ver Preview Android →</a>
-                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/02-DanYMon-MobileApp" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Kotlin</a>
-                </div>
-            </article>
-
-            <!-- 4. Pass_Alea -->
-            <article class="project-card">
-                <div>
-                    <div class="card-top">
-                        <span class="card-tag card-tag-live">100% Funcional</span>
+                        <span class="card-tag card-tag-live">Ejecución 100% Real en Cliente</span>
                         <span style="font-size:12px;color:var(--muted);">Web Crypto API · JS</span>
                     </div>
-                    <h3>🔐 Pass_Alea — Security Tool</h3>
+                    <h3>🔐 Pass_Alea — Generador de Contraseñas</h3>
                     <p>
-                        Generador criptográfico de contraseñas basado en <code>crypto.getRandomValues()</code>, regla anti-repetición de tipos adyacentes y medidor de entropía en tiempo real sin dependencias.
+                        Aplicación real sin backend basada en <code>crypto.getRandomValues()</code>, regla anti-repetición de categorías adyacentes, indicador de fortaleza y fallback de portapapeles con manejo de errores. Incluye pruebas unitarias en <code>tests/</code>.
                     </p>
                 </div>
                 <div class="card-actions">
@@ -360,45 +356,78 @@
                 </div>
             </article>
 
-            <!-- 5. Javs Peluquería API -->
+            <!-- 3. Javs Peluquería API -->
             <article class="project-card">
                 <div>
                     <div class="card-top">
-                        <span class="card-tag card-tag-live">Demo UI + API Sample</span>
+                        <span class="card-tag card-tag-sim">Simulación UI + Muestras API PHP</span>
                         <span style="font-size:12px;color:var(--muted);">PHP · Google Calendar v3</span>
                     </div>
                     <h3>💈 Javs Peluquería &amp; Calendar API</h3>
                     <p>
-                        Sistema de reservaciones con modo claro/oscuro, validación de disponibilidad horaria en modo showcase y arquitectura REST preparada para Google Calendar API v3 (OAuth2 Service Account).
+                        Interfaz de reservas con modo claro/oscuro que funciona en modo simulado estático (sin conexión activa a Google Calendar) y muestras PHP modelo para consultar y agendar eventos RFC 3339 vía Service Account.
                     </p>
                 </div>
                 <div class="card-actions">
-                    <a href="04-JavsPeluqueria-API/public/index.html" class="btn btn-cyan">Probar Reservas →</a>
-                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/04-JavsPeluqueria-API" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver API Sample</a>
+                    <a href="04-JavsPeluqueria-API/public/index.html" class="btn btn-cyan">Probar UI Simulada →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/04-JavsPeluqueria-API" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver muestras PHP</a>
                 </div>
             </article>
 
-            <!-- 6. Florería Catalog -->
+            <!-- 4. HappyDanYMonPets -->
             <article class="project-card">
                 <div>
                     <div class="card-top">
-                        <span class="card-tag card-tag-live">UI Showcase</span>
-                        <span style="font-size:12px;color:var(--muted);">HTML5 · CSS3 Puro</span>
+                        <span class="card-tag card-tag-sim">Simulación UI · En desarrollo</span>
+                        <span style="font-size:12px;color:var(--muted);">PHP · MySQL · CSS Variables</span>
                     </div>
-                    <h3>🌸 Florería — Catálogo UI</h3>
+                    <h3>🐾 HappyDanYMonPets</h3>
                     <p>
-                        Vitrina comercial responsiva construida en HTML5 y CSS3 nativo con temática botánica claro/oscuro, navegación interactiva por categorías y diseño adaptable sin frameworks.
+                        Variante personal en desarrollo basada en la misma estructura de Dan&amp;Mon para tienda de mascotas. La demo simula en JS el cambio de temas por hábitat (Día/Noche) y visibilidad por roles sin backend conectado.
                     </p>
                 </div>
                 <div class="card-actions">
-                    <a href="06-Floreria-Catalog/index.html" class="btn btn-cyan">Ver Catálogo →</a>
-                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/06-Floreria-Catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código fuente</a>
+                    <a href="03-HappyDanYMonPets/demo/index.html" class="btn btn-cyan">Explorar Demo Simulada →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/03-HappyDanYMonPets" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver ficha</a>
+                </div>
+            </article>
+
+            <!-- 5. Dan&Mon Mobile App -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-sim">Simulador HTML de UI Kotlin</span>
+                        <span style="font-size:12px;color:var(--muted);">Kotlin · Android SDK 34</span>
+                    </div>
+                    <h3>📱 Dan&amp;Mon Mobile (Kotlin)</h3>
+                    <p>
+                        Contiene el archivo fuente <code>MainActivity.kt</code> (<code>installSplashScreen()</code>, <code>enableEdgeToEdge()</code> y <code>WindowInsetsCompat</code>). El enlace abre un simulador HTML explicativo, no la app Android ejecutándose.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="02-DanYMon-MobileApp/demo/index.html" class="btn btn-cyan">Ver Simulador HTML →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/blob/main/02-DanYMon-MobileApp/src/MainActivity.kt" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver MainActivity.kt</a>
                 </div>
             </article>
         </div>
 
+        <!-- EJERCICIO SECUNDARIO (NO COMPITE CON PROYECTOS PRINCIPALES) -->
+        <section class="secondary-bar">
+            <div>
+                <span class="card-tag" style="margin-bottom:6px;display:inline-block;">Ejercicio Secundario de Maquetación CSS3</span>
+                <h3 style="margin:4px 0;">🌸 Florería — Catálogo Estático</h3>
+                <p style="margin:0;font-size:13px;color:var(--muted);">
+                    Práctica temprana de diseño responsivo en HTML5 y CSS3 nativo con tarjetas visuales e iconos SVG (sin lógica backend).
+                </p>
+            </div>
+            <div class="card-actions">
+                <a href="06-Floreria-Catalog/index.html" class="btn btn-outline">Ver Maquetación →</a>
+                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/06-Floreria-Catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código CSS</a>
+            </div>
+        </section>
+
         <footer>
-            &copy; 2026 <strong>Angel Sifuentes</strong> — Portafolio de Muestra Técnica &amp; Arquitectura de Software · Todos los entornos demo operan con datos ficticios.
+            &copy; 2026 <strong>Angel Sifuentes</strong> — Portafolio de Postulación (Desarrollador Web Full-Stack Jr / Trainee) · Contacto vía GitHub / LinkedIn.
         </footer>
     </div>
 </body>
