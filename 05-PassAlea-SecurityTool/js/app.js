@@ -1,4 +1,4 @@
-﻿/* ── Character pools ──────────────────────────────────── */
+/* ── Character pools ──────────────────────────────────── */
 const POOL = {
   upper:   'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   lower:   'abcdefghijklmnopqrstuvwxyz',
