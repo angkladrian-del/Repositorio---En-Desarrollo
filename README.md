@@ -4,7 +4,7 @@
 
 - 🌐 **Sitio Web / Demos (GitHub Pages):** `https://angkladrian-del.github.io/Repositorio---En-Desarrollo/` *(requiere tener Pages activado en Settings)*
 - 🐙 **GitHub:** [github.com/angkladrian-del](https://github.com/angkladrian-del)
-- 💼 **Contacto profesional:** disponible vía LinkedIn o mensaje en GitHub *(para proteger credenciales y cuentas personales, no se publican teléfonos ni correos privados en este repositorio público)*.
+- 💼 **Contacto profesional:** disponible vía [LinkedIn](https://www.linkedin.com/in/angel-adrian-sifuentes-espinosa-30b161b6/) o mensaje en GitHub *(para proteger credenciales y cuentas personales, no se publican teléfonos ni correos privados en este repositorio público)*.
 
 ---
 
