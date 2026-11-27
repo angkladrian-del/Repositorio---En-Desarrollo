@@ -1,4 +1,4 @@
-# Ignorar secretos, entornos y archivos del sistema
+# Ignorar secretos, entornos, notas privadas de postulación y archivos del sistema
 .env
 *.env
 *.sql
@@ -13,3 +13,5 @@ node_modules/
 *.key
 credentials*.json
 service-account*.json
+GUIA_POSTULACION_Y_CV.md
+RESUMEN_PROYECTO_API_IA.md

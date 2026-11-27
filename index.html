@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Técnico &amp; Demos Interactivas — Desarrollo Full-Stack</title>
+    <meta name="description" content="Portafolio interactivo de proyectos Full-Stack (PHP, MySQL, JavaScript, Android Kotlin) con Tour HTML de Dan&amp;Mon, demos funcionales y arquitectura segura.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050d17;
+            --surface: #0b1b2e;
+            --card: #10263f;
+            --text: #f1f5f9;
+            --muted: #9eb7cf;
+            --border: #204264;
+            --cyan: #4cbfdc;
+            --amber: #f5a623;
+            --green: #10b981;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top right, #0d2642 0%, var(--bg) 55%);
+            color: var(--text);
+            line-height: 1.55;
+        }
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 60px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(76, 191, 220, 0.2);
+            margin-bottom: 28px;
+        }
+        .brand {
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-weight: 700;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            border: 1px solid transparent;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-amber { background: var(--amber); color: #071827; }
+        .btn-cyan { background: var(--cyan); color: #051627; }
+        .btn-outline { background: rgba(255,255,255,0.05); border-color: var(--border); color: var(--text); }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(16, 38, 63, 0.92), rgba(7, 22, 39, 0.96));
+            border: 1px solid rgba(76, 191, 220, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(24px, 4vw, 34px);
+            line-height: 1.15;
+        }
+        .hero p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 14.5px;
+        }
+        .stack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+        .pill {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(76, 191, 220, 0.12);
+            border: 1px solid rgba(76, 191, 220, 0.3);
+            color: var(--cyan);
+        }
+        .hero-preview-box {
+            background: #061320;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .hero-preview-box h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            color: var(--amber);
+        }
+        .hero-preview-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 12.5px;
+            color: var(--muted);
+            display: grid;
+            gap: 7px;
+        }
+
+        .security-banner {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 12.8px;
+            color: #d1fae5;
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 18px;
+        }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .project-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(245, 166, 35, 0.14);
+            color: var(--amber);
+            border: 1px solid rgba(245, 166, 35, 0.35);
+        }
+        .card-tag-live {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        .project-card h3 {
+            margin: 8px 0 6px;
+            font-size: 17px;
+        }
+        .project-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            margin-top: 42px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <span>💼 Portafolio Técnico</span>
+                <span class="brand-badge">Live Showcase &amp; Demos</span>
+            </div>
+            <nav class="nav-links">
+                <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🚀 Tour Interactivo Dan&amp;Mon</a>
+                <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositorio en GitHub</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div>
+                <div class="stack-pills">
+                    <span class="pill">PHP 8.2+</span>
+                    <span class="pill">MySQL / TiDB Cloud</span>
+                    <span class="pill">Vanilla JS ES6+</span>
+                    <span class="pill">Kotlin / Android</span>
+                    <span class="pill">Google APIs &amp; OAuth 2.0</span>
+                    <span class="pill">Seguridad OWASP</span>
+                </div>
+                <h1>Proyectos Web, ERP &amp; Móvil listos para explorar en vivo</h1>
+                <p>
+                    Este sitio reúne demostraciones interactivas y muestras sanitizadas de arquitectura.
+                    El proyecto principal (<strong>Dan&amp;Mon Enterprise</strong>) cuenta con un <strong>Tour HTML interactivo</strong> de 6 pasos para explorar sus capacidades reales sin exponer infraestructura privada.
+                </p>
+                <div class="card-actions">
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">🧭 Iniciar Tour de Dan&amp;Mon (6 pasos)</a>
+                    <a href="05-PassAlea-SecurityTool/index.html" class="btn btn-cyan">🔐 Probar Pass_Alea en vivo</a>
+                </div>
+            </div>
+
+            <aside class="hero-preview-box">
+                <h3>✨ ¿Qué incluye el Tour HTML de Dan&amp;Mon?</h3>
+                <ul class="hero-preview-list">
+                    <li>✅ Selector de Rol en vivo (Visitante / Cliente / Admin)</li>
+                    <li>✅ Vista Escritorio (CSSP) y Móvil con Admin Launcher (CSSM)</li>
+                    <li>✅ Checkout con PIN de 4 dígitos, QR SVG y cupón antifraude</li>
+                    <li>✅ Dashboard Chart.js + Inventario con Kardex en vivo</li>
+                    <li>✅ Simulador Auto-Failover Nube/Local y Logs SHA-256</li>
+                </ul>
+            </aside>
+        </section>
+
+        <div class="security-banner">
+            <strong>🔒 Confidencialidad y Ciberseguridad:</strong> Todas las demos operan 100% en el navegador con datos sintéticos. Por protección de propiedad intelectual y seguridad operativa, el código de producción, las credenciales, las llaves de API y las bases de datos reales permanecen en repositorios privados.
+        </div>
+
+        <h2 class="section-title">📂 Proyectos y Demos Interactivas</h2>
+
+        <div class="projects-grid">
+            <!-- 1. Dan&Mon Enterprise -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">Tour HTML Interactivo</span>
+                        <span style="font-size:12px;color:var(--muted);">PHP 8 · MySQL · JS</span>
+                    </div>
+                    <h3>📚 Dan&amp;Mon Enterprise (ERP &amp; Tienda)</h3>
+                    <p>
+                        Plataforma full-stack multidepartamental (Papelería, Juguetes, Helados) con Checkout, Dashboard KPI, Kardex, motor .xlsx nativo, ChronoSkin y conexión Auto-Failover TiDB Cloud / Local.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="01-DanYMon-Enterprise/demo/index.html" class="btn btn-amber">Abrir Tour HTML →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código muestra</a>
+                </div>
+            </article>
+
+            <!-- 2. HappyDanYMonPets -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">Demo UI / RBAC</span>
+                        <span style="font-size:12px;color:var(--muted);">Proyecto en desarrollo</span>
+                    </div>
+                    <h3>🐾 HappyDanYMonPets</h3>
+                    <p>
+                        Proyecto personal en desarrollo del mismo universo de Dan&amp;Mon, adaptado a mascotas y especies exóticas con temas ambientales por hábitat, modo Día/Noche y matriz RBAC de 4 roles.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="03-HappyDanYMonPets/demo/index.html" class="btn btn-cyan">Explorar Demo UI →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/03-HappyDanYMonPets" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver ficha</a>
+                </div>
+            </article>
+
+            <!-- 3. DanYMon Mobile App -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">Simulador Android</span>
+                        <span style="font-size:12px;color:var(--muted);">Kotlin · Android SDK 34</span>
+                    </div>
+                    <h3>📱 Dan&amp;Mon Mobile App</h3>
+                    <p>
+                        Aplicación móvil nativa en Kotlin con Splash Screen API de Android 12+, diseño inmersivo Edge-to-Edge y manejo reactivo de WindowInsetsCompat para barras gestuales y notch.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="02-DanYMon-MobileApp/demo/index.html" class="btn btn-cyan">Ver Preview Android →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/02-DanYMon-MobileApp" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Kotlin</a>
+                </div>
+            </article>
+
+            <!-- 4. Pass_Alea -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">100% Funcional</span>
+                        <span style="font-size:12px;color:var(--muted);">Web Crypto API · JS</span>
+                    </div>
+                    <h3>🔐 Pass_Alea — Security Tool</h3>
+                    <p>
+                        Generador criptográfico de contraseñas basado en <code>crypto.getRandomValues()</code>, regla anti-repetición de tipos adyacentes y medidor de entropía en tiempo real sin dependencias.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="05-PassAlea-SecurityTool/index.html" class="btn btn-cyan">Abrir Herramienta →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/05-PassAlea-SecurityTool" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código fuente</a>
+                </div>
+            </article>
+
+            <!-- 5. Javs Peluquería API -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">Demo UI + API Sample</span>
+                        <span style="font-size:12px;color:var(--muted);">PHP · Google Calendar v3</span>
+                    </div>
+                    <h3>💈 Javs Peluquería &amp; Calendar API</h3>
+                    <p>
+                        Sistema de reservaciones con modo claro/oscuro, validación de disponibilidad horaria en modo showcase y arquitectura REST preparada para Google Calendar API v3 (OAuth2 Service Account).
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="04-JavsPeluqueria-API/public/index.html" class="btn btn-cyan">Probar Reservas →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/04-JavsPeluqueria-API" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver API Sample</a>
+                </div>
+            </article>
+
+            <!-- 6. Florería Catalog -->
+            <article class="project-card">
+                <div>
+                    <div class="card-top">
+                        <span class="card-tag card-tag-live">UI Showcase</span>
+                        <span style="font-size:12px;color:var(--muted);">HTML5 · CSS3 Puro</span>
+                    </div>
+                    <h3>🌸 Florería — Catálogo UI</h3>
+                    <p>
+                        Vitrina comercial responsiva construida en HTML5 y CSS3 nativo con temática botánica claro/oscuro, navegación interactiva por categorías y diseño adaptable sin frameworks.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <a href="06-Floreria-Catalog/index.html" class="btn btn-cyan">Ver Catálogo →</a>
+                    <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/06-Floreria-Catalog" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Código fuente</a>
+                </div>
+            </article>
+        </div>
+
+        <footer>
+            &copy; 2026 — Portafolio de Muestra Técnica &amp; Arquitectura de Software · Todos los entornos demo operan con datos ficticios.
+        </footer>
+    </div>
+</body>
+</html>

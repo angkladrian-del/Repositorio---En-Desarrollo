@@ -1,29 +1,32 @@
-# 🐾 HappyDanYMonPets — Plataforma Especializada en Mascotas & Especies Exóticas
+# 🐾 HappyDanYMonPets — Proyecto Personal en Desarrollo
 
-Portal de comercio electrónico, catálogo y gestión de inventario para una división comercial enfocada en animales convencionales y especies exóticas (reptiles, aves, peces y pequeños mamíferos).
+> **🐾 [Explorar Demo UI / RBAC en Vivo](./demo/index.html)** *(Simulador frontend con datos ficticios)*
 
----
-
-> ### 🔒 Aviso de Confidencialidad y Portafolio de Muestra
-> **Este repositorio constituye una muestra técnica y profesional con fines de evaluación laboral.**  
-> Por motivos de confidencialidad comercial y derechos de autor, el código fuente privado completo, la base de datos de producción y los módulos de administración interna permanecen en un repositorio privado. Aquí se documenta la arquitectura técnica, modelo de roles y patrones de diseño visual implementados.
+Proyecto web personal en desarrollo, parte del mismo universo técnico que **Dan&Mon**. Mientras Dan&Mon digitaliza una papelería y comercio general, HappyDanYMonPets adapta la misma base arquitectónica hacia el sector de mascotas convencionales y especies exóticas (peces, reptiles, aves, felinos, caninos).
 
 ---
 
-## 🚀 Características y Arquitectura
+> ### 🔒 Aviso de Confidencialidad y Seguridad
+> **Esta carpeta exhibe únicamente una demo UI estática y documentación de arquitectura con fines de portafolio.**  
+> El código fuente privado, bases de datos y archivos de configuración permanecen fuera del repositorio público.
 
+---
+
+## 🚀 Funcionalidades Implementadas en el Proyecto
+
+- **Catálogo Dinámico por Hábitats y Especies:** Clasificación para Peces (río, manglar, mar), Reptiles, Aves, Felinos, Caninos y Exóticos, con fondos contextuales dinámicos y modo Día/Noche.
 - **Control de Acceso Basado en Roles (RBAC):**
-  - **Visitante:** Navegación por catálogo con vista pública segura sin acceso a datos de contacto directo.
-  - **Usuario Registrado:** Interfaz de compras con habilitación de widgets interactivos y atención de vendedores.
-  - **Operador:** Gestión de stock e inventario en piso de exhibición.
-  - **Super Administrador:** Reorganización drag-and-drop de vitrinas, métricas comerciales y administración global.
-- **Motor de Temas Dinámicos:** Sistema de estilos adaptativo con fondos contextuales según hábitat (fondo desértico para reptiles, fondo forestal para mamíferos/aves) y modo claro/oscuro persistente.
-- **Catálogo Dinámico de Especies:** Clasificación por hábitat, dieta, requerimientos de cuidado y control de existencias.
+  - **Visitante:** Vista pública segura del catálogo sin widgets de contacto directo.
+  - **Usuario Registrado:** Acceso a widgets de atención personalizada.
+  - **Operador:** Gestión de stock en exhibición y consulta de inventario.
+  - **Admin / SuperAdmin:** Reordenamiento de vitrina, métricas de inventario, carga masiva por lotes, control de proveedores y cuentas.
+- **Panel de Inventario & Kardex:** Alta individual, ajustes de stock, alertas de existencias bajas/agotadas, bitácora diaria y respaldos de base de datos.
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-- **Backend:** PHP 8+ (Gestión de sesiones, RBAC y consultas relacionales).
-- **Base de Datos:** MySQL (Gestión de artículos, carruseles dinámicos y roles).
-- **Frontend:** CSS3 con variables personalizadas y animaciones suaves, JavaScript Vanilla para interacciones.
+- **Backend:** PHP 8+ (Gestión de sesiones seguras, RBAC y consultas SQL).
+- **Base de Datos:** MySQL.
+- **Frontend:** Vanilla JavaScript (ES6+), CSS3 con variables temáticas y modo claro/oscuro.
+- **Flujo Asistido:** Desarrollo apoyado con herramientas de IA para revisión arquitectónica y optimización de código.

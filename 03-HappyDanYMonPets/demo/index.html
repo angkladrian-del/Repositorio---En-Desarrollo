@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyDanYMonPets — Demo UI &amp; RBAC (Proyecto Personal en Desarrollo)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            --card: rgba(255, 255, 255, 0.88);
+            --text: #064e3b;
+            --muted: #3f6257;
+            --border: rgba(16, 185, 129, 0.32);
+            --accent: #059669;
+        }
+        body.night {
+            --bg: linear-gradient(135deg, #061814 0%, #0b2922 100%);
+            --card: rgba(12, 37, 31, 0.88);
+            --text: #ecfdf5;
+            --muted: #a7f3d0;
+            --border: rgba(52, 211, 153, 0.3);
+            --accent: #34d399;
+        }
+        body.hab-peces { --bg: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); }
+        body.night.hab-peces { --bg: linear-gradient(135deg, #041527 0%, #082f49 100%); }
+        body.hab-reptiles { --bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
+        body.night.hab-reptiles { --bg: linear-gradient(135deg, #1f1406 0%, #3b2307 100%); }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.35s ease, color 0.25s ease;
+        }
+        .topbar {
+            background: rgba(6, 20, 28, 0.92);
+            color: #f8fafc;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn.active { background: #10b981; color: #042018; border-color: #10b981; }
+        .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 18px 50px; }
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .habitats { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+        .hab-btn {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+        .hab-btn.active { background: var(--accent); color: #041d15; border-color: var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+        .pet-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--accent);
+        }
+        .rbac-box { display: none; }
+        .rbac-box.visible { display: block; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <a href="../../index.html" class="btn">← Volver al Portafolio</a>
+            <strong>🐾 HappyDanYMonPets · Showcase UI (Proyecto Personal en Desarrollo)</strong>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span style="font-size:12px;color:#94a3b8;">Rol RBAC:</span>
+            <button type="button" class="btn active" data-role="visitante">Visitante</button>
+            <button type="button" class="btn" data-role="usuario">Usuario</button>
+            <button type="button" class="btn" data-role="operador">Operador</button>
+            <button type="button" class="btn" data-role="admin">Admin</button>
+            <button type="button" class="btn" id="btn-day-night">🌙 Modo Noche</button>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="glass">
+            <span class="badge">Extensión del ecosistema Dan&amp;Mon · Datos 100% ficticios</span>
+            <h1 style="margin:8px 0 6px;">Catálogo por Hábitats y Control de Acceso (RBAC)</h1>
+            <p style="margin:0;color:var(--muted);font-size:14px;">
+                Demuestra la adaptación visual por hábitat natural (Selva, Acuático, Desértico), conmutación Día/Noche y reglas de visibilidad según el rol en sesión.
+            </p>
+
+            <div class="habitats" id="habitat-tabs">
+                <button type="button" class="hab-btn active" data-hab="todos">🌿 Todos los Hábitats</button>
+                <button type="button" class="hab-btn" data-hab="peces">🐠 Peces (Río / Manglar / Mar)</button>
+                <button type="button" class="hab-btn" data-hab="reptiles">🦎 Reptiles (Desértico)</button>
+                <button type="button" class="hab-btn" data-hab="aves">🦜 Aves (Selva)</button>
+            </div>
+        </section>
+
+        <section class="grid" id="pets-grid"></section>
+
+        <section class="glass rbac-box" id="widget-contacto" style="margin-top:18px;">
+            <h3 style="margin:0 0 6px;">💬 Widget de Contacto Directo (Desbloqueado para Usuario / Operador / Admin)</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px;">
+                Los visitantes anónimos no ven canales directos de vendedor; al iniciar sesión se habilita la atención personalizada (simulado en esta demo, sin enlaces a números reales).
+            </p>
+        </section>
+
+        <section class="glass rbac-box" id="widget-erp" style="margin-top:14px;">
+            <h3 style="margin:0 0 6px;">📦 Panel Operativo de Stock y Kardex (Solo Operador / Admin)</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px;" id="erp-desc"></p>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const items = [
+                { name: 'Pez Betta Corona (Ejemplo)', hab: 'peces', env: 'Hábitat: Río · Día/Noche', stock: 12 },
+                { name: 'Camaleón Velado (Ejemplo)', hab: 'reptiles', env: 'Hábitat: Desierto / Terrario', stock: 3 },
+                { name: 'Agaporni Tropical (Ejemplo)', hab: 'aves', env: 'Hábitat: Selva', stock: 6 },
+                { name: 'Pez Disco Turquesa (Ejemplo)', hab: 'peces', env: 'Hábitat: Manglar / Agua Dulce', stock: 8 }
+            ];
+            let currentHab = 'todos';
+            let currentRole = 'visitante';
+
+            function renderGrid() {
+                const list = items.filter(i => currentHab === 'todos' || i.hab === currentHab);
+                const grid = document.getElementById('pets-grid');
+                grid.innerHTML = list.map(i => `
+                    <article class="pet-card">
+                        <span class="badge">${i.env}</span>
+                        <h3 style="margin:10px 0 6px;font-size:16px;">${i.name}</h3>
+                        <div style="font-size:12.5px;color:var(--muted);">
+                            ${(currentRole === 'operador' || currentRole === 'admin') ? `Stock interno: <strong>${i.stock}</strong>` : 'Disponible en catálogo demo'}
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            function updateRoleUI() {
+                document.getElementById('widget-contacto').classList.toggle('visible', currentRole !== 'visitante');
+                const erpBox = document.getElementById('widget-erp');
+                const showErp = currentRole === 'operador' || currentRole === 'admin';
+                erpBox.classList.toggle('visible', showErp);
+                if (showErp) {
+                    document.getElementById('erp-desc').textContent = currentRole === 'admin'
+                        ? 'Rol Admin: acceso total a métricas, reordenamiento de vitrina, carga masiva y cuentas.'
+                        : 'Rol Operador: acceso a consulta/ajuste de stock en exhibición y registro Kardex.';
+                }
+                renderGrid();
+            }
+
+            document.getElementById('habitat-tabs').addEventListener('click', e => {
+                if (!e.target.dataset.hab) return;
+                currentHab = e.target.dataset.hab;
+                document.querySelectorAll('.hab-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                document.body.classList.remove('hab-peces', 'hab-reptiles');
+                if (currentHab === 'peces' || currentHab === 'reptiles') {
+                    document.body.classList.add(`hab-${currentHab}`);
+                }
+                renderGrid();
+            });
+
+            document.querySelectorAll('[data-role]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentRole = btn.dataset.role;
+                    document.querySelectorAll('[data-role]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    updateRoleUI();
+                });
+            });
+
+            const dnBtn = document.getElementById('btn-day-night');
+            dnBtn.addEventListener('click', () => {
+                const isNight = document.body.classList.toggle('night');
+                dnBtn.textContent = isNight ? '☀️ Modo Día' : '🌙 Modo Noche';
+            });
+
+            updateRoleUI();
+        })();
+    </script>
+</body>
+</html>

@@ -27,7 +27,8 @@
             </div>
 
             <!-- Acciones del encabezado -->
-            <div class="header-actions">
+            <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
+                <a href="../../index.html" class="theme-toggle-btn" style="text-decoration:none;">← Portafolio</a>
                 <!-- Botón manual para cambiar entre Modo Claro y Modo Oscuro -->
                 <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema de color">
                     <span id="theme-icon">🌙</span>
@@ -45,10 +46,8 @@
             <!-- Banner de presentación (Hero) con logo y descripción -->
             <section class="hero-section">
                 <div class="logo-container">
-                    <!-- Logotipo oficial de la barbería -->
-                    <img src="pictures/logo.png" alt="Logo de JavsBarber Peluquería y Barbería" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <!-- Respaldo con icono si la imagen no carga -->
-                    <div class="logo-placeholder" style="display: none;">💈</div>
+                    <!-- Emblema vectorial/tipográfico de la barbería (sin dependencia externa) -->
+                    <div class="logo-placeholder" style="display: flex;">💈</div>
                 </div>
                 <span class="hero-tag">Estilo & Barbería Tradicional</span>
                 <h2 class="hero-title">Fusión de Peluquería & Barbería</h2>

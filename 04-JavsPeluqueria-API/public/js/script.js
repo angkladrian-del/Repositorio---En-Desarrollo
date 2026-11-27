@@ -120,16 +120,26 @@ async function updateAvailableTimeChips() {
     }
 
     // Consultar al backend los horarios ya reservados en Google Calendar para este día
+    // En entorno estático (GitHub Pages / file://) usa horarios de demostración sin errores de red
     let occupiedTimes = [];
-    try {
-        const barberVal = barberSelect ? barberSelect.value : '';
-        const res = await fetch(`api/obtener_horarios_ocupados.php?date=${dateInput.value}&barber=${encodeURIComponent(barberVal)}`);
-        const data = await res.json();
-        if (data && data.occupiedTimes) {
-            occupiedTimes = data.occupiedTimes.map(t => t.toUpperCase());
+    const isStaticShowcase = location.protocol === 'file:' || location.hostname.endsWith('github.io');
+    if (isStaticShowcase) {
+        occupiedTimes = ['11:00 AM', '03:00 PM'];
+    } else {
+        try {
+            const barberVal = barberSelect ? barberSelect.value : '';
+            const res = await fetch(`api/obtener_horarios_ocupados.php?date=${dateInput.value}&barber=${encodeURIComponent(barberVal)}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.occupiedTimes) {
+                    occupiedTimes = data.occupiedTimes.map(t => t.toUpperCase());
+                }
+            } else {
+                occupiedTimes = ['11:00 AM', '03:00 PM'];
+            }
+        } catch (e) {
+            occupiedTimes = ['11:00 AM', '03:00 PM'];
         }
-    } catch (e) {
-        // En caso de fallo de red, continuar sin bloquear excesivamente los chips
     }
 
     container.innerHTML = '';
@@ -240,33 +250,37 @@ async function handleFormSubmit(event) {
         serviceName: currentServiceName
     };
 
-    try {
-        // Envía la petición asíncrona POST al servidor backend PHP api/agendar_cita.php
-        const response = await fetch('api/agendar_cita.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload)
-        });
+    if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
+        showToast(`¡Cita simulada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉 (Modo Showcase sin Google Calendar activo)`);
+    } else {
+        try {
+            // Envía la petición asíncrona POST al servidor backend PHP api/agendar_cita.php
+            const response = await fetch('api/agendar_cita.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
 
-        const result = await response.json(); // Procesa la respuesta JSON recibida desde PHP
+            const result = await response.json(); // Procesa la respuesta JSON recibida desde PHP
 
-        if (response.ok && result.status === 'success') { // Si la respuesta HTTP es 200 y el estado es exitoso
-            if (result.data && result.data.googleCalendarRegistrado) {
-                showToast(`¡Cita confirmada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉 (Agendada automáticamente en Google Calendar)`);
-            } else if (result.data && result.data.notaGoogle) {
-                showToastHtml(`⚠️ La cita fue registrada en la web pero <strong>NO se agendó en Google Calendar</strong>.<br><small style="opacity:0.9;">Motivo: ${result.data.notaGoogle}</small>`, 15000, true);
-                console.error('Error Google Calendar:', result.data.notaGoogle);
-            } else {
-                showToast(`¡Cita confirmada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉`);
+            if (response.ok && result.status === 'success') { // Si la respuesta HTTP es 200 y el estado es exitoso
+                if (result.data && result.data.googleCalendarRegistrado) {
+                    showToast(`¡Cita confirmada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉 (Agendada automáticamente en Google Calendar)`);
+                } else if (result.data && result.data.notaGoogle) {
+                    showToastHtml(`⚠️ La cita fue registrada en la web pero <strong>NO se agendó en Google Calendar</strong>.<br><small style="opacity:0.9;">Motivo: ${result.data.notaGoogle}</small>`, 15000, true);
+                    console.error('Error Google Calendar:', result.data.notaGoogle);
+                } else {
+                    showToast(`¡Cita confirmada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉`);
+                }
+            } else { // Si hubo alguna observación desde el backend
+                showToast(`Aviso: ${result.message || 'Cita procesada'}`); // Muestra mensaje recibido del backend
             }
-        } else { // Si hubo alguna observación desde el backend
-            showToast(`Aviso: ${result.message || 'Cita procesada'}`); // Muestra mensaje recibido del backend
+        } catch (error) {
+            // Fallback visual en caso de pruebas locales sin servidor PHP activo
+            showToast(`¡Cita simulada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉 (Modo Showcase)`);
         }
-    } catch (error) {
-        // Fallback visual en caso de pruebas locales sin servidor PHP activo
-        showToast(`¡Cita confirmada para ${clientName} con ${barber} el ${date} a las ${selectedTime}! 🎉`);
     }
 
     const bookingForm = document.getElementById('booking-form'); // Obtiene la referencia al formulario

@@ -1,5 +1,7 @@
 # 📱 DanYMon Mobile App — Aplicación Móvil Nativa (Android / Kotlin)
 
+> **📱 [Abrir Simulador Interactivo Android / Kotlin](./demo/index.html)** *(Preview Edge-to-Edge & Splash Screen)*
+
 Aplicación móvil complementaria desarrollada en **Kotlin** para Android, diseñada para la consulta ágil de catálogo, inventario en piso de venta y seguimiento de pedidos comerciales.
 
 ---

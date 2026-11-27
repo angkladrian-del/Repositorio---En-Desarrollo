@@ -1,34 +1,35 @@
-# 📚 DanYMon Enterprise — Plataforma ERP & E-Commerce Comercial
+# 📚 Dan&Mon Enterprise — Plataforma ERP & E-Commerce Comercial
 
-Sistema web integral de gestión empresarial, catálogo comercial y analítica en tiempo real diseñado para un negocio multidepartamental con tres líneas comerciales simultáneas (**Papelería**, **Juguetería** y **Heladería**).
+> **🚀 [Abrir Tour HTML Interactivo en Vivo](./demo/index.html)** *(No requiere servidor PHP ni base de datos)*
 
----
-
-> ### 🔒 Aviso de Confidencialidad y Portafolio de Muestra
-> **Este repositorio constituye una muestra arquitectónica y de ingeniería de software con fines de portafolio laboral.**  
-> Por acuerdos de confidencialidad (NDA), normativas de protección de datos personales y secreto comercial, **la base de datos de producción real, el módulo de directorio confidencial de clientes, los volcados de respaldo y el código fuente propietario completo permanecen en repositorios privados**.  
-> En esta carpeta se exhiben la documentación de arquitectura, los patrones de diseño resiliente (Auto-Failover) y componentes modelo de analítica.
+Sistema web integral de gestión empresarial, tienda online y analítica en tiempo real diseñado para un comercio multidepartamental (**Papelería**, **Juguetería** y **Heladería**), construido sin frameworks pesados sobre **PHP 8+**, **MySQL / TiDB Cloud** y **Vanilla JS ES6+**.
 
 ---
 
-## 🚀 Capacidades y Módulos del Sistema
+> ### 🔒 Aviso de Confidencialidad y Ciberseguridad
+> **Esta carpeta contiene un Tour HTML interactivo con datos sintéticos, documentación arquitectónica y muestras de código sanitizadas con fines de evaluación laboral.**  
+> Por protección de propiedad intelectual, datos personales y seguridad operativa, el código de producción completo, variables `.env`, certificados, llaves de API y bases de datos reales se mantienen estrictamente en repositorios privados.
 
-- **Arquitectura de Base de Datos Resiliente (Auto-Failover):** Conmutación inteligente entre cluster en la nube (**Aiven Cloud MySQL**) y réplica local (**XAMPP**) con timeout controlado de 4 segundos.
-- **Autenticación Híbrida & Single Sign-On:** Soporte para inicio de sesión seguro tradicional con `password_hash` e integración con **Google Identity Services (OAuth 2.0 / GIS)**.
-- **Dashboard Ejecutivo & Business Intelligence:** Métricas KPI dinámicas en tiempo real (valorización de existencias, margen proyectado, alertas de reabastecimiento) y gráficos interactivos con **Chart.js**.
-- **Gestión Multidepartamental de Inventario:** Control de stock especializado con campos adaptativos por línea de negocio (e.g. congeladores y piezas por caja en helados, edades en juguetes, mayoreo en papelería).
-- **Motor Propio de Importación/Exportación XLSX:** Lector y exportador en PHP nativo capaz de parsear archivos Excel sin librerías externas pesadas.
-- **Auditoría Multinivel:** Sistema de logs transaccionales que segrega eventos administrativos (`logAdmin`) y de clientes (`logUser`) sanitizando información sensible.
+---
+
+## 🚀 Capacidades y Módulos Exhibidos
+
+- **Tour HTML Interactivo ([demo/](./demo/index.html)):** Recorrido guiado de 6 pasos con selector de rol en vivo (`Visitante` / `Cliente` / `Admin`), simulador de vista Móvil (`CSSM`) con **Admin Launcher táctil**, **ChronoSkin** y gráficas interactivas **Chart.js**.
+- **Flujo E-Commerce Completo:** Carrito persistente, Checkout autenticado, modalidad de recolección en tienda con **PIN de 4 dígitos y Código QR**, soporte multipasarela (Mercado Pago Sandbox, SPEI, Mostrador, PayPal) y generación de Nota de Venta.
+- **Dashboard Ejecutivo & KPIs:** Indicadores de existencias, semáforo de stock crítico, márgenes proyectados y distribución departamental en tiempo real.
+- **Inventario Multidepartamental & Kardex:** Campos adaptativos por departamento, bloqueo transaccional pesimista (`FOR UPDATE`) contra condiciones de carrera y motor nativo XML para lectura/exportación `.xlsx` sin dependencias externas.
+- **Cupones Antifraude & Directorio con Cron:** Normalización canónica de correos electrónicos (anti-aliasing `+etiqueta` y puntos en Gmail), gestión de encargos/abonos y motor Cron de recordatorios con control de enfriamiento diario.
+- **Arquitectura Resiliente (Auto-Failover):** Conmutación automática entre clúster en la nube (**TiDB Cloud Serverless con TLS**) y nodo local (**MySQL / XAMPP**).
+- **Auditoría Criptográfica SHA-256:** Logs diarios segregados (`logAdmin` / `logUser`) con sanitización de claves sensibles, prevención CRLF y encadenamiento criptográfico (`Hash-Chaining SHA-256`).
 
 ---
 
 ## 🛠️ Stack Tecnológico
 
-- **Backend:** PHP 8.2 (Modular, POO y procedural de alto rendimiento).
-- **Bases de Datos:** MySQL 8.0 gestionado en Aiven Cloud + Local.
-- **Contenedores & Despliegue:** Dockerfile para despliegue en Koyeb Cloud (Apache + PHP 8.2).
-- **Frontend:** JavaScript Vanilla (ES6+), HTML5 Semántico, CSS3 propio con diseño responsivo.
-- **APIs & Librerías:** Google OAuth 2.0 Client, Chart.js, Lucide Icons.
+- **Backend:** PHP 8.2+ (Modular / POO, Prepared Statements, Transacciones ACID).
+- **Bases de Datos:** MySQL 8.0 / TiDB Cloud Serverless (TLS) + Local Fallback.
+- **Frontend:** Vanilla JavaScript (ES6+), HTML5 Semántico, CSS3 Adaptativo Zero-FOUC (`CSSP` Escritorio, `CSST` Tablet, `CSSM` Móvil).
+- **Integraciones & Librerías:** Google Identity Services (OAuth 2.0), Mercado Pago API, Chart.js, Lucide Icons, Docker.
 
 ---
 
@@ -36,12 +37,21 @@ Sistema web integral de gestión empresarial, catálogo comercial y analítica e
 
 ```
 01-DanYMon-Enterprise/
-├── README.md                      # Ficha técnica y aviso de confidencialidad
+├── README.md                                  # Ficha técnica y aviso de seguridad
+├── demo/                                      # Tour HTML Interactivo (100% Frontend Sandbox)
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
 ├── docs/
-│   └── ARCHITECTURE.md            # Diagrama de flujo de datos y topología
-└── src-samples/
+│   └── ARCHITECTURE.md                        # Topología y decisiones de ingeniería
+└── src-samples/                               # Muestras sanitizadas sin secretos
     ├── auth/
-    │   └── conexion_failover_sample.php  # Muestra de conexión con Failover
-    └── controllers/
-        └── dashboard_kpi_sample.php      # Muestra de agregación analítica de KPIs
+    │   └── conexion_failover_sample.php       # Motor de conexión con Auto-Failover
+    ├── controllers/
+    │   ├── dashboard_kpi_sample.php           # Agregación analítica de KPIs
+    │   └── ventas_transaccion_sample.php      # Transacción atómica de stock (FOR UPDATE)
+    ├── security/
+    │   └── logger_hashchain_sample.php        # Bitácora con Hash-Chaining SHA-256
+    └── ui/
+        └── cargador_css_sample.php            # Cargador adaptativo Zero-FOUC (CSSP/CSST/CSSM)
 ```

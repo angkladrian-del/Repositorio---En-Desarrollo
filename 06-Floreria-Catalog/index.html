@@ -1,65 +1,127 @@
-<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5. -->
-<html lang="es-mx"> <!-- Idioma principal de la página (Español México). -->
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florería — Catálogo UI Showcase</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <header class="cabecera-global">
+        <div class="logo-container" style="display:flex;align-items:center;gap:12px;">
+            <a href="../index.html" class="btn-secundario" style="text-decoration:none;font-size:12px;padding:6px 10px;">← Portafolio</a>
+            <h1><a href="index.html">Florería</a></h1>
+        </div>
+        <div class="acciones-derecha">
+            <button type="button" class="btn-secundario" onclick="mostrarSeccion('sesion')">Iniciar Sesión</button>
+            <button type="button" class="btn-primario" onclick="mostrarSeccion('registro')">Registrarse</button>
+        </div>
+    </header>
 
-<head> <!-- Encabezado de metadatos del documento. -->
-    <meta charset="UTF-8"> <!-- Codificación de caracteres en UTF-8. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración de escala responsiva para móviles. -->
-    <title>Florería - Inicio</title> <!-- Título que se muestra en la pestaña del navegador. -->
-    <link rel="stylesheet" href="css/styles.css"> <!-- Enlace a la hoja de estilos globales. -->
-    <link rel="stylesheet" href="css/forms.css"> <!-- Enlace a la hoja de estilos de formularios. -->
-</head> <!-- Fin del encabezado de metadatos. -->
+    <div class="layout-inferior">
+        <aside class="sidebar-fija">
+            <nav class="navegacion">
+                <ul>
+                    <li><a href="#inicio" class="activo" data-tab="inicio" onclick="mostrarSeccion('inicio', this); return false;">🏠 Inicio</a></li>
+                    <li><a href="#arreglos" data-tab="arreglos" onclick="mostrarSeccion('arreglos', this); return false;">💐 Arreglos Florales</a></li>
+                    <li><a href="#flores" data-tab="flores" onclick="mostrarSeccion('flores', this); return false;">🌹 Flores Individuales</a></li>
+                    <li><a href="#plantas" data-tab="plantas" onclick="mostrarSeccion('plantas', this); return false;">🪴 Plantas y Macetas</a></li>
+                    <li><a href="#config" data-tab="config" onclick="mostrarSeccion('config', this); return false;">⚙️ Configuración UI</a></li>
+                </ul>
+            </nav>
+        </aside>
 
-<body> <!-- Cuerpo de la página web. -->
+        <main class="area-trabajo">
+            <div class="contenido">
+                <div class="form-box" id="vista-contenido">
+                    <h2>Bienvenido a la Florería</h2>
+                    <p style="color: var(--color-texto-suave); font-size: 16px; margin-bottom: 20px;">
+                        Vitrina comercial responsiva construida con HTML5 y CSS3 nativo (sin frameworks externos), con adaptación automática claro/oscuro.
+                    </p>
+                    <h3>Catálogo Destacado (Modo Demo Estático)</h3>
+                    <p style="color: var(--color-texto-suave);">Selecciona cualquier categoría del menú lateral para previsualizar las secciones de la interfaz.</p>
+                </div>
+            </div>
+        </main>
+    </div>
 
-    <!-- Cabecera Global de la Florería -->
-    <header class="cabecera-global"> <!-- Barra superior de navegación e identidad. -->
-        <div class="logo-container"> <!-- Contenedor del título o logotipo. -->
-            <h1><a href="index.html">Florería</a></h1> <!-- Nombre del sitio con enlace al inicio. -->
-        </div> <!-- Fin del contenedor de logotipo. -->
-        <div class="acciones-derecha"> <!-- Contenedor de botones de usuario a la derecha. -->
-            <a href="#" class="btn-secundario">Iniciar Sesión</a> <!-- Enlace a inicio de sesión. -->
-            <a href="#" class="btn-primario">Registrarse</a> <!-- Enlace al registro de usuario. -->
-        </div> <!-- Fin del contenedor de acciones. -->
-    </header> <!-- Fin de la cabecera global. -->
+    <footer>
+        <p>&copy; 2026 Florería — UI Showcase de Portafolio (Sin datos reales ni backend).</p>
+    </footer>
 
-    <!-- Layout de Dashboard con Barra Lateral y Área de Trabajo -->
-    <div class="layout-inferior"> <!-- Contenedor flexible principal de la interfaz. -->
-        <!-- Sidebar Fija -->
-        <aside class="sidebar-fija"> <!-- Barra lateral fija para navegación. -->
-            <nav class="navegacion"> <!-- Menú navegable del sistema. -->
-                <ul> <!-- Lista de enlaces del menú. -->
-                    <li><a href="index.html" class="activo">🏠 Inicio</a></li> <!-- Enlace a Inicio (Activo). -->
-                    <li><a href="#">💐 Arreglos Florales</a></li> <!-- Enlace al catálogo de arreglos. -->
-                    <li><a href="frente_class/flores_indi.html">🌹 Flores Individuales</a></li> <!-- Enlace a flores individuales. -->
-                    <li><a href="frente_class/plantas_macetas.html">🪴 Plantas y Macetas</a></li> <!-- Enlace a plantas y macetas. -->
-                    <li><a href="Inventario/config.html">⚙️ Configuración</a></li> <!-- Enlace al módulo de configuración. -->
-                </ul> <!-- Fin de la lista de enlaces. -->
-            </nav> <!-- Fin de la navegación. -->
-        </aside> <!-- Fin de la barra lateral. -->
+    <script>
+        const SECCIONES = {
+            inicio: {
+                titulo: 'Bienvenido a la Florería',
+                desc: 'Vitrina comercial responsiva construida con HTML5 y CSS3 nativo (sin frameworks externos), con adaptación automática claro/oscuro.',
+                sub: 'Catálogo Destacado (Modo Demo Estático)',
+                detalle: 'Selecciona cualquier categoría del menú lateral para previsualizar las secciones de la interfaz.'
+            },
+            arreglos: {
+                titulo: '💐 Arreglos Florales',
+                desc: 'Selección de diseños florales por temporada con tarjetas responsivas en Flexbox/Grid.',
+                sub: 'Ejemplos de presentación (Demo)',
+                detalle: 'Ramo Primaveral ($380 MXN) · Centro Botánico Minimalista ($520 MXN) · Caja Floral Clásica ($450 MXN).'
+            },
+            flores: {
+                titulo: '🌹 Flores Individuales',
+                desc: 'Vista optimizada para selección por tallo o especie individual con contraste adaptativo.',
+                sub: 'Variedades de muestra',
+                detalle: 'Rosa Roja ($35 MXN) · Girasol ($45 MXN) · Tulipán ($60 MXN) · Lisianthus ($40 MXN).'
+            },
+            plantas: {
+                titulo: '🪴 Plantas, Macetas y Carnívoras',
+                desc: 'Catálogo botánico con iconografía vectorial SVG personalizada incluida en el proyecto.',
+                sub: 'Ejemplos de colección',
+                detalle: 'Venus Atrapamoscas (Maceta 3") · Monstera Deliciosa · Suculentas de Interior.'
+            },
+            config: {
+                titulo: '⚙️ Configuración del Sistema (Demo UI)',
+                desc: 'Maquetación de formularios de administración en CSS3 puro.',
+                sub: 'Nota de arquitectura',
+                detalle: 'En este repositorio de portafolio se exhibe exclusivamente la capa de presentación estática.'
+            },
+            sesion: {
+                titulo: '🔐 Acceso de Usuario (Demo UI)',
+                desc: 'Vista de autenticación deshabilitada en el entorno estático de GitHub Pages.',
+                sub: 'Modo Showcase',
+                detalle: 'No recopila ni procesa credenciales reales.'
+            },
+            registro: {
+                titulo: '📝 Registro de Cliente (Demo UI)',
+                desc: 'Formulario modelo con estilos nativos de forms.css.',
+                sub: 'Modo Showcase',
+                detalle: 'Simulación puramente visual para evaluación de diseño CSS.'
+            }
+        };
 
-        <!-- Área de Trabajo Principal -->
-        <main class="area-trabajo"> <!-- Área donde se despliega el contenido de la página. -->
-            <div class="contenido"> <!-- Contenedor del contenido interno. -->
+        function mostrarSeccion(clave, el) {
+            const info = SECCIONES[clave] || SECCIONES.inicio;
+            const box = document.getElementById('vista-contenido');
+            box.innerHTML = '';
 
-                <div class="form-box"> <!-- Tarjeta o caja contenedora principal. -->
-                    <h2>Bienvenido a la Florería</h2> <!-- Título de bienvenida. -->
-                    <p style="color: var(--color-texto-suave); font-size: 16px; margin-bottom: 20px;"> <!-- Mensaje descriptivo. -->
-                        Encuentra los mejores arreglos florales, flores individuales, plantas y macetas para cualquier ocasión especial. <!-- Descripción de la oferta. -->
-                    </p> <!-- Fin del mensaje descriptivo. -->
+            const h2 = document.createElement('h2');
+            h2.textContent = info.titulo;
+            const p1 = document.createElement('p');
+            p1.style.cssText = 'color: var(--color-texto-suave); font-size: 16px; margin-bottom: 20px;';
+            p1.textContent = info.desc;
+            const h3 = document.createElement('h3');
+            h3.textContent = info.sub;
+            const p2 = document.createElement('p');
+            p2.style.color = 'var(--color-texto-suave)';
+            p2.textContent = info.detalle;
 
-                    <h3>Sección Principal</h3> <!-- Subtítulo de sección. -->
-                    <p style="color: var(--color-texto-suave);">Catálogo y promociones disponibles...</p> <!-- Texto informativo del catálogo. -->
-                </div> <!-- Fin de la caja contenedora. -->
+            box.append(h2, p1, h3, p2);
 
-            </div> <!-- Fin del contenedor de contenido. -->
-        </main> <!-- Fin del área principal. -->
-    </div> <!-- Fin del layout inferior. -->
-
-    <!-- Pie de página Global -->
-    <footer> <!-- Sección de pie de página. -->
-        <p>&copy; 2026 Florería. Todos los derechos reservados.</p> <!-- Derechos de autor. -->
-    </footer> <!-- Fin del pie de página. -->
-
-</body> <!-- Fin del cuerpo del documento. -->
-
-</html> <!-- Fin del documento HTML. -->
+            document.querySelectorAll('.navegacion a').forEach(a => a.classList.remove('activo'));
+            if (el) {
+                el.classList.add('activo');
+            } else {
+                const match = document.querySelector(`.navegacion a[data-tab="${clave}"]`);
+                if (match) match.classList.add('activo');
+            }
+        }
+    </script>
+</body>
+</html>

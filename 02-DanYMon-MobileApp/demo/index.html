@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan&amp;Mon Mobile App — Preview Android / Kotlin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #061320;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: #040d17;
+            border-bottom: 1px solid #1e3a5f;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #102a45;
+            color: #e2e8f0;
+            border: 1px solid #2b547e;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-amber { background: #f5a623; color: #071827; border-color: #f5a623; }
+        .layout {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 28px 18px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: center;
+        }
+        .phone {
+            width: 320px;
+            height: 620px;
+            margin: 0 auto;
+            border-radius: 38px;
+            border: 10px solid #1e293b;
+            background: #0b1f33;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+        }
+        .status-bar {
+            height: 28px;
+            padding: 0 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(76, 191, 220, 0.18);
+            transition: all 0.25s ease;
+        }
+        .phone.no-insets .status-bar {
+            background: rgba(239, 68, 68, 0.35);
+        }
+        .phone-content {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            transition: padding 0.25s ease;
+        }
+        .phone.no-insets .phone-content {
+            margin-top: -28px;
+            padding-top: 8px;
+        }
+        .gesture-bar {
+            height: 22px;
+            display: grid;
+            place-items: center;
+            background: rgba(76, 191, 220, 0.14);
+        }
+        .gesture-pill {
+            width: 105px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+        }
+        .splash-overlay {
+            position: absolute;
+            inset: 0;
+            background: #071827;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            gap: 10px;
+        }
+        .splash-overlay.show { display: flex; }
+        .item-card {
+            background: #102a45;
+            border: 1px solid #204264;
+            border-radius: 12px;
+            padding: 11px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+        }
+        @media (max-width: 780px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="../../index.html" class="btn">← Volver al Portafolio</a>
+        <strong>📱 Dan&amp;Mon Mobile App · Simulador de Arquitectura Kotlin</strong>
+        <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/blob/main/02-DanYMon-MobileApp/src/MainActivity.kt" target="_blank" rel="noopener noreferrer" class="btn">Ver MainActivity.kt</a>
+    </header>
+
+    <main class="layout">
+        <div>
+            <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(76,191,220,0.16);color:#4cbfdc;font-size:12px;font-weight:700;">Kotlin · Android SDK 34 · Gradle KTS</span>
+            <h1 style="margin:12px 0 10px;font-size:28px;">Edge-to-Edge + Splash Screen API + WindowInsets</h1>
+            <p style="color:#9eb7cf;font-size:14.5px;line-height:1.6;">
+                Representación visual de los estándares implementados en <code>MainActivity.kt</code>: arranque fluido con <code>installSplashScreen()</code> y ajuste reactivo de márgenes seguros con <code>WindowInsetsCompat</code> para evitar solapamientos con el notch o la barra gestual.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+                <button type="button" class="btn btn-amber" id="btn-replay-splash">▶ Reproducir Splash Screen API</button>
+                <button type="button" class="btn" id="btn-toggle-insets">📐 Desactivar WindowInsets (Ver colisión)</button>
+            </div>
+        </div>
+
+        <div class="phone" id="android-phone">
+            <div class="splash-overlay" id="splash-overlay">
+                <div style="width:66px;height:66px;border-radius:18px;background:#f5a623;color:#071827;display:grid;place-items:center;font-weight:900;font-size:22px;">D&amp;M</div>
+                <div style="font-size:12px;color:#9eb7cf;">installSplashScreen()</div>
+            </div>
+            <div class="status-bar">
+                <span>10:15</span>
+                <span>5G · 98%</span>
+            </div>
+            <div class="phone-content">
+                <div style="font-weight:800;font-size:16px;margin-bottom:10px;">Consulta Rápida en Mostrador</div>
+                <div class="item-card">
+                    <strong>📓 Cuaderno Profesional Demo</strong><br>
+                    <span style="color:#9eb7cf;">SKU: PAP-101 · Stock: 34 pzs</span>
+                </div>
+                <div class="item-card">
+                    <strong>🧱 Bloques de Construcción Demo</strong><br>
+                    <span style="color:#9eb7cf;">SKU: JUG-201 · Stock: 14 pzs</span>
+                </div>
+                <div class="item-card">
+                    <strong>🍦 Paleta Cremosa Demo</strong><br>
+                    <span style="color:#9eb7cf;">SKU: HEL-301 · Stock: 42 pzs</span>
+                </div>
+            </div>
+            <div class="gesture-bar">
+                <div class="gesture-pill"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('btn-replay-splash').addEventListener('click', () => {
+            const splash = document.getElementById('splash-overlay');
+            splash.classList.add('show');
+            setTimeout(() => splash.classList.remove('show'), 1200);
+        });
+        const insetsBtn = document.getElementById('btn-toggle-insets');
+        insetsBtn.addEventListener('click', () => {
+            const noInsets = document.getElementById('android-phone').classList.toggle('no-insets');
+            insetsBtn.textContent = noInsets
+                ? '✅ Reactivar WindowInsetsCompat'
+                : '📐 Desactivar WindowInsets (Ver colisión)';
+        });
+    </script>
+</body>
+</html>

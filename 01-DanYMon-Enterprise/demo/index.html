@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan&amp;Mon Enterprise — Tour HTML Interactivo (Portafolio)</title>
+    <meta name="description" content="Recorrido interactivo sin backend por la arquitectura y módulos de Dan&amp;Mon Enterprise: Catálogo, Checkout QR, Dashboard KPI, Kardex y Seguridad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body class="theme-dark">
+
+    <!-- BARRA DE CONTROL PARA RECLUTADORES -->
+    <header class="recruiter-bar">
+        <div class="recruiter-left">
+            <a href="../../index.html" class="back-hub-btn">
+                <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>
+                <span>Volver al Portafolio</span>
+            </a>
+            <span class="tour-badge">🛡️ Demo HTML Sandbox (Datos Ficticios · Cero BD Real)</span>
+        </div>
+
+        <div class="recruiter-controls">
+            <div class="control-group" title="Simula el Control de Acceso Basado en Roles (RBAC)">
+                <span class="control-group-label">Rol:</span>
+                <button type="button" class="seg-btn" data-role="visitante">Visitante</button>
+                <button type="button" class="seg-btn" data-role="cliente">Cliente</button>
+                <button type="button" class="seg-btn active-amber" data-role="admin">Admin</button>
+            </div>
+
+            <div class="control-group" title="Previsualiza perfiles adaptativos CSSP (Escritorio) y CSSM (Móvil)">
+                <span class="control-group-label">Vista:</span>
+                <button type="button" class="seg-btn active" data-viewport="desktop">🖥️ Escritorio</button>
+                <button type="button" class="seg-btn" data-viewport="mobile">📱 Móvil</button>
+            </div>
+
+            <button type="button" class="seg-btn" id="btn-theme-mode" title="Alternar Modo Claro / Oscuro">
+                ☀️ Claro
+            </button>
+
+            <button type="button" class="btn-tour-toggle" id="btn-toggle-tour">
+                🧭 Tour Guiado (6 pasos)
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER DE TOUR GUIADO -->
+    <section class="guided-tour-banner" id="guided-tour-banner">
+        <div class="tour-step-info">
+            <span class="tour-step-pill" id="tour-step-pill">Paso 1 de 6</span>
+            <h3 id="tour-step-title">Vitrina Pública, Catálogo Multidepartamental y ChronoSkin</h3>
+            <p id="tour-step-desc">Explora las líneas de negocio (Papelería, Juguetes, Helados) con búsqueda instantánea, modo reordenamiento Admin y temas ambientales estacionales.</p>
+        </div>
+        <div class="tour-step-actions">
+            <div class="tour-dots" id="tour-dots"></div>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#e2e8f0;border-color:rgba(255,255,255,0.25);" id="btn-tour-prev">← Anterior</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btn-tour-next">Siguiente →</button>
+        </div>
+    </section>
+
+    <!-- ESCENARIO DE LA APLICACIÓN -->
+    <div class="demo-stage">
+        <div class="app-frame" id="app-frame">
+            <div class="chronoskin-layer"></div>
+            <canvas id="demo-particles"></canvas>
+
+            <!-- Cabecera Dan&Mon -->
+            <div class="dym-header">
+                <div class="dym-brand">
+                    <div class="dym-logo-dot">D&amp;M</div>
+                    <div>
+                        <div style="line-height:1;">Dan&amp;Mon</div>
+                        <div style="font-size:10.5px;font-weight:500;color:#94a3b8;">Enterprise Showcase</div>
+                    </div>
+                </div>
+
+                <div class="header-search-demo">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="global-search" placeholder="Buscar en catálogo demo (cuaderno, paleta, lego)...">
+                </div>
+
+                <div class="dym-header-actions">
+                    <select id="chronoskin-select" class="icon-pill-btn" style="background:#0f2942;color:#f8fafc;" title="Selector ChronoSkin">
+                        <option value="estandar">🎨 Tema: Estándar</option>
+                        <option value="muertos">💀 ChronoSkin: Noviembre</option>
+                        <option value="navidad">🎄 ChronoSkin: Diciembre</option>
+                    </select>
+                    <button type="button" class="icon-pill-btn" id="btn-open-cart">
+                        <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i>
+                        <span>Carrito</span>
+                        <span class="cart-badge" id="cart-count-badge">2</span>
+                    </button>
+                    <span class="role-pill" id="header-role-pill">Rol: Admin</span>
+                </div>
+            </div>
+
+            <!-- Cuerpo Principal -->
+            <div class="app-body">
+                <!-- Sidebar Fija (Escritorio) -->
+                <aside class="sidebar-demo" id="sidebar-demo">
+                    <div class="sidebar-section-label">Tienda Pública</div>
+                    <button type="button" class="nav-item active" data-view="catalogo">
+                        <span class="nav-item-left"><i data-lucide="store" style="width:16px;height:16px;"></i> Vitrina &amp; Catálogo</span>
+                    </button>
+                    <button type="button" class="nav-item" data-view="checkout">
+                        <span class="nav-item-left"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Carrito &amp; Checkout</span>
+                        <span class="nav-tag">QR/PIN</span>
+                    </button>
+
+                    <div class="sidebar-section-label" id="admin-nav-label">Panel ERP (RBAC Admin)</div>
+                    <button type="button" class="nav-item admin-only-nav" data-view="dashboard">
+                        <span class="nav-item-left"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> Dashboard KPI</span>
+                        <span class="nav-tag">Admin</span>
+                    </button>
+                    <button type="button" class="nav-item admin-only-nav" data-view="inventario">
+                        <span class="nav-item-left"><i data-lucide="package" style="width:16px;height:16px;"></i> Inventario &amp; Kardex</span>
+                        <span class="nav-tag">XLSX</span>
+                    </button>
+                    <button type="button" class="nav-item admin-only-nav" data-view="operacion">
+                        <span class="nav-item-left"><i data-lucide="receipt" style="width:16px;height:16px;"></i> Promos &amp; Encargos</span>
+                        <span class="nav-tag">Cron</span>
+                    </button>
+
+                    <div class="sidebar-section-label">Ingeniería</div>
+                    <button type="button" class="nav-item" data-view="tech">
+                        <span class="nav-item-left"><i data-lucide="shield-check" style="width:16px;height:16px;"></i> Seguridad &amp; Failover</span>
+                        <span class="nav-tag">SHA-256</span>
+                    </button>
+                </aside>
+
+                <!-- Área de Trabajo -->
+                <main class="main-workspace">
+                    <div class="cintillo-demo">
+                        <span id="cintillo-msg">Vista activa en modo sandbox con datos sintéticos. Cambia el rol arriba para validar la segregación RBAC.</span>
+                        <a href="https://github.com/angkladrian-del/Repositorio---En-Desarrollo/tree/main/01-DanYMon-Enterprise" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:700;text-decoration:none;">Ver código y arquitectura en GitHub →</a>
+                    </div>
+
+                    <!-- VISTA 1: CATÁLOGO -->
+                    <section class="view-section active" id="view-catalogo">
+                        <div class="section-header">
+                            <div>
+                                <h2>Vitrina y Catálogo Multidepartamental</h2>
+                                <p>Soporta 3 líneas comerciales, buscador reactivo, ChronoSkin y reordenamiento exclusivo Admin.</p>
+                            </div>
+                            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-reorder">
+                                    ↕️ Reordenar Vitrina (Admin)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dept-tabs" id="dept-tabs">
+                            <button type="button" class="dept-tab active" data-dept="todos">Todos (6)</button>
+                            <button type="button" class="dept-tab" data-dept="papeleria">📚 Papelería</button>
+                            <button type="button" class="dept-tab" data-dept="juguetes">🧸 Juguetes</button>
+                            <button type="button" class="dept-tab" data-dept="helados">🍦 Helados</button>
+                        </div>
+
+                        <div class="products-grid" id="products-grid"></div>
+                    </section>
+
+                    <!-- VISTA 2: CHECKOUT & NOTA DE VENTA -->
+                    <section class="view-section" id="view-checkout">
+                        <div class="section-header">
+                            <div>
+                                <h2>Flujo E-Commerce: Carrito, Checkout y Nota QR</h2>
+                                <p>Simulación del flujo <code>checkout.php</code> + <code>servicio_ventas.php</code> con recolección en tienda y pasarelas.</p>
+                            </div>
+                        </div>
+
+                        <div class="code-note" id="checkout-rbac-note"></div>
+
+                        <div class="checkout-grid">
+                            <div>
+                                <div class="panel-card">
+                                    <h3>1. Datos del Cliente (Demo)</h3>
+                                    <div class="form-grid">
+                                        <div>
+                                            <label class="field-label" for="chk-name">Nombre completo</label>
+                                            <input type="text" id="chk-name" class="field-input" value="Cliente Demo Portafolio">
+                                        </div>
+                                        <div>
+                                            <label class="field-label" for="chk-email">Correo electrónico</label>
+                                            <input type="email" id="chk-email" class="field-input" value="cliente.demo@ejemplo.local">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel-card">
+                                    <h3>2. Modalidad de Entrega</h3>
+                                    <label class="option-tile selected">
+                                        <strong>🏪 Recoger en Sucursal (Gratis — $0.00)</strong>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                                            Genera folio único, PIN de 4 dígitos y código QR de entrega en mostrador.
+                                        </div>
+                                    </label>
+                                    <label class="option-tile disabled" title="Módulo pre-armado configurable desde Admin">
+                                        <strong>🚚 Envío a Domicilio <span class="status-pill pill-low">Pre-armado (Inhabilitado)</span></strong>
+                                        <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                                            Arquitectura lista para habilitar reparto local desde configuración del administrador.
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="panel-card">
+                                    <h3>3. Método de Pago y Cupón Antifraude</h3>
+                                    <div class="form-grid" style="margin-bottom:12px;">
+                                        <div>
+                                            <label class="field-label" for="chk-payment">Pasarela / Modalidad</label>
+                                            <select id="chk-payment" class="field-input">
+                                                <option value="Mercado Pago (Sandbox)">Mercado Pago (Checkout Pro Sandbox)</option>
+                                                <option value="Pago en Mostrador">Pago en Mostrador</option>
+                                                <option value="Transferencia SPEI">Transferencia SPEI</option>
+                                                <option value="PayPal (Simulador)">PayPal (Simulador)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="field-label" for="chk-coupon">Cupón de prueba (usa: <code>DEMO20</code>)</label>
+                                            <div style="display:flex;gap:6px;">
+                                                <input type="text" id="chk-coupon" class="field-input" placeholder="DEMO20">
+                                                <button type="button" class="btn btn-outline btn-sm" id="btn-apply-coupon">Aplicar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-success" id="btn-confirm-order" style="width:100%;">
+                                        ✓ Confirmar Pedido y Generar Nota de Venta
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="panel-card">
+                                    <h3>🛒 Resumen del Carrito</h3>
+                                    <div id="cart-items-list"></div>
+                                    <hr style="border:none;border-top:1px solid var(--border-color);margin:12px 0;">
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                                        <span>Subtotal:</span><strong id="cart-subtotal">$0.00</strong>
+                                    </div>
+                                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;color:var(--accent-green);">
+                                        <span>Descuento cupón:</span><strong id="cart-discount">-$0.00</strong>
+                                    </div>
+                                    <div style="display:flex;justify-content:space-between;font-size:17px;margin-top:8px;">
+                                        <strong>Total:</strong><strong id="cart-total">$0.00</strong>
+                                    </div>
+                                </div>
+
+                                <div class="receipt-box" id="receipt-box" style="display:none;">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                                        <strong>🧾 Nota de Venta Generada</strong>
+                                        <span class="status-pill pill-ok" id="receipt-folio">#DNY-DEMO-0001</span>
+                                    </div>
+                                    <p style="font-size:12px;color:var(--text-muted);margin:6px 0;" id="receipt-summary"></p>
+                                    <div class="qr-and-pin">
+                                        <div id="receipt-qr"></div>
+                                        <div>
+                                            <div style="font-size:11px;color:var(--text-muted);">PIN de Recolección</div>
+                                            <div style="font-size:24px;font-weight:800;letter-spacing:4px;color:var(--accent-amber);" id="receipt-pin">4829</div>
+                                            <div style="font-size:11px;color:var(--accent-green);">Comprobante listo (simulado)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 3: DASHBOARD KPI -->
+                    <section class="view-section" id="view-dashboard">
+                        <div class="section-header">
+                            <div>
+                                <h2>Dashboard Ejecutivo y Métricas en Tiempo Real</h2>
+                                <p>Consolidación analítica de stock, salud del almacén y rotación por departamento (Chart.js).</p>
+                            </div>
+                            <span class="status-pill pill-ok" id="health-semaphore">Semáforo: Saludable</span>
+                        </div>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-label">Productos Activos</div>
+                                <div class="kpi-val" id="kpi-products">6</div>
+                                <div class="kpi-sub">3 departamentos</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Piezas en Stock</div>
+                                <div class="kpi-val" id="kpi-stock">0</div>
+                                <div class="kpi-sub">Actualizado en vivo</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Alertas Stock Crítico</div>
+                                <div class="kpi-val" style="color:var(--accent-amber);" id="kpi-critical">0</div>
+                                <div class="kpi-sub">Bajo punto de reorden</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-label">Valor Proyectado (Demo)</div>
+                                <div class="kpi-val" style="color:var(--accent-green);" id="kpi-value">$0</div>
+                                <div class="kpi-sub">Margen simulado</div>
+                            </div>
+                        </div>
+
+                        <div class="two-col-grid">
+                            <div class="panel-card">
+                                <h3>📊 Distribución de Stock por Departamento</h3>
+                                <canvas id="chart-departments" height="190"></canvas>
+                            </div>
+                            <div class="panel-card">
+                                <h3>📈 Tendencia de Ventas Demo (7 días)</h3>
+                                <canvas id="chart-sales" height="190"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 4: INVENTARIO, KARDEX Y XLSX -->
+                    <section class="view-section" id="view-inventario">
+                        <div class="section-header">
+                            <div>
+                                <h2>Inventario Multidepartamental, Kardex y Motor XLSX</h2>
+                                <p>Ajusta existencias en vivo para observar las transacciones atómicas en el historial Kardex.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-xlsx">
+                                📄 Simular Exportación .xlsx Nativa
+                            </button>
+                        </div>
+
+                        <div class="code-note">
+                            <strong>Control de Concurrencia:</strong> Las salidas y cancelaciones usan transacciones SQL con bloqueo pesimista (<code>SELECT ... FOR UPDATE</code>) para impedir sobreventa simultánea. El procesador <code>xlsx_engine.php</code> lee y genera Excel nativo vía XML sin Composer.
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>📦 Catálogo Operativo y Campos Especializados</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Producto</th>
+                                            <th>Depto. / Atributo Específico</th>
+                                            <th>Stock</th>
+                                            <th>Estado</th>
+                                            <th>Ajuste Kardex</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>📜 Últimos Movimientos Kardex</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha / Hora</th>
+                                            <th>Tipo</th>
+                                            <th>Producto</th>
+                                            <th>Cantidad</th>
+                                            <th>Motivo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kardex-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 5: PROMOS, ENCARGOS Y CRON -->
+                    <section class="view-section" id="view-operacion">
+                        <div class="section-header">
+                            <div>
+                                <h2>Operación Comercial: Cupones Antifraude y Directorio de Encargos</h2>
+                                <p>Control de abonos, recordatorios automatizados vía Cron y protección contra abuso de multicuentas.</p>
+                            </div>
+                        </div>
+
+                        <div class="two-col-grid">
+                            <div class="panel-card">
+                                <h3>🎟️ Protección Antifraude en Cupones</h3>
+                                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
+                                    En <code>auth/seguridad.php</code>, <code>normalizarCorreoCanonico()</code> neutraliza trucos de alias en Gmail (puntos intermedios y sufijos <code>+etiqueta</code>) para evitar el canje repetido de cupones de bienvenida con una misma cuenta.
+                                </p>
+                                <div style="display:flex;gap:8px;margin-top:10px;">
+                                    <input type="text" id="alias-test-input" class="field-input" value="u.s.u.a.r.i.o+promo@gmail.com">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btn-test-canonical">Normalizar</button>
+                                </div>
+                                <div id="alias-test-output" style="margin-top:8px;font-size:12px;color:var(--accent-cyan);font-family:'JetBrains Mono',monospace;"></div>
+                            </div>
+
+                            <div class="panel-card">
+                                <h3>⏰ Motor Cron de Recordatorios (Simulado)</h3>
+                                <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
+                                    <code>cron_recordatorios.php</code> evalúa ventanas horarias, días permitidos y enfriamiento diario para notificar saldos pendientes sin duplicar envíos.
+                                </p>
+                                <button type="button" class="btn btn-amber btn-sm" id="btn-run-cron">
+                                    ▶ Ejecutar Simulación Cron
+                                </button>
+                                <pre id="cron-output" style="margin-top:10px;background:#040c16;color:#6ee7b7;padding:10px;border-radius:8px;font-size:11px;overflow:auto;display:none;"></pre>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>📒 Directorio de Encargos y Abonos (Datos Sintéticos)</h3>
+                            <div class="table-wrap">
+                                <table class="demo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Folio</th>
+                                            <th>Cliente (Ficticio)</th>
+                                            <th>Encargo</th>
+                                            <th>Anticipo / Total</th>
+                                            <th>Acción Demo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="encargos-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VISTA 6: SEGURIDAD & AUTO-FAILOVER -->
+                    <section class="view-section" id="view-tech">
+                        <div class="section-header">
+                            <div>
+                                <h2>Arquitectura Resiliente, Auto-Failover y Auditoría SHA-256</h2>
+                                <p>Demostración interactiva de los mecanismos de disponibilidad y ciberseguridad del sistema.</p>
+                            </div>
+                            <button type="button" class="btn btn-amber btn-sm" id="btn-toggle-failover">
+                                ⚡ Simular Caída de Nube
+                            </button>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>🔄 Topología Dual-State (TiDB Cloud TLS ↔ MySQL Local)</h3>
+                            <div class="topology-box">
+                                <div class="topo-node active-node">
+                                    <strong>App PHP 8+</strong><br>
+                                    <span style="color:var(--text-muted);">Router &amp; RBAC Guard</span>
+                                </div>
+                                <div style="font-weight:800;color:var(--accent-cyan);">→</div>
+                                <div class="topo-node active-node" id="node-cloud">
+                                    <strong>TiDB Cloud Serverless</strong><br>
+                                    <span id="cloud-status-txt" style="color:var(--accent-green);">● Conectado (TLS/SSL · 42 ms)</span>
+                                </div>
+                                <div style="font-weight:800;color:var(--text-muted);">↔</div>
+                                <div class="topo-node" id="node-local">
+                                    <strong>MySQL Local Fallback</strong><br>
+                                    <span id="local-status-txt" style="color:var(--text-muted);">○ En espera (Standby &lt; 4s)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>🔐 Consola de Auditoría en Vivo con Hash-Chaining SHA-256</h3>
+                            <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+                                Cada acción que realizas en esta demo genera un registro encadenado con Web Crypto <code>SHA-256(prevHash | payload)</code> y enmascaramiento de secretos (<code>[PROTEGIDO]</code>), replicando la lógica de <code>logs/logger.php</code>.
+                            </p>
+                            <div class="log-console" id="audit-log-console"></div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- Barra Inferior Móvil (Visible en modo Móvil) -->
+            <nav class="bottom-nav-demo">
+                <button type="button" class="bottom-item active" data-view="catalogo">
+                    <i data-lucide="store" style="width:18px;height:18px;"></i>
+                    <span>Catálogo</span>
+                </button>
+                <button type="button" class="bottom-item" data-view="checkout">
+                    <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i>
+                    <span>Checkout</span>
+                </button>
+                <button type="button" class="bottom-item" data-view="tech">
+                    <i data-lucide="shield" style="width:18px;height:18px;"></i>
+                    <span>Seguridad</span>
+                </button>
+                <button type="button" class="bottom-item admin-btn" id="btn-mobile-admin-sheet">
+                    <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
+                    <span>Admin</span>
+                </button>
+            </nav>
+
+            <!-- Admin Launcher Táctil (Bottom Sheet) -->
+            <div class="admin-sheet-backdrop" id="admin-sheet-backdrop">
+                <div class="admin-sheet">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <strong style="font-size:15px;">🛡️ Administración Dan&amp;Mon</strong>
+                            <div style="font-size:11.5px;color:var(--text-muted);">Lanzador táctil para móviles y tablets</div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-close-sheet">✕</button>
+                    </div>
+                    <div class="admin-sheet-grid">
+                        <button type="button" class="sheet-tile" data-sheet-view="dashboard">
+                            📊 Dashboard<small>Métricas KPI y Salud</small>
+                        </button>
+                        <button type="button" class="sheet-tile" data-sheet-view="inventario">
+                            📦 Almacén &amp; Kardex<small>Stock y Excel nativo</small>
+                        </button>
+                        <button type="button" class="sheet-tile" data-sheet-view="operacion">
+                            🎟️ Promos &amp; Encargos<small>Cupones y Cron</small>
+                        </button>
+                        <button type="button" class="sheet-tile" data-sheet-view="tech">
+                            🔐 Failover &amp; Logs<small>TiDB Cloud + SHA-256</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

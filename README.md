@@ -1,13 +1,17 @@
-# 💼 Portafolio de Proyectos & Muestras de Código
+# 💼 Portafolio de Proyectos, Tour Interactivo & Muestras de Arquitectura
 
-Bienvenido a mi repositorio de portafolio profesional de desarrollo de software. Aquí presento una selección curada de proyectos que demuestran mi experiencia en desarrollo **Full-Stack (PHP / JavaScript)**, **Desarrollo Móvil Nativo (Android / Kotlin)**, **Arquitectura de Bases de Datos Resilientes** e **Integración de APIs Cloud**.
+> ### 🌐 Sitio Web Interactivo (GitHub Pages)
+> **Explora las demos en vivo directamente en tu navegador (sin instalar PHP ni bases de datos):**  
+> 👉 **[Abrir Portafolio Interactivo](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/)**  
+> 👉 **[Iniciar Tour HTML Interactivo de Dan&Mon (6 pasos)](https://angkladrian-del.github.io/Repositorio---En-Desarrollo/01-DanYMon-Enterprise/demo/)**
+
+Bienvenido a mi repositorio de portafolio profesional. Aquí presento una selección curada de proyectos y prototipos funcionales que demuestran experiencia en desarrollo **Full-Stack (PHP 8+, MySQL, Vanilla JS, CSS3)**, **Desarrollo Móvil Nativo (Android / Kotlin)**, **Integración de APIs Cloud** y **Seguridad Web Defensiva (OWASP)**.
 
 ---
 
-> ### 🔒 Declaración de Propiedad Intelectual y Muestra Profesional
-> **Este repositorio es una recopilación de muestras y arquitectura técnica con fines de evaluación laboral.**  
-> Por respeto a acuerdos de confidencialidad (NDA), secretos comerciales y regulaciones de privacidad y protección de datos personales (LFPDPPP / GDPR), **las aplicaciones comerciales completas de producción, bases de datos reales, llaves de API y credenciales de acceso se mantienen estrictamente en repositorios privados**.  
-> Los proyectos incluidos en este catálogo presentan componentes modelo, herramientas funcionales independientes y especificaciones arquitectónicas representativas autorizadas.
+> ### 🔒 Declaración de Propiedad Intelectual y Ciberseguridad
+> **Este repositorio exhibe exclusivamente demos frontend con datos sintéticos, documentación de arquitectura y muestras sanitizadas con fines de evaluación laboral.**  
+> Por motivos de ciberseguridad, confidencialidad y protección de propiedad intelectual, **el código fuente completo de producción, bases de datos reales, variables `.env`, llaves de API y credenciales permanecen estrictamente en repositorios privados**.
 
 ---
 
@@ -15,67 +19,59 @@ Bienvenido a mi repositorio de portafolio profesional de desarrollo de software.
 
 | Área | Tecnologías y Herramientas |
 |---|---|
-| **Backend** | PHP 8.2+ (POO, MVC, Clean Architecture, REST APIs JSON, Composer) |
+| **Backend** | PHP 8.2+ (Modular / POO, REST APIs JSON, Transacciones SQL con `FOR UPDATE`, Motor `.xlsx` nativo XML) |
+| **Bases de Datos** | MySQL 8.0 / TiDB Cloud Serverless (Cifrado TLS/SSL + Auto-Failover a nodo local XAMPP) |
+| **Frontend** | JavaScript Vanilla ES6+ (Fetch API, Web Crypto API, Chart.js), HTML5 Semántico, CSS3 Adaptativo (`CSSP` / `CSST` / `CSSM`) |
 | **Mobile** | Android Nativo con Kotlin (Android SDK API 34+, Edge-to-Edge, Splash Screen API, Gradle KTS) |
-| **Bases de Datos** | MySQL 8.0 (Clusters gestionados en la nube con Aiven, replicación local, failover automático) |
-| **Frontend** | JavaScript (Vanilla ES6+, Web Crypto API, Fetch API, Async/Await), HTML5 Semántico, CSS3 Puro |
-| **Cloud & APIs** | Google Calendar API v3 (OAuth2 Service Account), Google Identity Services (OAuth 2.0 / GIS), Docker, Koyeb Cloud |
-| **Metodologías** | Control de versiones (Git), Seguridad web defensiva (Bcrypt, validación de inputs, sanitización) |
+| **Cloud & APIs** | Google Calendar API v3 (Service Account OAuth 2.0), Google Identity Services (OAuth 2.0 / GIS), Docker |
+| **Seguridad** | Prepared Statements, Bcrypt (`PASSWORD_DEFAULT`), CSRF Tokens, RBAC, Logs con Hash-Chaining SHA-256 |
 
 ---
 
-## 📂 Índice de Proyectos Destacados
+## 📂 Índice de Proyectos y Demos
 
 ```
 Repositorio/
-├── 01-DanYMon-Enterprise/       # ERP & E-Commerce con Base de Datos Resiliente (Aiven Cloud + Local)
-├── 02-DanYMon-MobileApp/        # Aplicación Móvil Nativa Android en Kotlin
-├── 03-HappyDanYMonPets/         # Plataforma Especializada con Roles (RBAC) y Temas Dinámicos
-├── 04-JavsPeluqueria-API/       # REST API e Integración con Google Calendar API v3
-├── 05-PassAlea-SecurityTool/    # Herramienta Criptográfica Funcional (Web Crypto API)
-├── 06-Floreria-Catalog/         # Catálogo Digital Responsivo en CSS3 Puro
-└── POSTULACION_EMPLEO/          # Textos ejecutivos listos para postulación laboral y CV
+├── index.html                   # Hub web principal para GitHub Pages
+├── 01-DanYMon-Enterprise/       # Tour HTML Interactivo (6 pasos) + Arquitectura + Muestras PHP sanitizadas
+├── 02-DanYMon-MobileApp/        # Simulador Android UI + Muestra Kotlin (Edge-to-Edge / Splash Screen)
+├── 03-HappyDanYMonPets/         # Proyecto personal en desarrollo (Demo UI por hábitats y RBAC)
+├── 04-JavsPeluqueria-API/       # Demo UI de citas + Muestra REST Google Calendar API v3
+├── 05-PassAlea-SecurityTool/    # Generador criptográfico funcional (Web Crypto API)
+└── 06-Floreria-Catalog/         # Catálogo digital responsivo en HTML5 / CSS3 nativo
 ```
 
 ---
 
-### 1. [DanYMon Enterprise](./01-DanYMon-Enterprise/)
-* **Tipo:** Sistema ERP, E-Commerce y Analítica Comercial.
-* **Stack:** PHP 8.2, MySQL (Aiven Cloud + Local), Docker, Google OAuth 2.0, Chart.js.
-* **Aspecto Técnico Destacado:** Motor de conexión resiliente con **Auto-Failover** transparente (conmuta de la nube a réplica local en menos de 4 segundos ante interrupciones de red), importador nativo de archivos `.xlsx` y dashboard con métricas financieras en tiempo real.
+### 1. [Dan&Mon Enterprise](./01-DanYMon-Enterprise/) · [🚀 Abrir Tour HTML](./01-DanYMon-Enterprise/demo/index.html)
+* **Tipo:** Plataforma ERP, E-Commerce Multidepartamental y Analítica Comercial.
+* **Stack:** PHP 8.2+, MySQL / TiDB Cloud Serverless, Vanilla JS ES6+, Chart.js, Docker.
+* **Aspectos Destacados:**
+  * **Tour HTML Interactivo:** Selector de rol en vivo (`Visitante` / `Cliente` / `Admin`), vista Escritorio vs. Móvil con **Admin Launcher táctil**, Checkout con **PIN + QR**, Dashboard Chart.js, Kardex, simulador Auto-Failover y visor de logs SHA-256.
+  * **Arquitectura Resiliente:** Conmutación automática entre TiDB Cloud (TLS) y nodo MySQL local en menos de 4 segundos.
+  * **Seguridad Defensiva:** RBAC, tokens CSRF, normalización canónica de correos contra abuso de cupones y bitácora diaria con **Hash-Chaining SHA-256**.
 
-### 2. [DanYMon Mobile App](./02-DanYMon-MobileApp/)
+### 2. [HappyDanYMonPets](./03-HappyDanYMonPets/) *(Proyecto Personal en Desarrollo)* · [🐾 Demo UI](./03-HappyDanYMonPets/demo/index.html)
+* **Tipo:** Plataforma web enfocada en mascotas convencionales y especies exóticas (del mismo universo técnico que Dan&Mon).
+* **Stack:** PHP 8+, MySQL, CSS3 Variables temáticas, Vanilla JS.
+* **Aspectos Destacados:** Catálogo por hábitats (selva, acuático, desértico) con modo Día/Noche y matriz RBAC de 4 roles (`Visitante`, `Usuario`, `Operador`, `Admin`).
+
+### 3. [Dan&Mon Mobile App](./02-DanYMon-MobileApp/) · [📱 Preview Android](./02-DanYMon-MobileApp/demo/index.html)
 * **Tipo:** Aplicación Móvil Nativa para Android.
-* **Stack:** Kotlin 2.x, Android SDK 34, Gradle Kotlin DSL (`.kts`).
-* **Aspecto Técnico Destacado:** Interfaz moderna de borde a borde (*Edge-to-Edge*) con manejo reactivo de `WindowInsetsCompat` y arranque optimizado con la API oficial de *Splash Screen* de Google.
+* **Stack:** Kotlin, Android SDK 34+, Gradle Kotlin DSL (`.kts`).
+* **Aspectos Destacados:** Arranque con **Splash Screen API** de Android 12+ y renderizado inmersivo **Edge-to-Edge** con adaptación reactiva mediante `WindowInsetsCompat`.
 
-### 3. [Javs Peluquería & Google Calendar API](./04-JavsPeluqueria-API/)
-* **Tipo:** API REST y Sistema Automatizado de Reservaciones.
-* **Stack:** PHP 8+, Google API Client SDK, Google Calendar API v3, Service Account OAuth 2.0, JavaScript.
-* **Aspecto Técnico Destacado:** Sincronización bidireccional de citas en Google Calendar en formato RFC 3339 con detección automática de colisiones de horarios.
-
-### 4. [Pass_Alea — Security Tool](./05-PassAlea-SecurityTool/) *(Proyecto 100% Funcional)*
+### 4. [Pass_Alea — Security Tool](./05-PassAlea-SecurityTool/) *(100% Funcional)* · [🔐 Abrir Herramienta](./05-PassAlea-SecurityTool/index.html)
 * **Tipo:** Generador Criptográfico de Contraseñas de Alta Entropía.
-* **Stack:** JavaScript Vanilla ES6+, Web Cryptography API (`crypto.getRandomValues`), CSS3 Moderno.
-* **Aspecto Técnico Destacado:** Algoritmo que prohíbe repeticiones de tipos de carácter contiguos y selector dinámico de fortaleza sin dependencias externas.
+* **Stack:** Vanilla JS ES6+, Web Cryptography API (`crypto.getRandomValues`), CSS3 Moderno.
 
-### 5. [HappyDanYMonPets](./03-HappyDanYMonPets/)
-* **Tipo:** Plataforma de Comercio Especializado en Mascotas y Especies Exóticas.
-* **Stack:** PHP 8, MySQL, CSS3 Variables, JavaScript.
-* **Aspecto Técnico Destacado:** Matriz de control de acceso basada en roles (**RBAC**: Visitante, Cliente, Operador, SuperAdmin) y fondos temáticos adaptativos por hábitat natural.
+### 5. [Javs Peluquería & Google Calendar API](./04-JavsPeluqueria-API/) · [💈 Probar Demo UI](./04-JavsPeluqueria-API/public/index.html)
+* **Tipo:** Sistema de Reservaciones y Muestra REST API.
+* **Stack:** PHP 8+, Google Calendar API v3 (OAuth2 Service Account), Vanilla JS, CSS3.
 
-### 6. [Florería Enterprise](./06-Floreria-Catalog/)
-* **Tipo:** Catálogo Comercial y Vitrina Digital.
-* **Stack:** HTML5 Semántico, CSS3 con Grid/Flexbox puro.
-* **Aspecto Técnico Destacado:** Arquitectura visual sin frameworks pesados, optimizada para carga veloz y experiencia mobile-first.
-
----
-
-## 📄 Recursos para Postulaciones y Empleo
-
-En la carpeta [`POSTULACION_EMPLEO/`](./POSTULACION_EMPLEO/) se encuentran:
-1. **`RESUMEN_PROYECTO_API_IA.md`:** Redacción ejecutiva lista para copiar y pegar respondiendo a la pregunta de integraciones con API/IA o apps móviles.
-2. **`GUIA_POSTULACION_Y_CV.md`:** Instrucciones paso a paso para publicar este portafolio en GitHub y recomendaciones para el CV.
+### 6. [Florería — Catálogo UI](./06-Floreria-Catalog/) · [🌸 Ver Catálogo](./06-Floreria-Catalog/index.html)
+* **Tipo:** Vitrina Digital Responsiva.
+* **Stack:** HTML5 Semántico, CSS3 Puro con Modo Claro/Oscuro.
 
 ---
 
