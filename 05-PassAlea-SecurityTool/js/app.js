@@ -170,28 +170,56 @@ function generate() {
 btnGenerate.addEventListener('click', generate);
 
 /* ── Copy ──────────────────────────────────────────────── */
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (_) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function selectPasswordManually() {
+  try {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(passText);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (_) { /* Ignorar si el navegador bloquea selección */ }
+}
+
 function copyPassword() {
   if (!currentPassword) return;
 
-  const finish = function() {
-    showToast();
+  const finishOk = function() {
+    showToast('✓ ¡Copiado al portapapeles!', false);
     btnCopy.innerHTML = ICON_CHECK;
     setTimeout(function() { btnCopy.innerHTML = ICON_CLIP; }, 2000);
   };
 
+  const handleFailure = function() {
+    if (fallbackCopyText(currentPassword)) {
+      finishOk();
+      return;
+    }
+    selectPasswordManually();
+    showToast('⚠️ No se pudo copiar automáticamente; texto seleccionado para Ctrl+C.', true);
+  };
+
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(currentPassword).then(finish);
+    navigator.clipboard.writeText(currentPassword).then(finishOk).catch(handleFailure);
   } else {
-    // Fallback for older browsers / file:// protocol
-    const ta = document.createElement('textarea');
-    ta.value = currentPassword;
-    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    finish();
+    handleFailure();
   }
 }
 
@@ -204,10 +232,13 @@ passDisplay.addEventListener('keydown', function(e) {
 
 /* ── Toast ──────────────────────────────────────────────── */
 let toastTimer;
-function showToast() {
+function showToast(message, isError) {
+  toast.textContent = message || '✓ ¡Copiado al portapapeles!';
+  toast.style.borderColor = isError ? 'rgba(239, 68, 68, 0.55)' : '';
+  toast.style.color = isError ? '#fecaca' : '';
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  toastTimer = setTimeout(function() { toast.classList.remove('show'); }, isError ? 3600 : 2200);
 }
 
 /* ── Keyboard shortcuts: G = generate, C = copy ────────── */

@@ -886,9 +886,12 @@ $profiles = [
         document.getElementById('btn-open-cart').addEventListener('click', () => setView('checkout'));
 
         document.getElementById('products-grid').addEventListener('click', e => {
-            const addId = e.target.dataset.addCart;
-            const upId = e.target.dataset.moveUp;
-            const downId = e.target.dataset.moveDown;
+            const addBtn = e.target.closest('[data-add-cart]');
+            const upBtn = e.target.closest('[data-move-up]');
+            const downBtn = e.target.closest('[data-move-down]');
+            const addId = addBtn ? addBtn.dataset.addCart : null;
+            const upId = upBtn ? upBtn.dataset.moveUp : null;
+            const downId = downBtn ? downBtn.dataset.moveDown : null;
             if (addId) addToCart(Number(addId));
             if (upId || downId) {
                 const id = Number(upId || downId);
@@ -903,8 +906,10 @@ $profiles = [
         });
 
         document.getElementById('cart-items-list').addEventListener('click', e => {
-            const inc = e.target.dataset.cartInc;
-            const dec = e.target.dataset.cartDec;
+            const incBtn = e.target.closest('[data-cart-inc]');
+            const decBtn = e.target.closest('[data-cart-dec]');
+            const inc = incBtn ? incBtn.dataset.cartInc : null;
+            const dec = decBtn ? decBtn.dataset.cartDec : null;
             if (inc) {
                 const item = state.cart.find(c => c.productId === Number(inc));
                 const prod = state.products.find(p => p.id === Number(inc));
