@@ -1,0 +1,28 @@
+# ============================================================
+# .gitignore — StockMaster POS Enterprise
+# ============================================================
+
+# ─── Credenciales y secretos (NUNCA a GitHub) ────────────────
+.env
+auth/ca.pem
+
+# ─── Sistema operativo ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editores ────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ─── Logs y respaldos locales ────────────────────────────────
+*.log
+*.chain
+logs/*.log
+logs/*.chain
+logs/**/*.log
+logs/logAdmin/*.log
+logs/logUser/*.log
+respaldos/historial/
+procesos/cache_dashboard.json
+

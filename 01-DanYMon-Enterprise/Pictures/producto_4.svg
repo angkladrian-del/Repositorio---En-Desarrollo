@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgP4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8" />
+      <stop offset="100%" stop-color="#FCE7F3" />
+    </linearGradient>
+    <linearGradient id="popsicleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899" />
+      <stop offset="40%" stop-color="#DB2777" />
+      <stop offset="80%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#7E22CE" />
+    </linearGradient>
+    <linearGradient id="stickGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <filter id="iceShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#831843" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#bgP4)" />
+  <circle cx="320" cy="70" r="75" fill="#FBCFE8" opacity="0.4" />
+  <circle cx="70" cy="210" r="65" fill="#F472B6" opacity="0.2" />
+
+  <!-- Artisan Berry Popsicle -->
+  <g transform="translate(155, 30) rotate(10)" filter="url(#iceShadow)">
+    <!-- Wooden Stick -->
+    <rect x="35" y="150" width="22" height="65" rx="10" fill="url(#stickGrad)" stroke="#D97706" stroke-width="0.8" />
+    <line x1="43" y1="160" x2="43" y2="200" stroke="#B45309" stroke-width="1" opacity="0.4" />
+
+    <!-- Popsicle Body -->
+    <path d="M 12,65 C 12,18 80,18 80,65 L 80,155 C 80,165 72,170 60,170 L 32,170 C 20,170 12,165 12,155 Z" fill="url(#popsicleGrad)" />
+
+    <!-- Fruit Pieces Embed / Texture -->
+    <!-- Kiwi/Berry Seeds -->
+    <circle cx="36" cy="70" r="4" fill="#581C87" opacity="0.7" />
+    <circle cx="56" cy="85" r="5" fill="#831843" opacity="0.6" />
+    <circle cx="32" cy="110" r="6" fill="#F43F5E" opacity="0.7" />
+    <circle cx="58" cy="130" r="4.5" fill="#581C87" opacity="0.8" />
+    
+    <!-- Gloss Highlight -->
+    <path d="M 22,60 C 22,35 45,28 65,28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+    <line x1="22" y1="72" x2="22" y2="135" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.35" />
+  </g>
+
+  <!-- Floating Berries -->
+  <g transform="translate(85, 110)">
+    <circle cx="15" cy="15" r="10" fill="#9333EA" />
+    <circle cx="12" cy="12" r="3" fill="#C084FC" />
+  </g>
+  <g transform="translate(285, 140)">
+    <circle cx="12" cy="12" r="8" fill="#EC4899" />
+    <circle cx="10" cy="10" r="2.5" fill="#F9A8D4" />
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(200, 268)">
+    <rect x="-85" y="-14" width="170" height="26" rx="13" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="1.5" />
+    <text x="0" y="4" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="11" fill="#BE185D" text-anchor="middle" letter-spacing="0.5">
+      ALIMENTOS &amp; HELADOS
+    </text>
+  </g>
+</svg>

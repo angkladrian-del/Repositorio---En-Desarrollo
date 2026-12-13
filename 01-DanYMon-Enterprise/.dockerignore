@@ -1,0 +1,28 @@
+# ============================================================
+# .dockerignore — StockMaster POS Enterprise
+# Evita que secretos, historial Git y respaldos entren al contenedor
+# ============================================================
+
+.git
+.git*
+.gitignore
+.env
+.env.*
+*.env
+logs/*.log
+logs/**/*.log
+logs/**/*.chain
+logs/logAdmin/*.log
+logs/logUser/*.log
+respaldos/historial/
+*.sql
+*.sql.enc
+*.log
+*.chain
+*.pem
+*.key
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

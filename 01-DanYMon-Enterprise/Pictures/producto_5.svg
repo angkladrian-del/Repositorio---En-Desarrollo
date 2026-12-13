@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgP5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="100%" stop-color="#FEF3C7" />
+    </linearGradient>
+    <filter id="artShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#78350F" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#bgP5)" />
+  <circle cx="340" cy="70" r="75" fill="#FDE68A" opacity="0.4" />
+  <circle cx="60" cy="220" r="65" fill="#FCD34D" opacity="0.3" />
+
+  <!-- Colorful Markers Fan / Set -->
+  <g transform="translate(130, 40)" filter="url(#artShadow)">
+    <!-- Marker 1: Teal -->
+    <g transform="translate(15, 20) rotate(-18)">
+      <rect x="0" y="20" width="18" height="130" rx="4" fill="#0D9488" />
+      <rect x="-1" y="8" width="20" height="16" rx="2" fill="#14B8A6" />
+      <polygon points="4,8 14,8 9,-4" fill="#14B8A6" />
+    </g>
+    <!-- Marker 2: Purple -->
+    <g transform="translate(45, 10) rotate(-8)">
+      <rect x="0" y="20" width="18" height="130" rx="4" fill="#7C3AED" />
+      <rect x="-1" y="8" width="20" height="16" rx="2" fill="#8B5CF6" />
+      <polygon points="4,8 14,8 9,-4" fill="#8B5CF6" />
+    </g>
+    <!-- Marker 3: Rose/Red (Center) -->
+    <g transform="translate(75, 5) rotate(0)">
+      <rect x="0" y="20" width="18" height="130" rx="4" fill="#E11D48" />
+      <rect x="-1" y="8" width="20" height="16" rx="2" fill="#F43F5E" />
+      <polygon points="4,8 14,8 9,-4" fill="#F43F5E" />
+    </g>
+    <!-- Marker 4: Amber/Orange -->
+    <g transform="translate(105, 10) rotate(8)">
+      <rect x="0" y="20" width="18" height="130" rx="4" fill="#D97706" />
+      <rect x="-1" y="8" width="20" height="16" rx="2" fill="#F59E0B" />
+      <polygon points="4,8 14,8 9,-4" fill="#F59E0B" />
+    </g>
+    <!-- Marker 5: Blue -->
+    <g transform="translate(135, 20) rotate(18)">
+      <rect x="0" y="20" width="18" height="130" rx="4" fill="#2563EB" />
+      <rect x="-1" y="8" width="20" height="16" rx="2" fill="#3B82F6" />
+      <polygon points="4,8 14,8 9,-4" fill="#3B82F6" />
+    </g>
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(200, 268)">
+    <rect x="-85" y="-14" width="170" height="26" rx="13" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" />
+    <text x="0" y="4" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="11" fill="#B45309" text-anchor="middle" letter-spacing="0.5">
+      ARTE &amp; MANUALIDADES
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgP3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="100%" stop-color="#D1FAE5" />
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="diceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <filter id="toyShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#064E3B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#bgP3)" />
+  <circle cx="330" cy="70" r="70" fill="#A7F3D0" opacity="0.4" />
+  <circle cx="70" cy="220" r="60" fill="#6EE7B7" opacity="0.3" />
+
+  <g transform="translate(140, 50)" filter="url(#toyShadow)">
+    <!-- Isometric Game Box Base -->
+    <path d="M 60,35 L 120,65 L 60,95 L 0,65 Z" fill="#34D399" />
+    <path d="M 0,65 L 60,95 L 60,170 L 0,140 Z" fill="#059669" />
+    <path d="M 60,95 L 120,65 L 120,140 L 60,170 Z" fill="#047857" />
+    
+    <!-- Star Emblem on Box Front -->
+    <circle cx="60" cy="130" r="14" fill="url(#goldStar)" />
+    <polygon points="60,121 63,127 69,128 65,133 66,139 60,136 54,139 55,133 51,128 57,127" fill="#FFFFFF" />
+
+    <!-- Isometric Dice Floating Nearby -->
+    <g transform="translate(85, 20)">
+      <path d="M 25,5 L 50,18 L 25,30 L 0,18 Z" fill="#FFFFFF" />
+      <path d="M 0,18 L 25,30 L 25,55 L 0,43 Z" fill="#E2E8F0" />
+      <path d="M 25,30 L 50,18 L 50,43 L 25,55 Z" fill="#CBD5E1" />
+      <!-- Dots -->
+      <circle cx="25" cy="18" r="3" fill="#EF4444" />
+      <circle cx="12" cy="38" r="2.5" fill="#1E293B" />
+      <circle cx="38" cy="35" r="2.5" fill="#1E293B" />
+    </g>
+
+    <!-- Strategy Meeple Figure -->
+    <g transform="translate(-15, 60)">
+      <circle cx="15" cy="15" r="7" fill="#F59E0B" />
+      <path d="M 15,22 C 8,25 3,35 2,52 L 28,52 C 27,35 22,25 15,22 Z" fill="#D97706" />
+    </g>
+  </g>
+
+  <!-- Tag Pill -->
+  <g transform="translate(200, 268)">
+    <rect x="-85" y="-14" width="170" height="26" rx="13" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" />
+    <text x="0" y="4" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="11" fill="#047857" text-anchor="middle" letter-spacing="0.5">
+      JUGUETES &amp; ESTRATEGIA
+    </text>
+  </g>
+</svg>

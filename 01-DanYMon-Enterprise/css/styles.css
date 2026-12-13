@@ -1,0 +1,2313 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    /* --- Colores: Tema Claro SaaS Ultra Limpio y Moderno --- */
+    --fondo-principal: #f8fafc;
+    /* Fondo principal: canvas slate-50 limpio, fresco y de alto contraste */
+    --fondo-sidebar: #ffffff;
+    /* Barra lateral y cabecera en blanco puro moderno */
+    --fondo-tarjeta: #ffffff;
+    /* Superficie de tarjetas en blanco puro con micro-sombras */
+    --color-texto: #0f172a;
+    /* Slate-900 ultra nítido y legible */
+    --color-texto-suave: #64748b;
+    /* Slate-500 para textos secundarios y metadatos */
+    --color-borde: #e2e8f0;
+    /* Borde moderno suave, sutil y elegante */
+    --fondo-hover: #f1f5f9;
+    /* Estado hover suave y pulido (slate-100) */
+
+    --accent: #2563eb;
+    /* Azul Eléctrico SaaS Corporativo moderno (Tailwind Blue-600) */
+    --accent-dark: #1d4ed8;
+    /* Azul hover activo más profundo */
+    --accent-light: #eff6ff;
+    /* Azul sutil para badges e indicadores */
+    --color-texto-boton: #ffffff;
+    /* Texto blanco sobre botones principales */
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+    /* Sombra refinada estilo SaaS */
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 12px 24px -4px rgba(15, 23, 42, 0.10), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* --- Colores: Tema Oscuro Moderno High-Tech --- */
+        --fondo-principal: #0b0f19;
+        /* Fondo oscuro moderno, tecnológico */
+        --fondo-sidebar: #0f172a;
+        /* Sidebar y cabecera slate-900 */
+        --fondo-tarjeta: #131d2e;
+        /* Superficie elevada para tarjetas oscuras */
+        --color-texto: #f8fafc;
+        /* Blanco brillante para títulos */
+        --color-texto-suave: #94a3b8;
+        /* Slate 400 para textos secundarios */
+        --color-borde: #1e293b;
+        /* Borde sutil oscuro */
+        --fondo-hover: #1e293b;
+        /* Hover slate-800 */
+
+        --accent: #3b82f6;
+        /* Azul vibrante moderno */
+        --accent-dark: #2563eb;
+        --accent-light: rgba(59, 130, 246, 0.15);
+        --color-texto-boton: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+        --shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Mismo color de contorno para los botones de vista */
+    .btn-vista {
+        border-color: var(--color-borde);
+    }
+
+    /* Símbolo de la hamburguesa e ícono de lista/mosaico desactivo con líneas en blanco en modo oscuro */
+    .btn-vista:not(.activo) .icono-vista,
+    .btn-vista:not(.activo) img,
+    .icon-menu {
+        filter: brightness(0) invert(1) !important;
+    }
+
+    /* Ícono del botón activo con alto contraste en negro sobre el acento naranja ámbar */
+    .btn-vista.activo .icono-vista,
+    .btn-vista.activo img {
+        filter: brightness(0) !important;
+    }
+
+    /* Tarjetas de productos — Tonos de gris derivados del gris #999999 */
+    .card,
+    .card-deslizante {
+        background: linear-gradient(160deg, #1B3B5A 0%, #102D49 100%) !important;
+        border: 1px solid #527A9B !important;
+        box-shadow: 0 10px 26px -2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.20) !important;
+    }
+
+    .card:hover,
+    .card-deslizante:hover {
+        border-color: var(--accent) !important;
+        /* Glow naranja cálido en hover */
+        box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 166, 35, 0.35) !important;
+    }
+
+    .card-visible {
+        background: transparent !important;
+    }
+
+    .card-visible h3,
+    .card-info h3 {
+        color: #FFFFFF !important;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .card-visible p,
+    .card-info p {
+        color: #F1F5F9 !important;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+        opacity: 0.95;
+    }
+
+    .card-visible .img-container,
+    .img-placeholder {
+        background: rgba(255, 255, 255, 0.35) !important;
+        border: 1px solid rgba(255, 255, 255, 0.50) !important;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .card-deslizante:hover .img-container,
+    .card:hover .img-placeholder {
+        background: rgba(255, 255, 255, 0.50) !important;
+        border-color: rgba(255, 255, 255, 0.70) !important;
+    }
+
+    .card-oculta {
+        background: linear-gradient(180deg, #858585 0%, #686868 100%) !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.30) !important;
+    }
+}
+
+/* Reset y estilos globales. */
+* {
+    margin: 0;
+    /* Sin margen. */
+    padding: 0;
+    /* Sin relleno. */
+    box-sizing: border-box;
+    /* Modelo de caja. */
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Fuente principal SaaS moderna. */
+}
+
+/* Estilos del cuerpo. */
+body {
+    background-color: var(--fondo-principal);
+    /* Color de fondo. */
+    color: var(--color-texto);
+    /* Color de texto. */
+    display: flex;
+    /* Usa Flexbox. */
+    flex-direction: column;
+    /* Dirección de Flexbox. */
+    height: 100vh;
+    /* Altura de la ventana. */
+    overflow: hidden;
+    /* Oculta el desbordamiento. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Transición de tema. */
+}
+
+/* Cabecera global. */
+.cabecera-global {
+    display: flex;
+    /* Usa Flexbox. */
+    justify-content: space-between;
+    /* Distribuye el espacio. */
+    align-items: center;
+    /* Centra verticalmente. */
+    padding: 0 30px 0 20px;
+    /* Relleno. */
+    height: 60px;
+    /* Altura fija. */
+    background-color: var(--fondo-principal);
+    /* Color de fondo idéntico al fondo general de la página. */
+    border-bottom: 1px solid var(--color-borde);
+    /* Borde inferior. */
+    flex-shrink: 0;
+    /* No se encoge. */
+}
+
+/* Contenedor del logo. */
+.logo-container {
+    display: flex;
+    /* Usa Flexbox. */
+    align-items: center;
+    /* Centra verticalmente. */
+    gap: 20px;
+    /* Espacio entre elementos. */
+    width: 150px;
+    /* Ancho fijo. */
+}
+
+/* Título del logo. */
+.logo-container h1 {
+    font-size: 30px;
+    /* Tamaño de fuente. */
+    color: var(--color-texto);
+    /* Color de texto. */
+    text-decoration: none;
+    /* Sin subrayado. */
+    transition: opacity 0.2s ease;
+    /* Transición suave. */
+}
+
+/* Enlace del título. */
+.logo-container h1 a {
+    color: var(--color-texto) !important;
+    /* Color de texto. */
+    text-decoration: none !important;
+    /* Sin subrayado. */
+    transition: opacity 0.2s ease;
+    /* Transición suave. */
+}
+
+/* Hover del enlace del título. */
+.logo-container h1 a:hover {
+    opacity: 0.7;
+    /* Opacidad al pasar el cursor. */
+}
+
+/* Acciones de la derecha. */
+.acciones-derecha {
+    display: flex;
+    /* Usa Flexbox. */
+    gap: 10px;
+    /* Espacio entre elementos. */
+    align-items: center;
+    /* Centra verticalmente. */
+}
+
+/* Bienvenida al usuario. */
+.bienvenida-usuario {
+    font-size: 18px;
+    /* Tamaño de fuente. */
+    font-weight: 500;
+    /* Grosor de fuente. */
+    color: var(--color-texto-suave);
+    /* Color de texto. */
+}
+
+/* Botones primario y secundario (Diseño Limpio SaaS) */
+.btn-primario,
+.btn-secundario {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    line-height: 1.4;
+}
+
+/* Botón primario: limpio, sólido, moderno */
+.btn-primario {
+    background-color: var(--accent);
+    color: #ffffff !important;
+    border-color: var(--accent);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-primario:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2), 0 2px 4px -2px rgba(37, 99, 235, 0.1);
+    transform: translateY(-1px);
+}
+
+.btn-primario:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Botón secundario: contorno sutil, minimalista */
+.btn-secundario {
+    background-color: var(--fondo-tarjeta);
+    color: var(--color-texto) !important;
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-secundario:hover {
+    background-color: var(--fondo-hover);
+    border-color: #cbd5e1;
+    color: var(--color-texto) !important;
+    transform: translateY(-1px);
+}
+
+.btn-secundario:active {
+    transform: translateY(0);
+}
+
+/* Color al pasar el cursor. */
+
+/* Layout inferior. */
+.layout-inferior {
+    display: flex;
+    /* Usa Flexbox. */
+    flex: 1;
+    /* Ocupa el espacio restante. */
+    overflow: hidden;
+    /* Oculta el desbordamiento. */
+}
+
+/* Barra lateral fija. */
+.sidebar-fija {
+    width: 235px;
+    /* Ancho fijo optimizado. */
+    flex-shrink: 0;
+    /* No se encoge. */
+    background-color: var(--fondo-principal);
+    /* Color de fondo idéntico al fondo general de la página. */
+    border-right: 1px solid var(--color-borde);
+    /* Borde derecho. */
+    transition: margin-left 0.3s ease;
+    /* Transición de margen. */
+    overflow-y: auto;
+    /* Scroll vertical automático. */
+}
+
+/* Sidebar translúcida con Glassmorphism suave (cuando hay fondos o wallpapers personalizados en modo claro) */
+body.cs-has-background .sidebar-fija,
+body.has-custom-bg .sidebar-fija {
+    background: rgba(245, 248, 252, 0.42) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 2px 0 16px rgba(8, 24, 42, 0.05) !important;
+}
+
+body.cs-has-background .cabecera-global,
+body.has-custom-bg .cabecera-global {
+    background: rgba(245, 248, 252, 0.65) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 2px 14px rgba(8, 24, 42, 0.06) !important;
+}
+
+body.cs-has-background .sidebar-fija .sidebar-enlace,
+body.has-custom-bg .sidebar-fija .sidebar-enlace {
+    color: #061523 !important;
+    font-weight: 700 !important;
+}
+
+body.cs-has-background .sidebar-fija .sidebar-enlace:hover,
+body.cs-has-background .sidebar-fija .sidebar-enlace.activo,
+body.has-custom-bg .sidebar-fija .sidebar-enlace:hover,
+body.has-custom-bg .sidebar-fija .sidebar-enlace.activo {
+    background: rgba(255, 255, 255, 0.70) !important;
+    color: #113f6f !important;
+}
+
+/* Barra lateral oculta. */
+.sidebar-fija.oculta {
+    margin-left: -235px;
+    /* Mueve fuera de la pantalla. */
+}
+
+/* Navegación. */
+.navegacion {
+    padding: 15px 0;
+    /* Relleno vertical. */
+}
+
+/* Lista de navegación. */
+.navegacion ul {
+    list-style: none;
+    /* Sin viñetas. */
+}
+
+/* Enlace de navegación. */
+.navegacion ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 3px 12px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    color: var(--color-texto-suave);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.navegacion ul li a svg,
+.navegacion ul li a i {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--color-texto-suave);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Enlace de navegación activo o en hover. */
+.navegacion ul li a:hover {
+    background-color: var(--fondo-hover);
+    color: var(--color-texto) !important;
+}
+
+.navegacion ul li a:hover svg,
+.navegacion ul li a:hover i {
+    color: var(--color-texto);
+    transform: scale(1.08);
+}
+
+.navegacion ul li a.activo {
+    background: var(--accent-light, #eff6ff);
+    color: var(--accent) !important;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+.navegacion ul li a.activo svg,
+.navegacion ul li a.activo i {
+    color: var(--accent);
+}
+
+/* Área de trabajo. */
+.area-trabajo {
+    flex: 1;
+    /* Ocupa el espacio restante. */
+    overflow-y: auto;
+    /* Scroll vertical automático. */
+    background-color: var(--fondo-principal);
+    /* Color de fondo. */
+}
+
+/* Cintillo promocional. */
+.cintillo {
+    background-color: var(--accent);
+    /* Color de fondo. */
+    color: var(--color-texto-boton);
+    /* Color de texto. */
+    text-align: center;
+    /* Texto centrado. */
+    padding: 8px 15px;
+    /* Relleno. */
+    font-size: 16px;
+    /* Tamaño de fuente. */
+    letter-spacing: 0.5px;
+    /* Espaciado de letras. */
+    font-weight: 600;
+    /* Grosor de fuente. */
+}
+
+/* Contenido principal. */
+.contenido {
+    width: 100%;
+    /* Ancho completo. */
+    padding: 25px 30px 60px 30px;
+    /* Relleno con espacio inferior para respiración visual. */
+}
+
+/* Barra de herramientas. */
+.barra-herramientas {
+    display: flex;
+    /* Usa Flexbox. */
+    justify-content: space-between;
+    /* Distribuye el espacio. */
+    align-items: center;
+    /* Centra verticalmente. */
+    margin-bottom: 20px;
+    /* Margen inferior. */
+    border-bottom: 1px solid var(--color-borde);
+    /* Borde inferior. */
+    padding-bottom: 15px;
+    /* Relleno inferior. */
+}
+
+/* Título de sección. */
+.titulo-seccion {
+    font-size: 22px;
+    /* Tamaño de fuente. */
+    color: var(--color-texto);
+    /* Color de texto. */
+}
+
+/* Controles de vista. */
+.controles-vista {
+    display: flex;
+    /* Usa Flexbox. */
+    gap: 8px;
+    /* Espacio entre elementos. */
+}
+
+/* Botón de vista. */
+.btn-vista {
+    background: transparent;
+    /* Fondo transparente. */
+    border: 1px solid var(--color-borde);
+    /* Borde. */
+    color: var(--color-texto-suave);
+    /* Color de icono. */
+    padding: 6px;
+    /* Relleno. */
+    border-radius: 6px;
+    /* Bordes redondeados. */
+    cursor: pointer;
+    /* Cursor de puntero. */
+    display: flex;
+    /* Usa Flexbox. */
+    align-items: center;
+    /* Centra verticalmente. */
+    justify-content: center;
+    /* Centra horizontalmente. */
+    transition: all 0.2s;
+    /* Transición suave. */
+}
+
+/* Hover del botón de vista. */
+.btn-vista:hover {
+    background: var(--fondo-hover);
+    /* Color de fondo al pasar el cursor. */
+}
+
+/* Botón de vista activo. */
+.btn-vista.activo {
+    background: var(--accent);
+    /* Color de fondo. */
+    color: var(--color-texto-boton);
+    /* Color de icono. */
+    border-color: var(--accent);
+    /* Color de borde. */
+    box-shadow: 0 2px 8px rgba(23, 83, 145, 0.25);
+}
+
+/* Ícono del botón de vista ACTIVO en Modo Claro: Blanco puro para máximo contraste sobre el azul corporativo */
+.btn-vista.activo .icono-vista,
+.btn-vista.activo img {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Ícono del botón de vista INACTIVO en Modo Claro: Pizarra oscuro nítido y elegante */
+.btn-vista:not(.activo) .icono-vista,
+.btn-vista:not(.activo) img {
+    filter: brightness(0) saturate(100%) invert(29%) sepia(20%) saturate(1200%) hue-rotate(170deg) brightness(95%) contrast(90%);
+}
+
+.btn-vista:not(.activo):hover .icono-vista,
+.btn-vista:not(.activo):hover img {
+    filter: brightness(0) saturate(100%) invert(18%) sepia(85%) saturate(1800%) hue-rotate(190deg) brightness(90%) contrast(95%);
+}
+
+/* ==========================================================================
+   OPTIMIZACIÓN DE CONTRASTE: VERDES Y TEXTOS SECUNDARIOS EN MODO CLARO
+   ========================================================================== */
+/* Verdes profundos de alta visibilidad para que no se pierdan sobre los fondos */
+.db-status-pill {
+    background-color: var(--fondo-tarjeta) !important;
+    border: 1.5px solid var(--color-borde) !important;
+    box-shadow: 0 2px 8px rgba(10, 30, 50, 0.08) !important;
+}
+
+.db-status-pill.conectado .db-status-text,
+.db-status-text.conectado,
+.db-status-pill span[style*="#10b981"],
+.db-status-pill span[style*="#059669"],
+.db-status-pill span[style*="#03543f"],
+.badge-status[style*="#10b981"],
+.badge-status[style*="#059669"],
+.badge-status[style*="#03543f"],
+span[style*="color: #10b981"],
+span[style*="color:#10b981"],
+span[style*="color: #059669"],
+span[style*="color:#059669"],
+span[style*="color: #03543f"],
+span[style*="color:#03543f"],
+div[style*="color: #10b981"],
+div[style*="color:#10b981"],
+div[style*="color: #059669"],
+div[style*="color: #03543f"],
+td[style*="color: #10b981"],
+td[style*="color:#10b981"],
+td[style*="color: #059669"],
+td[style*="color: #03543f"] {
+    color: #03543f !important;
+    font-weight: 800 !important;
+}
+
+.db-status-dot.conectado,
+.db-status-dot[style*="#10b981"],
+.db-status-dot[style*="#059669"],
+.db-status-dot[style*="#047857"],
+span.db-status-dot[style*="background-color: #10b981"],
+span.db-status-dot[style*="background-color:#10b981"],
+span.db-status-dot[style*="background-color: #047857"],
+span.db-status-dot[style*="background-color:#047857"] {
+    background-color: #047857 !important;
+    box-shadow: 0 0 8px rgba(4, 120, 87, 0.6) !important;
+}
+
+.db-status-pill.desconectado .db-status-text,
+.db-status-text.desconectado,
+.db-status-pill span[style*="#ef4444"],
+.db-status-pill span[style*="#b91c1c"] {
+    color: #991b1b !important;
+    font-weight: 800 !important;
+}
+
+.db-status-dot.desconectado,
+.db-status-dot[style*="#ef4444"],
+span.db-status-dot[style*="background-color: #ef4444"] {
+    background-color: #ef4444 !important;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8) !important;
+}
+
+/* Rescate de textos grises deslavados para que tengan contraste nítido */
+p[style*="color: #64748b"],
+span[style*="color: #64748b"],
+div[style*="color: #64748b"],
+td[style*="color: #64748b"],
+span[style*="color: #475569"],
+div[style*="color: #94a3b8"] {
+    color: var(--color-texto-suave) !important;
+    font-weight: 600 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .db-status-pill {
+        background-color: #102D49 !important;
+        border-color: #3E6382 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .db-status-pill.conectado .db-status-text,
+    .db-status-text.conectado,
+    .db-status-pill span[style*="#10b981"],
+    .db-status-pill span[style*="#059669"],
+    .db-status-pill span[style*="#03543f"],
+    .badge-status[style*="#10b981"],
+    .badge-status[style*="#059669"],
+    .badge-status[style*="#03543f"],
+    span[style*="color: #10b981"],
+    span[style*="color:#10b981"],
+    span[style*="color: #059669"],
+    span[style*="color:#059669"],
+    span[style*="color: #03543f"],
+    span[style*="color:#03543f"],
+    div[style*="color: #10b981"],
+    div[style*="color:#10b981"],
+    div[style*="color: #059669"],
+    div[style*="color: #03543f"],
+    td[style*="color: #10b981"],
+    td[style*="color:#10b981"],
+    td[style*="color: #059669"],
+    td[style*="color: #03543f"] {
+        color: #34d399 !important;
+        font-weight: 800 !important;
+    }
+
+    .db-status-dot.conectado,
+    .db-status-dot[style*="#10b981"],
+    .db-status-dot[style*="#059669"],
+    .db-status-dot[style*="#047857"],
+    span.db-status-dot[style*="background-color: #10b981"],
+    span.db-status-dot[style*="background-color:#10b981"],
+    span.db-status-dot[style*="background-color: #047857"],
+    span.db-status-dot[style*="background-color:#047857"] {
+        background-color: #10b981 !important;
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.9) !important;
+    }
+
+    .db-status-pill.desconectado .db-status-text,
+    .db-status-text.desconectado,
+    .db-status-pill span[style*="#ef4444"],
+    .db-status-pill span[style*="#b91c1c"] {
+        color: #fca5a5 !important;
+        font-weight: 800 !important;
+    }
+
+    .db-status-dot.desconectado,
+    .db-status-dot[style*="#ef4444"],
+    span.db-status-dot[style*="background-color: #ef4444"] {
+        background-color: #f87171 !important;
+        box-shadow: 0 0 10px rgba(248, 113, 113, 0.9) !important;
+    }
+
+    p[style*="color: #64748b"],
+    span[style*="color: #64748b"],
+    div[style*="color: #64748b"],
+    td[style*="color: #64748b"],
+    span[style*="color: #475569"],
+    div[style*="color: #94a3b8"] {
+        color: #c0d4e8 !important;
+    }
+}
+
+/* Contenedor de productos con flujo natural y desplazamiento fluido (idéntico al módulo de Perfil) */
+.contenedor-productos-scroll {
+    width: 100%;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    padding-top: 15px;
+    padding-bottom: 50px !important;
+    padding-left: 4px;
+    padding-right: 4px;
+    box-sizing: border-box;
+}
+
+/* Regla de respaldo para cualquier elemento con inline 60vh */
+div[style*="height: 60vh"],
+div[style*="height:60vh"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding-bottom: 50px !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+/* Margen de reserva inferior equilibrado en la cuadrícula de productos */
+.contenedor-productos-scroll .products,
+div[style*="height: 60vh"] .products,
+div[style*="height:60vh"] .products {
+    padding-bottom: 20px !important;
+}
+
+/* Elevación de tarjeta al interactuar para evitar superposiciones */
+.products:not(.vista-lista) .card-deslizante:hover {
+    z-index: 20 !important;
+    box-shadow: 0 14px 28px rgba(15, 34, 58, 0.22) !important;
+}
+
+/* Estilo de la barra de desplazamiento elegante unificada en el área de trabajo (igual a Perfil) */
+.area-trabajo::-webkit-scrollbar,
+.contenedor-productos-scroll::-webkit-scrollbar,
+div[style*="height: 60vh"]::-webkit-scrollbar,
+div[style*="height:60vh"]::-webkit-scrollbar {
+    width: 8px;
+}
+
+.area-trabajo::-webkit-scrollbar-track,
+.contenedor-productos-scroll::-webkit-scrollbar-track,
+div[style*="height: 60vh"]::-webkit-scrollbar-track,
+div[style*="height:60vh"]::-webkit-scrollbar-track {
+    background: rgba(10, 30, 50, 0.08);
+    border-radius: 10px;
+}
+
+.area-trabajo::-webkit-scrollbar-thumb,
+.contenedor-productos-scroll::-webkit-scrollbar-thumb,
+div[style*="height: 60vh"]::-webkit-scrollbar-thumb,
+div[style*="height:60vh"]::-webkit-scrollbar-thumb {
+    background: #7a99b5;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.area-trabajo::-webkit-scrollbar-thumb:hover,
+.contenedor-productos-scroll::-webkit-scrollbar-thumb:hover,
+div[style*="height: 60vh"]::-webkit-scrollbar-thumb:hover,
+div[style*="height:60vh"]::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    .area-trabajo::-webkit-scrollbar-track,
+    .contenedor-productos-scroll::-webkit-scrollbar-track,
+    div[style*="height: 60vh"]::-webkit-scrollbar-track,
+    div[style*="height:60vh"]::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .area-trabajo::-webkit-scrollbar-thumb,
+    .contenedor-productos-scroll::-webkit-scrollbar-thumb,
+    div[style*="height: 60vh"]::-webkit-scrollbar-thumb,
+    div[style*="height:60vh"]::-webkit-scrollbar-thumb {
+        background: #3e6382;
+    }
+}
+
+/* Contenedor de productos (Grid). */
+/* Contenedor de productos (Grid de 4 columnas / 4x6). */
+.products:not(.vista-lista),
+#contenedor-cuadernos:not(.vista-lista),
+#contenedor-colores:not(.vista-lista),
+#contenedor-cartulinas:not(.vista-lista),
+#contenedor-helados:not(.vista-lista),
+#contenedor-plu_fue:not(.vista-lista),
+#contenedor-plumas:not(.vista-lista),
+#contenedor-juguetes:not(.vista-lista),
+#contenedor-papeleria:not(.vista-lista),
+#contenedor-productos:not(.vista-lista) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    transition: all 0.3s ease;
+}
+
+/* Tarjeta de producto base y deslizante uniforme */
+.card,
+.card-deslizante {
+    background-color: var(--fondo-tarjeta);
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-borde);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.products:not(.vista-lista) .card,
+.products:not(.vista-lista) .card-deslizante {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 280px !important;
+    box-sizing: border-box !important;
+    border-radius: 12px !important;
+    background-color: var(--fondo-tarjeta) !important;
+    border: 1px solid var(--color-borde) !important;
+    box-shadow: var(--shadow) !important;
+    overflow: hidden !important;
+    align-self: start !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease !important;
+}
+
+/* Acciones de la tarjeta standard. */
+.card-acciones {
+    margin-top: 15px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 10px;
+}
+
+/* Botón de carrito limpio y moderno */
+.btn-carrito {
+    flex: 1;
+    background-color: var(--accent);
+    color: #ffffff !important;
+    border: 1px solid var(--accent);
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-carrito:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+.btn-carrito:active {
+    transform: translateY(0);
+}
+
+.card:hover .card-acciones {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover,
+.card-deslizante:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px -2px rgba(0, 0, 0, 0.25);
+    border-color: var(--accent);
+}
+
+/* Marcador de posición de imagen y contenedor de imagen en tarjetas visibles y de catálogo */
+.img-placeholder,
+.img-container,
+.card .img-container,
+.card-visible .img-container {
+    height: 165px;
+    width: 100%;
+    background-color: var(--fondo-hover);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 12px;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+.products:not(.vista-lista) .img-placeholder,
+.products:not(.vista-lista) .img-container,
+.products:not(.vista-lista) .card .img-container,
+.products:not(.vista-lista) .card-visible .img-container {
+    height: 165px !important;
+    width: 100% !important;
+    background-color: #d6e4f0 !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .products:not(.vista-lista) .img-placeholder,
+    .products:not(.vista-lista) .img-container,
+    .products:not(.vista-lista) .card .img-container,
+    .products:not(.vista-lista) .card-visible .img-container {
+        background-color: var(--fondo-hover) !important;
+    }
+}
+
+.img-placeholder img,
+.img-placeholder svg,
+.img-container img,
+.img-container svg,
+.card .img-container img,
+.card .img-container svg,
+.card-visible .img-container img,
+.card-visible .img-container svg {
+    max-height: 85% !important;
+    max-width: 85% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .img-placeholder img,
+.card:hover .img-container img,
+.card-deslizante:hover .img-container img {
+    transform: scale(1.08);
+}
+
+/* Tarjetas de Categoría en Catálogo General (AllProducts.php) */
+.card-categoria {
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    min-height: 240px !important;
+    box-sizing: border-box !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.card-categoria:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover) !important;
+    border-color: var(--accent) !important;
+}
+
+.card-categoria .btn-detalles {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card-categoria .card-info {
+    padding: 14px 0 6px 0 !important;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent !important;
+}
+
+.card-categoria .card-info h3 {
+    text-align: center !important;
+    color: var(--color-texto) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+}
+
+/* Info de la tarjeta & Parte visible de la tarjeta deslizable */
+.card-info,
+.card-visible {
+    padding: 16px;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--fondo-tarjeta);
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.products:not(.vista-lista) .card-info h3,
+.products:not(.vista-lista) .card-visible h3 {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    margin-top: 6px !important;
+    margin-bottom: 4px !important;
+    color: var(--color-texto) !important;
+    text-align: center !important;
+    min-height: 42px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box !important;
+    line-clamp: 2 !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.products:not(.vista-lista) .card-info p,
+.products:not(.vista-lista) .card-visible p {
+    font-size: 13.5px !important;
+    color: var(--color-texto-suave) !important;
+    text-align: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+    min-height: 18px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.price-row {
+    margin-top: auto;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* Parte oculta desplegable hacia abajo de la tarjeta al pasar el cursor en vista mosaico. */
+.products:not(.vista-lista) .card-oculta {
+    position: relative !important;
+    width: 100% !important;
+    max-height: 0 !important;
+    padding: 0 16px !important;
+    background-color: var(--fondo-principal) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.35s ease !important;
+    border-top: none !important;
+    border-left: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Parte oculta: se despliega ÚNICAMENTE cuando el usuario hace clic en el producto (.activa) */
+.products:not(.vista-lista) .card-deslizante.activa .card-oculta {
+    max-height: 320px !important;
+    padding: 14px 16px 16px 16px !important;
+    opacity: 1 !important;
+    border-top: 1px solid var(--color-borde) !important;
+}
+
+/* Tarjeta activa con realce visual mientras permanezca abierta */
+.products:not(.vista-lista) .card-deslizante.activa {
+    border-color: var(--accent) !important;
+    box-shadow: 0 16px 36px rgba(15, 34, 58, 0.28) !important;
+    z-index: 25 !important;
+}
+
+/* Adaptación responsiva para pantalla dividida / ventanas estrechas */
+@media (max-width: 1200px) {
+    .products:not(.vista-lista),
+    #contenedor-cuadernos:not(.vista-lista),
+    #contenedor-colores:not(.vista-lista),
+    #contenedor-cartulinas:not(.vista-lista),
+    #contenedor-helados:not(.vista-lista),
+    #contenedor-plu_fue:not(.vista-lista),
+    #contenedor-plumas:not(.vista-lista),
+    #contenedor-juguetes:not(.vista-lista),
+    #contenedor-papeleria:not(.vista-lista),
+    #contenedor-productos:not(.vista-lista) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+}
+
+@media (max-width: 850px) {
+    .products:not(.vista-lista),
+    #contenedor-cuadernos:not(.vista-lista),
+    #contenedor-colores:not(.vista-lista),
+    #contenedor-cartulinas:not(.vista-lista),
+    #contenedor-helados:not(.vista-lista),
+    #contenedor-plu_fue:not(.vista-lista),
+    #contenedor-plumas:not(.vista-lista),
+    #contenedor-juguetes:not(.vista-lista),
+    #contenedor-papeleria:not(.vista-lista),
+    #contenedor-productos:not(.vista-lista) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .products:not(.vista-lista),
+    #grid-promociones,
+    #contenedor-cuadernos:not(.vista-lista),
+    #contenedor-colores:not(.vista-lista),
+    #contenedor-cartulinas:not(.vista-lista),
+    #contenedor-helados:not(.vista-lista),
+    #contenedor-plu_fue:not(.vista-lista),
+    #contenedor-plumas:not(.vista-lista),
+    #contenedor-juguetes:not(.vista-lista),
+    #contenedor-papeleria:not(.vista-lista),
+    #contenedor-productos:not(.vista-lista) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+}
+
+/* Párrafo en la parte oculta. */
+.card-oculta p {
+    margin-bottom: 15px;
+    /* Margen inferior. */
+    font-weight: bold;
+    /* Grosor de fuente. */
+    color: var(--color-texto);
+    /* Color de texto. */
+}
+
+/* Acciones laterales. */
+.card-acciones-lateral {
+    width: 100%;
+    /* Ancho completo. */
+}
+
+/* Botón de carrito en acciones laterales. */
+.card-acciones-lateral .btn-carrito {
+    width: 100%;
+    /* Ancho completo. */
+    background-color: var(--accent);
+    /* Color de fondo. */
+    color: var(--color-texto-boton);
+    /* Color de texto. */
+    border: none;
+    /* Sin borde. */
+    padding: 10px;
+    /* Relleno. */
+    border-radius: 6px;
+    /* Bordes redondeados. */
+    cursor: pointer;
+    /* Cursor de puntero. */
+    font-weight: 600;
+    /* Grosor de fuente. */
+    transition: background-color 0.2s;
+    /* Transición de color. */
+}
+
+/* Hover del botón de carrito lateral. */
+.card-acciones-lateral .btn-carrito:hover {
+    background-color: var(--accent-dark);
+    /* Color de fondo al pasar el cursor. */
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ELIMINACIÓN GLOBAL DE FLECHAS (SPINNERS) EN INPUTS NUMÉRICOS
+   Oculta las flechas nativas del navegador en TODOS los input[type=number]
+   en todo el proyecto StockMaster POS para una estética limpia y moderna.
+────────────────────────────────────────────────────────────────────────── */
+input[type="number"],
+.input-cantidad {
+    appearance: textfield !important;
+    -moz-appearance: textfield !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button,
+.input-cantidad::-webkit-outer-spin-button,
+.input-cantidad::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+/* Hover y active de los botones de cantidad */
+.btn-cantidad:hover {
+    background-color: var(--accent) !important;
+    color: #0f172a !important;
+    border-color: var(--accent) !important;
+    transition: background-color 0.15s, color 0.15s;
+}
+.btn-cantidad:active {
+    transform: scale(0.92);
+}
+
+/* Contenedor de imagen de la tarjeta. */
+.img-container {
+    height: 150px;
+    /* Altura fija. */
+    display: flex;
+    /* Usa Flexbox. */
+    justify-content: center;
+    /* Centra horizontalmente. */
+    align-items: center;
+    /* Centra verticalmente. */
+    margin-bottom: 12px;
+    /* Margen inferior. */
+}
+
+/* Imagen o SVG dentro del contenedor. */
+.img-container img,
+.img-container svg {
+    max-height: 100%;
+    /* Altura máxima. */
+    max-width: 100%;
+    /* Ancho máximo. */
+    object-fit: contain;
+    /* Ajuste de objeto para no deformar. */
+}
+
+/* --- Vista de Lista --- */
+
+/* Vista de lista para tarjetas normales. */
+.products.vista-lista {
+    grid-template-columns: 1fr;
+    /* Una sola columna. */
+}
+
+/* Tarjeta en vista de lista. */
+.products.vista-lista .card {
+    flex-direction: row;
+    /* Dirección horizontal. */
+    align-items: center;
+    /* Centra verticalmente. */
+    padding: 15px 20px;
+    /* Relleno. */
+}
+
+/* Marcador de imagen en vista de lista. */
+.products.vista-lista .img-placeholder {
+    width: 120px;
+    /* Ancho fijo. */
+    height: 90px;
+    /* Altura fija. */
+    margin-bottom: 0;
+    /* Sin margen inferior. */
+    margin-right: 20px;
+    /* Margen derecho. */
+    flex-shrink: 0;
+    /* No se encoge. */
+}
+
+/* Info de la tarjeta en vista de lista. */
+.products.vista-lista .card-info {
+    display: flex;
+    /* Usa Flexbox. */
+    flex-direction: row;
+    /* Dirección horizontal. */
+    width: 100%;
+    /* Ancho completo. */
+    align-items: center;
+    /* Centra verticalmente. */
+    justify-content: space-between;
+    /* Distribuye el espacio. */
+}
+
+.products.vista-lista .card-info h3 {
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+/* Título. */
+.products.vista-lista .price-row {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+/* Precio. */
+
+/* Vista de lista para tarjetas deslizantes (Excluye categorías principales #contenedor-productos). */
+.products.vista-lista:not(#contenedor-productos) {
+    display: flex;
+    flex-direction: column;
+    /* Dirección vertical. */
+    gap: 15px;
+    /* Espaciado entre elementos de la lista. */
+}
+
+/* Tarjeta deslizante en vista de lista. */
+.products.vista-lista .card-deslizante {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto auto;
+    align-items: center;
+    gap: 20px;
+    /* Espacio de protección entre cada columna */
+    padding: 12px 20px;
+    width: 100%;
+}
+
+/* Parte visible en vista de lista. */
+.products.vista-lista .card-visible {
+    display: contents;
+    /* Remueve la envoltura para que Imagen, Título y Marca entren al Grid principal */
+}
+
+/* Imagen en vista de lista. */
+.products.vista-lista .card-visible .img-container {
+    width: 80px;
+    height: 70px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+/* Título en vista de lista. */
+.products.vista-lista .card-visible h3 {
+    margin: 0;
+    font-size: 16px;
+    text-align: left !important;
+}
+
+/* Párrafo/Marca en parte visible (vista lista). */
+.products.vista-lista .card-visible p {
+    margin: 0;
+    text-align: left !important;
+    font-size: 13px;
+    color: var(--color-texto-suave, #a0aec0);
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Información de detalles en parte oculta */
+.card-detalles-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-detalles-info p {
+    margin-bottom: 5px;
+}
+
+/* Parte oculta en vista de lista. */
+.products.vista-lista .card-oculta {
+    display: contents;
+    /* Remueve la envoltura para que las Hojas y el Botón entren al Grid principal */
+}
+
+/* Evitar que el hover en vista de lista desordene la tarjeta */
+.products.vista-lista .card-deslizante:hover .card-oculta {
+    max-width: none !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+}
+
+/* Párrafos e info de detalles en parte oculta (vista lista). */
+.products.vista-lista .card-oculta p,
+.products.vista-lista .card-detalles-info {
+    margin: 0;
+    /* Sin margen inferior. */
+    text-align: left !important;
+    white-space: nowrap;
+    font-size: 14px;
+    color: var(--color-texto);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.products.vista-lista .card-detalles-info p {
+    margin: 0;
+    text-align: left !important;
+    white-space: nowrap;
+}
+
+/* Acciones laterales en vista de lista. */
+.products.vista-lista .card-acciones-lateral {
+    width: auto;
+    /* Ancho automático. */
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.products.vista-lista .card-acciones-lateral .btn-carrito {
+    padding: 8px 16px;
+    white-space: nowrap;
+}
+
+/* --- Botones de icono y WhatsApp --- */
+
+/* Botón de alternar (toggle). */
+.btn-toggle {
+    background-color: transparent;
+    /* Fondo transparente. */
+    border: none;
+    /* Sin borde. */
+    color: var(--color-texto);
+    /* Color de icono. */
+    cursor: pointer;
+    /* Cursor de puntero. */
+    display: flex;
+    /* Usa Flexbox. */
+    align-items: center;
+    /* Centra verticalmente. */
+    justify-content: center;
+    /* Centra horizontalmente. */
+    padding: 6px;
+    /* Relleno. */
+    border-radius: 5px;
+    /* Bordes redondeados. */
+    transition: background-color 0.2s;
+    /* Transición de color. */
+}
+
+/* Hover del botón de alternar. */
+.btn-toggle:hover {
+    background-color: var(--fondo-hover);
+    /* Color de fondo al pasar el cursor. */
+}
+
+/* Icono de menú. */
+.icon-menu {
+    width: 24px;
+    /* Ancho. */
+    height: 24px;
+    /* Alto. */
+    display: block;
+    /* Comportamiento de bloque. */
+    transition: filter 0.3s ease;
+    /* Transición de filtro. */
+}
+
+/* Icono de vista. */
+.icono-vista {
+    width: 16px;
+    /* Ancho. */
+    height: 16px;
+    /* Alto. */
+    display: block;
+    /* Comportamiento de bloque. */
+}
+
+/* Iconos en tema oscuro. */
+@media (prefers-color-scheme: dark) {
+    .icon-menu {
+        filter: invert(100%);
+        /* Invierte el color del menú. */
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   WIDGETS FLOTANTES DE CONTACTO Y ATENCIÓN (WHATSAPP, REDES, MAPA)
+   ────────────────────────────────────────────────────────────────────────── */
+.redes-sociales {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.whatsapp-widget {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2.5px solid #ffffff;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    text-decoration: none;
+    position: relative;
+}
+
+.whatsapp-widget:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-icon {
+    width: 28px !important;
+    height: 28px !important;
+    display: block !important;
+    opacity: 1 !important;
+    position: static !important;
+    filter: brightness(0) invert(1) !important;
+    pointer-events: none;
+}
+
+.facebook-widget {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1877F2 0%, #0D65D9 100%);
+    box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    text-decoration: none;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+}
+
+.facebook-widget:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(24, 119, 242, 0.55);
+}
+
+.facebook-icon {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    opacity: 1 !important;
+    filter: brightness(0) invert(1) !important;
+}
+
+.mapa-widget {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    text-decoration: none;
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+}
+
+.mapa-widget:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.55);
+}
+
+.mapa-icon {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    stroke: #ffffff !important;
+}
+
+
+/* Botón de regresar limpio y moderno */
+#btn-regresar,
+.btn-regreso {
+    background-color: var(--fondo-tarjeta) !important;
+    color: var(--color-texto) !important;
+    font-weight: 600;
+    font-size: 13.5px;
+    border: 1px solid var(--color-borde) !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#btn-regresar:hover,
+.btn-regreso:hover {
+    background-color: var(--fondo-hover) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    transform: translateX(-2px);
+}
+
+@media (prefers-color-scheme: dark) {
+    #btn-regresar,
+    .btn-regreso {
+        border-color: var(--color-borde) !important;
+        box-shadow: none !important;
+    }
+
+    #btn-regresar:hover,
+    .btn-regreso:hover {
+        border-color: var(--accent) !important;
+        color: #ffffff !important;
+    }
+}
+
+/* ==========================================================================
+   ESTILOS PARA DRAG AND DROP Y BOTÓN DE REORDENAR (ADMINISTRADOR)
+   ========================================================================== */
+
+/* Botón de alternar reordenamiento */
+.btn-reordenar {
+    background-color: var(--fondo-tarjeta);
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-reordenar:hover {
+    background-color: var(--fondo-hover);
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-reordenar.activo {
+    background-color: var(--accent);
+    color: var(--color-texto-boton);
+    border-color: var(--accent);
+}
+
+@keyframes pulsoReordenar {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(199, 64, 98, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(199, 64, 98, 0);
+    }
+}
+
+/* Estado activo del contenedor mientras se reordena */
+.modo-reordenar-activo .card,
+.modo-reordenar-activo .card-deslizante {
+    cursor: grab !important;
+    border: 2px dashed var(--accent) !important;
+    user-select: none;
+}
+
+.modo-reordenar-activo .card:active,
+.modo-reordenar-activo .card-deslizante:active {
+    cursor: grabbing !important;
+}
+
+/* Inhabilita clicks y deslices en elementos internos mientras se reordena para prevenir navegación o acciones accidentales */
+.modo-reordenar-activo .card a,
+.modo-reordenar-activo .card-deslizante a,
+.modo-reordenar-activo .card-deslizante button,
+.modo-reordenar-activo .card-deslizante .card-oculta {
+    pointer-events: none;
+}
+
+/* Estilos de las tarjetas durante la acción de arrastrar */
+.fondo-hover {
+    opacity: 0.4 !important;
+    background-color: var(--fondo-hover) !important;
+    border: 2px dashed var(--accent) !important;
+    transform: scale(0.96);
+}
+
+.tarjeta-elegida {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25) !important;
+}
+
+.tarjeta-arrastrada {
+    opacity: 0.95 !important;
+    transform: rotate(2deg) scale(1.02);
+}
+
+/* Campos de búsqueda e inputs con alto contraste visual (A juego con las Tarjetas) */
+.search-icon-img {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 10;
+    display: block;
+    filter: brightness(0) !important;
+    opacity: 1 !important;
+}
+
+.input-inline,
+#filtroTexto,
+.header-search input[type="search"],
+input[type="search"] {
+    background-color: var(--fondo-tarjeta, #e9f2f8) !important;
+    background-image: none !important;
+    border: 1.5px solid var(--color-borde, #8da6bd) !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(8, 24, 42, 0.08), inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.25s ease;
+}
+
+.header-search input[type="search"],
+input[type="search"] {
+    padding: 8px 16px 8px 38px !important;
+    border-radius: 20px;
+}
+
+.input-inline::placeholder,
+#filtroTexto::placeholder,
+.header-search input[type="search"]::placeholder,
+input[type="search"]::placeholder {
+    color: #000000 !important;
+    opacity: 0.9 !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.input-inline:hover,
+#filtroTexto:hover,
+.header-search input[type="search"]:hover,
+input[type="search"]:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 10px rgba(17, 63, 111, 0.2), 0 4px 14px rgba(17, 63, 111, 0.1) !important;
+}
+
+.input-inline:focus,
+#filtroTexto:focus,
+.header-search input[type="search"]:focus,
+input[type="search"]:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(17, 63, 111, 0.2), 0 4px 16px rgba(17, 63, 111, 0.15) !important;
+    outline: none;
+}
+
+/* Adaptación dinámica del buscador en Modo Oscuro */
+@media (prefers-color-scheme: dark) {
+    .search-icon-img {
+        filter: brightness(0) invert(1) !important;
+        opacity: 0.95 !important;
+    }
+
+    .input-inline,
+    #filtroTexto,
+    .header-search input[type="search"],
+    input[type="search"] {
+        border: 1.5px solid #3E6382 !important;
+        background-color: #102D49 !important;
+        background-image: none !important;
+        color: #EFF4FB !important;
+        text-shadow: none !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.08) !important;
+    }
+
+    .input-inline::placeholder,
+    #filtroTexto::placeholder,
+    .header-search input[type="search"]::placeholder,
+    input[type="search"]::placeholder {
+        color: #B9D0E3 !important;
+        opacity: 0.85 !important;
+        font-weight: 500;
+        text-shadow: none !important;
+    }
+}
+
+/* Reducción al 50% del ancho en Media Pantalla / Ventanas Divididas (max-width: 1200px) */
+@media (max-width: 1200px) {
+    .header-search {
+        flex: 0 1 180px !important;
+        max-width: 180px !important;
+        margin: 0 8px !important;
+    }
+
+    .search-icon-img {
+        left: 10px !important;
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    .header-search input[type="search"],
+    input[type="search"] {
+        padding: 6px 10px 6px 30px !important;
+        font-size: 11.5px !important;
+        border-radius: 16px !important;
+    }
+
+    .input-inline,
+    #filtroTexto {
+        max-width: 180px !important;
+        min-width: 140px !important;
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+    }
+}
+
+/* ==========================================================================
+   INSIGNIAS DE STOCK EN VIVO Y PROTECCIÓN DE PRODUCTO AGOTADO (STOCK 0)
+   ========================================================================== */
+.badge-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin: 5px auto 4px;
+    width: fit-content;
+    letter-spacing: 0.2px;
+    transition: all 0.25s ease;
+}
+
+.badge-stock .punto-stock {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Stock saludable (> 5 pzs) */
+.badge-stock.badge-disponible {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+}
+.badge-stock.badge-disponible .punto-stock {
+    background-color: #10b981;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+/* Stock bajo / advertencia (1 a 5 pzs) */
+.badge-stock.badge-bajo {
+    background: rgba(245, 158, 11, 0.14);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.28);
+}
+.badge-stock.badge-bajo .punto-stock {
+    background-color: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+}
+
+/* Agotado / sin stock (0 pzs) */
+.badge-stock.badge-agotado {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.28);
+}
+.badge-stock.badge-agotado .punto-stock {
+    background-color: #ef4444;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);
+}
+
+/* Etiqueta de precio prominente */
+.card-precio-tag {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: center;
+    margin: 4px 0 2px;
+}
+
+/* Estado visual para tarjetas agotadas */
+.card-deslizante.producto-agotado {
+    opacity: 0.72;
+    filter: saturate(0.85);
+}
+
+.card-deslizante.producto-agotado:hover {
+    border-color: rgba(239, 68, 68, 0.6) !important;
+}
+
+/* Botón deshabilitado en stock 0 */
+.card-acciones-lateral .btn-carrito:disabled,
+.card-acciones-lateral .btn-carrito.btn-deshabilitado,
+.btn-carrito:disabled,
+.btn-carrito.btn-deshabilitado {
+    background-color: #4b5563 !important;
+    color: #d1d5db !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 0.75;
+    pointer-events: auto !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — Sistema adaptativo para dispositivos móviles y tablets
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── TABLETS (hasta 1024px) ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .sidebar-fija {
+        width: 190px;
+    }
+    .contenido {
+        padding: 20px 18px;
+    }
+    .logo-container {
+        width: auto;
+        gap: 12px;
+    }
+}
+
+/* ─── MÓVILES (hasta 768px) ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* 1. Cuerpo: scroll fluido en móvil */
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    /* 2. Cabecera: diseño móvil ordenado de 2 niveles compactos */
+    .cabecera-global {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        height: auto !important;
+        min-height: unset !important;
+        padding: 6px 12px 8px 12px !important;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: var(--fondo-principal);
+    }
+
+    /* Fila 1 - Izquierda: Logo y botón toggle */
+    .logo-container {
+        order: 1 !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .logo-container h1 {
+        font-size: 19px !important;
+        margin: 0 !important;
+    }
+
+    .btn-toggle {
+        padding: 4px !important;
+    }
+
+    .icon-menu {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    /* Fila 1 - Derecha: Campana de alertas y botones de sesión / usuario */
+    .acciones-derecha {
+        order: 2 !important;
+        margin-left: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+    }
+
+    .notif-bell {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* Ocultar texto de bienvenida en móvil — solo mostrar avatar */
+    .user-info-text {
+        display: none !important;
+    }
+
+    .user-avatar {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 11.5px !important;
+    }
+
+    /* Botones de sesión compactos tipo pill */
+    .btn-primario,
+    .btn-secundario {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Fila 2: Buscador completo a lo ancho debajo del logo y las acciones */
+    .header-search {
+        order: 3 !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 4px 0 0 0 !important;
+    }
+
+    .header-search input[type="search"] {
+        width: 100% !important;
+        padding: 6px 10px 6px 30px !important;
+        font-size: 11.5px !important;
+        height: 32px !important;
+        border-radius: 16px !important;
+    }
+
+    .search-icon-img {
+        left: 8px !important;
+        width: 13px !important;
+        height: 13px !important;
+    }
+
+    /* 3. Sidebar: panel deslizante flotante en móvil */
+    .sidebar-fija {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 250px;
+        z-index: 300;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.45);
+        background-color: var(--fondo-sidebar);
+        overflow-y: auto;
+    }
+
+    /* Sidebar visible al hacer clic en el botón de menú */
+    .sidebar-fija.visible-movil {
+        transform: translateX(0);
+    }
+
+    .sidebar-fija.oculta {
+        margin-left: 0;
+        transform: translateX(-100%);
+    }
+
+    /* 4. Overlay oscuro detrás del sidebar en móvil */
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 299;
+        backdrop-filter: blur(2px);
+        animation: fadeInOverlay 0.2s ease;
+    }
+
+    @keyframes fadeInOverlay {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    /* 5. Layout inferior: columna completa */
+    .layout-inferior {
+        flex-direction: column;
+        overflow: visible;
+        height: auto;
+    }
+
+    /* 6. Área de trabajo: ancho completo */
+    .area-trabajo {
+        width: 100%;
+        overflow-y: visible;
+        min-height: calc(100vh - 56px);
+    }
+
+    /* 7. Contenido: padding optimizado para móvil */
+    .contenido {
+        padding: 8px 8px !important;
+    }
+
+    /* 8. Cintillo de bienvenida ultra-compacto de 1 línea */
+    .cintillo {
+        font-size: 11px !important;
+        padding: 5px 10px !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .cintillo p {
+        margin: 0 !important;
+    }
+
+    .header-seccion {
+        margin: 8px 0 6px 0 !important;
+        gap: 4px !important;
+    }
+
+    .header-seccion h2 {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+    }
+
+    /* 9. Grid de productos: 2 COLUMNAS en móvil vertical (estilo tienda moderna) */
+    .products,
+    .grid-productos,
+    [id="grid-promociones"],
+    #contenedor-cuadernos,
+    #contenedor-colores,
+    #contenedor-cartulinas,
+    #contenedor-helados,
+    #contenedor-plu_fue,
+    #contenedor-plumas,
+    #contenedor-juguetes,
+    #contenedor-papeleria,
+    #contenedor-productos {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* 10. Tarjetas en móvil: ultra compactas, proporcionales y elegantes */
+    .products:not(.vista-lista) .card,
+    .products:not(.vista-lista) .card-deslizante,
+    .card,
+    .card-deslizante,
+    .card-categoria {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: unset !important;
+        height: auto !important;
+        padding: 8px !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        box-sizing: border-box !important;
+        gap: 0 !important;
+    }
+
+    .products:not(.vista-lista) .img-placeholder,
+    .products:not(.vista-lista) .img-container,
+    .img-placeholder,
+    .img-container {
+        height: 110px !important;
+        margin-bottom: 6px !important;
+        padding: 6px !important;
+        border-radius: 8px !important;
+    }
+
+    .card-info {
+        padding: 2px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex-grow: 1 !important;
+    }
+
+    .card-info h3 {
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        margin: 0 0 3px 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .card-info p {
+        font-size: 10.5px !important;
+        line-height: 1.2 !important;
+        color: var(--color-texto-suave) !important;
+        margin: 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Acciones de tarjeta táctiles en móvil */
+    .card-acciones {
+        margin-top: 6px !important;
+        gap: 4px !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .btn-carrito {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+    }
+
+    /* 11. Tablas: scroll horizontal en móvil */
+    .tabla-contenedor,
+    table {
+        overflow-x: auto;
+        display: block;
+        max-width: 100%;
+    }
+
+    /* 12. Footer */
+    .pie-pagina {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 6px !important;
+        padding: 10px !important;
+        font-size: 11px;
+    }
+
+    /* 13. Barra de herramientas */
+    .barra-herramientas {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* 14. Widgets flotantes de contacto compactos y alineados */
+    .whatsapp-widget,
+    .facebook-widget,
+    .mapa-widget {
+        width: 40px !important;
+        height: 40px !important;
+        bottom: 14px !important;
+    }
+
+    .whatsapp-widget {
+        right: 14px !important;
+    }
+
+    .whatsapp-widget.widget-reducido~.facebook-widget,
+    .facebook-widget.widget-reducido {
+        right: 60px !important;
+    }
+
+    .whatsapp-widget.widget-reducido~.mapa-widget,
+    .mapa-widget.widget-reducido {
+        right: 106px !important;
+    }
+}
+
+/* ─── MÓVILES PEQUEÑOS (hasta 480px) ────────────────────────────────────── */
+@media (max-width: 480px) {
+    .logo-container h1 {
+        font-size: 17px !important;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+    }
+
+    .contenido {
+        padding: 6px !important;
+    }
+
+    .products,
+    .grid-productos,
+    [id="grid-promociones"] {
+        gap: 6px !important;
+    }
+
+    .products:not(.vista-lista) .img-placeholder,
+    .products:not(.vista-lista) .img-container,
+    .img-placeholder,
+    .img-container {
+        height: 100px !important;
+    }
+
+    .card-info h3 {
+        font-size: 11.5px !important;
+    }
+
+    .card-info p {
+        font-size: 10px !important;
+    }
+}

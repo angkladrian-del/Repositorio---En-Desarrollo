@@ -1,0 +1,300 @@
+/**
+ * css/directorio.css - Estilos modulares para el Directorio de Clientes y Encargos WhatsApp
+ * StockMaster POS - Uso exclusivo administrativo
+ */
+
+/* Grilla de Tarjetas KPI del Directorio */
+.directorio-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.directorio-kpi-card {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.directorio-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.kpi-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--color-texto);
+    line-height: 1.1;
+}
+
+.kpi-lbl {
+    font-size: 12px;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.kpi-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Banner de confidencialidad y aviso de privacidad temporal */
+.banner-confidencial {
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.12) 0%, rgba(245, 166, 35, 0.04) 100%);
+    border: 1.5px solid rgba(245, 166, 35, 0.45);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+/* Barra de Filtros y Búsqueda */
+.directorio-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtro-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-tab {
+    padding: 7px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--color-borde);
+    background: var(--fondo-tarjeta);
+    color: var(--color-texto-suave);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-tab.activo,
+.btn-tab:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+/* Tarjeta de Cliente interactiva */
+.cliente-card {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.cliente-card:hover {
+    border-color: #25D366;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.15);
+}
+
+.cliente-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #113f6f 0%, #25D366 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.estado-pendiente {
+    background: rgba(245, 166, 35, 0.16);
+    color: #d97706;
+    border: 1px solid rgba(245, 166, 35, 0.35);
+}
+
+.estado-en_proceso {
+    background: rgba(59, 130, 246, 0.16);
+    color: #2563eb;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.estado-listo {
+    background: rgba(37, 211, 102, 0.16);
+    color: #15803d;
+    border: 1px solid rgba(37, 211, 102, 0.4);
+}
+
+.estado-entregado {
+    background: rgba(100, 116, 139, 0.16);
+    color: #475569;
+    border: 1px solid rgba(100, 116, 139, 0.35);
+}
+
+/* Botón de acción WhatsApp directo */
+.btn-whatsapp-direct {
+    background-color: #25D366 !important;
+    border-color: #25D366 !important;
+    color: #ffffff !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+}
+
+.btn-whatsapp-direct:hover {
+    background-color: #1ebc59 !important;
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.38);
+}
+
+/* Ventanas Modales */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-cuerpo {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    padding: 28px;
+    animation: modalFadeIn 0.22s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.form-campo {
+    margin-bottom: 16px;
+}
+
+.form-campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 6px;
+}
+
+.form-campo input,
+.form-campo select,
+.form-campo textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    background: var(--fondo-principal);
+    color: var(--color-texto);
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-campo input:focus,
+.form-campo select:focus,
+.form-campo textarea:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+}
+
+/* Eliminación global de flechas (spinners) en inputs numéricos */
+input[type="number"],
+input[type="number"]:focus,
+input[type="number"]:hover {
+    appearance: textfield !important;
+    -moz-appearance: textfield !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+/* Modo Privacidad para ocultar datos telefónicos sensibles ante miradas indiscretas en mostrador */
+.telefono-ocultable {
+    transition: filter 0.2s ease, opacity 0.2s ease;
+    user-select: all;
+}
+
+body.modo-privacidad-activo .telefono-ocultable {
+    filter: blur(5px);
+    cursor: pointer;
+}
+
+body.modo-privacidad-activo .telefono-ocultable:hover {
+    filter: none;
+}
+
+.btn-tab.privacidad-activo {
+    background: #0f172a !important;
+    color: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+

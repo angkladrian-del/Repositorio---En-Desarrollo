@@ -1,0 +1,63 @@
+/**
+ * css/CSST/forms.css - Formularios y Acceso Adaptados para Tablets (CSST)
+ * StockMaster POS — Enterprise Tablet Forms Profile
+ */
+@import url('../forms.css');
+
+.body-acceso {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: 24px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow-y: auto !important;
+}
+
+.btn-regreso-container {
+    position: fixed !important;
+    top: 16px !important;
+    left: 16px !important;
+    z-index: 1000 !important;
+}
+
+.slider-container {
+    width: 95vw !important;
+    min-width: 0 !important;
+    max-width: 740px !important;
+    min-height: 620px !important;
+    border-radius: 18px !important;
+}
+
+.form-panel {
+    padding: 20px 26px !important;
+}
+
+.form-logo img,
+.logo-img-form {
+    height: auto !important;
+    max-height: 54px !important;
+}
+
+.overlay-texto {
+    padding: 24px 20px !important;
+    max-width: 90% !important;
+}
+
+.overlay-texto h2 {
+    font-size: 20px !important;
+}
+
+.input-group input {
+    min-height: 44px !important;
+    font-size: 15px !important;
+}
+
+.btn-form {
+    min-height: 46px !important;
+}
+
+.auth-mobile-switcher {
+    display: none !important;
+}

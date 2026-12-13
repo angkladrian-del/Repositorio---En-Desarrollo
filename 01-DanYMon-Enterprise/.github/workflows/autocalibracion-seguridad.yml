@@ -1,0 +1,33 @@
+name: Autocalibración Mensual de Ciberseguridad (StockMaster POS)
+
+on:
+  schedule:
+    # Día 1 de cada mes a las 08:00 UTC
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditoria-seguridad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: openssl, mbstring, mysqli, curl, zip
+
+      - name: Lint de sintaxis en el 100% de archivos PHP
+        run: |
+          find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Verificar integridad SHA-256 (PCI DSS 4.0.1 Req. 11.6.1)
+        run: php procesos/auditoria_integridad_seguridad.php --verificar
+
+      - name: Ejecutar Motor de Auto-Calibración Continua
+        run: php procesos/autocalibracion_seguridad.php --ci

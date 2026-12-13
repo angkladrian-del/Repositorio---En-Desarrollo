@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Filtro de sombra para dar profundidad entre las hojas -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="-3" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo oscuro 
+  <rect width="100%" height="100%" fill="#0a0a0f"/> -->
+
+  <!-- Hojas de papel en abanico (de atrás hacia adelante) -->
+  <!-- 1. Amarillo -->
+  <rect x="40" y="40" width="1200" height="900" fill="#FDE015" transform="rotate(0, 0, 600)" filter="url(#shadow)"/>
+  <!-- 2. Verde -->
+  <rect x="40" y="40" width="1200" height="900" fill="#008F42" transform="rotate(3.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 3. Café -->
+  <rect x="40" y="40" width="1200" height="900" fill="#7D2513" transform="rotate(7, 0, 600)" filter="url(#shadow)"/>
+  <!-- 4. Azul Oscuro -->
+  <rect x="40" y="40" width="1200" height="900" fill="#1749A3" transform="rotate(10.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 5. Gris Claro / Beige -->
+  <rect x="40" y="40" width="1200" height="900" fill="#D2C8B8" transform="rotate(14.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 6. Rojo Oscuro -->
+  <rect x="40" y="40" width="1200" height="900" fill="#C41926" transform="rotate(18.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 7. Azul Claro -->
+  <rect x="40" y="40" width="1200" height="900" fill="#6497C6" transform="rotate(22.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 8. Rojo Brillante -->
+  <rect x="40" y="40" width="1200" height="900" fill="#E72314" transform="rotate(26.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 9. Azul Claro 2 -->
+  <rect x="40" y="40" width="1200" height="900" fill="#7CA6CD" transform="rotate(29, 0, 600)" filter="url(#shadow)"/>
+  <!-- 10. Rojo Brillante 2 -->
+  <rect x="40" y="40" width="1200" height="900" fill="#E62318" transform="rotate(31.5, 0, 600)" filter="url(#shadow)"/>
+  <!-- 11. Negro -->
+  <rect x="40" y="40" width="1200" height="900" fill="#120E0D" transform="rotate(35, 0, 600)" filter="url(#shadow)"/>
+  <!-- 12. Hoja Frontal (Originalmente naranja, cambiada a blanco) -->
+  <rect x="40" y="40" width="1200" height="900" fill="#FFFFFF" transform="rotate(42, 0, 600)" filter="url(#shadow)"/>
+</svg>

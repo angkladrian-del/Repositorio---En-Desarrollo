@@ -1,0 +1,5 @@
+# Denegar acceso HTTP directo a los archivos de registro .log
+<FilesMatch "\.(log|txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

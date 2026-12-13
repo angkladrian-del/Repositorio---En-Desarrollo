@@ -1,0 +1,529 @@
+/**
+ * css/promos.css - Estilos modulares para el Centro de Control de Promociones y Códigos de Descuento StockMaster POS.
+ * Compatible con temas Claro y Oscuro adaptativos mediante variables CSS del sistema.
+ */
+
+/* Contenedor y Pestañas de Navegación */
+.promos-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.promos-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.promos-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-borde);
+    background-color: var(--fondo-tarjeta);
+    color: var(--color-texto-suave);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.promos-tab-btn:hover {
+    background-color: var(--fondo-hover);
+    color: var(--color-texto);
+    border-color: var(--accent);
+}
+
+.promos-tab-btn.activo {
+    background-color: var(--accent);
+    color: #ffffff !important;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(17, 63, 111, 0.25);
+}
+
+.promos-tab-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: inherit;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.promos-tab-btn:not(.activo) .promos-tab-badge {
+    background: rgba(23, 83, 145, 0.12);
+    color: var(--accent);
+}
+
+/* Grilla de Métricas Rápidas Estilo Corporativo */
+.promos-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.promos-kpi-card {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.promos-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.promos-kpi-card .kpi-num {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.promos-kpi-card .kpi-lbl {
+    font-size: 11.5px;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.promos-kpi-card .kpi-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Barra de Acciones y Filtros */
+.promos-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.promos-search-box {
+    flex: 0 1 380px;
+    max-width: 380px;
+    position: relative;
+}
+
+.promos-search-box input {
+    width: 100%;
+    padding: 9px 16px 9px 38px;
+    border-radius: 20px;
+    border: 1.5px solid var(--color-borde);
+    background: var(--fondo-tarjeta);
+    color: var(--color-texto);
+    font-size: 13px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.promos-search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(23, 83, 145, 0.15);
+}
+
+.promos-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--color-texto-suave);
+    pointer-events: none;
+}
+
+/* Tablas Enterprise de Promociones */
+.tabla-promos-wrapper,
+.tabla-contenedor {
+    overflow-x: auto;
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.tabla-promos,
+.tabla-enterprise {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.tabla-promos th {
+    background: rgba(23, 83, 145, 0.06);
+    color: var(--color-texto);
+    font-weight: 700;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-borde);
+    white-space: nowrap;
+}
+
+.tabla-promos td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto);
+    vertical-align: middle;
+}
+
+.tabla-promos tr:hover td {
+    background-color: var(--fondo-hover);
+}
+
+/* Miniatura de Producto */
+.promo-prod-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.promo-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #ffffff;
+    border: 1px solid var(--color-borde);
+    flex-shrink: 0;
+}
+
+.promo-prod-title {
+    font-weight: 700;
+    color: var(--color-texto);
+    line-height: 1.2;
+}
+
+.promo-prod-sub {
+    font-size: 11px;
+    color: var(--color-texto-suave);
+    margin-top: 2px;
+}
+
+/* Precios y Ahorro */
+.precio-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.precio-original {
+    font-size: 11px;
+    color: var(--color-texto-suave);
+    text-decoration: line-through;
+}
+
+.precio-oferta {
+    font-size: 15px;
+    font-weight: 800;
+    color: #10b981;
+}
+
+.badge-descuento {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Badges de Estado */
+.badge-estado-promo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-estado-promo.vigente {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.badge-estado-promo.por-vencer {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.badge-estado-promo.caducada {
+    background: rgba(100, 116, 139, 0.15);
+    color: var(--color-texto-suave);
+    border: 1px solid rgba(100, 116, 139, 0.35);
+}
+
+.badge-estado-promo.pausada {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Botones de Acción de Fila */
+.acciones-fila {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-accion-icono {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    background: var(--fondo-tarjeta);
+    color: var(--color-texto);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-accion-icono:hover {
+    background: var(--fondo-hover);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-accion-icono.btn-danger:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.btn-renovar-quick {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-renovar-quick:hover {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+/* Modales Enterprise */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-promos-box {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    padding: 26px 28px;
+}
+
+.modal-promos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+}
+
+.modal-promos-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--color-texto);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-cerrar-modal {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--color-texto-suave);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-promos-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-fila-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-campo label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+.form-campo input,
+.form-campo select,
+.form-campo textarea {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    background: var(--fondo-principal);
+    color: var(--color-texto);
+    font-size: 13px;
+    outline: none;
+}
+
+.form-campo input:focus,
+.form-campo select:focus,
+.form-campo textarea:focus {
+    border-color: var(--accent);
+}
+
+.check-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(23, 83, 145, 0.05);
+    border: 1px solid var(--color-borde);
+    cursor: pointer;
+}
+
+.check-container input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.check-info {
+    font-size: 12px;
+    color: var(--color-texto);
+    font-weight: 600;
+}
+
+.check-desc {
+    font-size: 11px;
+    color: var(--color-texto-suave);
+    font-weight: normal;
+}
+
+.modal-promos-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid var(--color-borde);
+    padding-top: 16px;
+}
+
+/* Código de Descuento Visual */
+.codigo-pill {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(23, 83, 145, 0.12);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px dashed var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: all;
+}
+
+/* Adaptación a Modo Oscuro */
+@media (prefers-color-scheme: dark) {
+    .promos-tab-btn.activo {
+        background-color: var(--accent);
+        color: #172230 !important;
+        border-color: var(--accent);
+    }
+    .badge-descuento {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+        border-color: rgba(16, 185, 129, 0.4);
+    }
+    .badge-estado-promo.vigente {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+        border-color: rgba(16, 185, 129, 0.4);
+    }
+    .badge-estado-promo.por-vencer {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+        border-color: rgba(245, 158, 11, 0.4);
+    }
+    .badge-estado-promo.caducada {
+        color: #94a3b8;
+    }
+    .badge-estado-promo.pausada {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+    }
+    .codigo-pill {
+        background: rgba(245, 166, 35, 0.15);
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+    .promo-thumb {
+        background-color: #0d233a;
+    }
+    .btn-renovar-quick {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+    }
+}

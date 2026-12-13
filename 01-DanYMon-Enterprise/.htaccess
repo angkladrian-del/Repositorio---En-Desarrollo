@@ -1,0 +1,75 @@
+# ==============================================================================
+# .htaccess — StockMaster POS Enterprise v3.0 (Hardening Perimetral & CSP Estricto)
+# ==============================================================================
+
+# ─── 1. Página de error 404 personalizada ──────────────────────────────────────
+ErrorDocument 404 /404.php
+
+# ─── 2. Ocultar listado de directorios (Directory Listing Disabled) ───────────
+Options -Indexes
+
+# ─── 3. Proteger archivos críticos y variables de entorno ─────────────────────
+<FilesMatch "(^\.env|\.(log|sql|enc|md|json|git|yml|yaml|ini|lock|phar|bak|old|dist|swp|sh|pem|chain)$|^composer\.)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files "Dockerfile">
+    Require all denied
+</Files>
+<Files ".dockerignore">
+    Require all denied
+</Files>
+<Files ".gitignore">
+    Require all denied
+</Files>
+
+# ─── 4. Proteger directorios sensibles del sistema ─────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^logs/ - [F,L]
+    RewriteRule ^respaldos/historial/ - [F,L]
+    RewriteRule ^seguridad/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^\.git - [F,L]
+</IfModule>
+
+# ─── 5. Cabeceras HTTP de Seguridad Defensiva (Fase 5, 17, 18 y 19) ───────────
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(self), usb=(), bluetooth=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+
+    <If "%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'">
+        Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    </If>
+
+    # CSP de respaldo para recursos estáticos (PHP emite CSP Enforcing con Nonce por petición; setifempty evita duplicado)
+    Header setifempty Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'; base-uri 'self';"
+</IfModule>
+
+# ─── 6. Compresión GZIP y Caché HTTP para activos estáticos ───────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+</IfModule>

@@ -1,0 +1,113 @@
+/**
+ * css/CSSM/app-enterprise.css - Componentes Administrativos para Celulares (CSSM)
+ * StockMaster POS — Enterprise Mobile Admin Suite (2016–2026)
+ */
+@import url('../app-enterprise.css');
+
+/* 1. Contención táctil horizontal en tablas */
+.tabla-contenedor,
+.tabla-scroll,
+.table-responsive,
+.contenedor-tabla,
+.table-container,
+.admin-table-container,
+div[style*="overflow-x: auto"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    display: block !important;
+    border-radius: 10px !important;
+}
+
+/* Restaurar display: table frente al legado de styles.css */
+.tabla-enterprise {
+    display: table !important;
+    width: 100% !important;
+    min-width: 540px !important;
+    border-collapse: collapse !important;
+}
+
+.tabla-enterprise thead th {
+    white-space: nowrap !important;
+    padding: 10px 12px !important;
+    font-size: 10.5px !important;
+}
+
+.tabla-enterprise tbody td {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+}
+
+/* 2. KPIs y Dashboard apilados para móvil */
+.kpi-grid,
+.dashboard-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+@media (max-width: 480px) {
+    .kpi-grid,
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.dashboard-charts-grid,
+.depto-breakdown-layout,
+.grid-modulos-inventario,
+.modulos-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+}
+
+.dashboard-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+}
+
+/* 3. Formularios, filtros y pestañas táctiles */
+.filtros-inventario,
+.form-inventario,
+.barra-acciones-admin {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+}
+
+.depto-tabs-container,
+.timeframe-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+}
+
+.depto-btn-tab,
+.timeframe-btn,
+.btn-tabla-accion {
+    min-height: 40px !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+}
+
+.panel-box {
+    padding: 14px !important;
+    border-radius: 12px !important;
+}
+
+/* 4. Modales públicos y de administración seguros en móvil */
+.modal-promo-publica {
+    padding: 12px !important;
+}
+
+.modal-promo-publica-box {
+    max-height: 90vh !important;
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+}

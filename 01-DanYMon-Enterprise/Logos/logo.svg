@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 90" width="100%" height="100%">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4338CA" />
+      <stop offset="100%" stop-color="#3730A3" />
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Isometric Modern Cube Icon -->
+  <g transform="translate(15, 12)">
+    <!-- Top Face -->
+    <polygon points="35,3 67,19 35,35 3,19" fill="url(#cubeTop)" />
+    <!-- Left Face -->
+    <polygon points="3,19 35,35 35,67 3,51" fill="url(#cubeLeft)" />
+    <!-- Right Face -->
+    <polygon points="35,35 67,19 67,51 35,67" fill="url(#cubeRight)" />
+    <!-- Inner Accent Cube Core / Checkmark -->
+    <path d="M 23,34 L 32,43 L 50,25" fill="none" stroke="#22D3EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+    <!-- Sparkling accent dot -->
+    <circle cx="67" cy="19" r="3" fill="#F59E0B" />
+  </g>
+
+  <!-- Brand Typography -->
+  <g transform="translate(98, 48)">
+    <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-0.5" fill="#0F172A">
+      Stock<tspan fill="url(#primaryGrad)">Master</tspan>
+    </text>
+    <text y="22" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="3.2" fill="#94A3B8">
+      POS &amp; INVENTORY ENTERPRISE
+    </text>
+  </g>
+</svg>

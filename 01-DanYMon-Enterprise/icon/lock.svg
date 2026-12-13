@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="100%" height="100%">
+  <defs>
+    <!-- Drop Shadow Filters -->
+    <filter id="shadow-main" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#09090b" flood-opacity="0.45" />
+    </filter>
+    
+    <filter id="shadow-btn" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.3" />
+    </filter>
+
+    <filter id="shadow-dial" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+
+    <!-- Metallic Brushed Background (Slate-Blue Steel Finish) -->
+    <linearGradient id="bg-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="20%" stop-color="#e2e8f0"/>
+      <stop offset="40%" stop-color="#cbd5e1"/>
+      <stop offset="60%" stop-color="#94a3b8"/>
+      <stop offset="80%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+
+    <!-- Bevel Edge Gradient -->
+    <linearGradient id="frame-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#cbd5e1" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#64748b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Button Surface Radial Gradient -->
+    <radialGradient id="btn-surface" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f1f5f9"/>
+      <stop offset="75%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <linearGradient id="btn-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+
+    <!-- Large Lock Cylinder Gradients -->
+    <radialGradient id="dial-bevel-outer" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#e2e8f0"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="82%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </radialGradient>
+
+    <radialGradient id="dial-inner-face" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#cbd5e1"/>
+      <stop offset="85%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </radialGradient>
+
+    <linearGradient id="metal-guide-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <linearGradient id="keyway-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- BASE METALLIC FRAME (Keypad Lock Body) -->
+  <rect x="12" y="12" width="376" height="616" rx="26" ry="26" fill="url(#bg-metal)" stroke="#475569" stroke-width="2" filter="url(#shadow-main)" />
+  
+  <!-- Outer Bevel Contour Lines -->
+  <rect x="15" y="15" width="370" height="610" rx="23" ry="23" fill="none" stroke="url(#frame-bevel)" stroke-width="3" />
+  <rect x="20" y="20" width="360" height="600" rx="18" ry="18" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.75" />
+  <rect x="21" y="21" width="358" height="598" rx="17" ry="17" fill="none" stroke="#64748b" stroke-width="1" opacity="0.35" />
+
+  <!-- KEYPAD BUTTONS (Clean 3-Column Symmetrical Layout: 1-9 & 0) -->
+  <!-- Col 1: CX=100 | Col 2: CX=200 | Col 3: CX=300 -->
+  <!-- Row 1: CY=75 | Row 2: CY=145 | Row 3: CY=215 | Row 4: CY=285 -->
+
+  <!-- ROW 1 -->
+  <!-- Button 1 -->
+  <g id="btn-1">
+    <circle cx="100" cy="75" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="100" cy="75" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="100" cy="75" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="100" cy="66" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="100" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">1</text>
+  </g>
+
+  <!-- Button 2 -->
+  <g id="btn-2">
+    <circle cx="200" cy="75" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="200" cy="75" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="200" cy="75" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="200" cy="66" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="200" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">2</text>
+  </g>
+
+  <!-- Button 3 -->
+  <g id="btn-3">
+    <circle cx="300" cy="75" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="300" cy="75" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="300" cy="75" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="300" cy="66" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="300" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">3</text>
+  </g>
+
+  <!-- ROW 2 -->
+  <!-- Button 4 -->
+  <g id="btn-4">
+    <circle cx="100" cy="145" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="100" cy="145" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="100" cy="145" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="100" cy="136" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="100" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">4</text>
+  </g>
+
+  <!-- Button 5 -->
+  <g id="btn-5">
+    <circle cx="200" cy="145" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="200" cy="145" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="200" cy="145" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="200" cy="136" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="200" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">5</text>
+  </g>
+
+  <!-- Button 6 -->
+  <g id="btn-6">
+    <circle cx="300" cy="145" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="300" cy="145" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="300" cy="145" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="300" cy="136" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="300" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">6</text>
+  </g>
+
+  <!-- ROW 3 -->
+  <!-- Button 7 -->
+  <g id="btn-7">
+    <circle cx="100" cy="215" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="100" cy="215" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="100" cy="215" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="100" cy="206" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="100" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">7</text>
+  </g>
+
+  <!-- Button 8 -->
+  <g id="btn-8">
+    <circle cx="200" cy="215" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="200" cy="215" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="200" cy="215" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="200" cy="206" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="200" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">8</text>
+  </g>
+
+  <!-- Button 9 -->
+  <g id="btn-9">
+    <circle cx="300" cy="215" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="300" cy="215" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="300" cy="215" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="300" cy="206" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="300" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">9</text>
+  </g>
+
+  <!-- ROW 4 (Centered 0 Button) -->
+  <!-- Button 0 -->
+  <g id="btn-0">
+    <circle cx="200" cy="285" r="27" fill="url(#btn-ring)" filter="url(#shadow-btn)" />
+    <circle cx="200" cy="285" r="25" fill="none" stroke="#334155" stroke-width="1" />
+    <circle cx="200" cy="285" r="24" fill="url(#btn-surface)" />
+    <ellipse cx="200" cy="276" rx="15" ry="7" fill="#ffffff" opacity="0.7" />
+    <text x="200" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="27" fill="#1e293b" text-anchor="middle" dominant-baseline="central">0</text>
+  </g>
+
+
+  <!-- LARGE CIRCULAR LOCK CYLINDER (Filling the entire lower circular space) -->
+  <!-- Center: CX = 200, CY = 475 | Radius R = 125 -->
+  <g id="large-lock-cylinder" filter="url(#shadow-dial)">
+    <!-- Layer 1: Outer Chrome Ring Bevel (R = 125) -->
+    <circle cx="200" cy="475" r="125" fill="url(#btn-ring)" />
+    <circle cx="200" cy="475" r="122" fill="url(#dial-bevel-outer)" />
+    <circle cx="200" cy="475" r="118" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
+
+    <!-- Layer 2: Concentric Recessed Step Ring (R = 106) -->
+    <circle cx="200" cy="475" r="106" fill="none" stroke="#334155" stroke-width="5" />
+    <circle cx="200" cy="475" r="102" fill="none" stroke="#cbd5e1" stroke-width="2" opacity="0.8" />
+
+    <!-- Layer 3: Inner Metallic Cylinder Face (R = 92) -->
+    <circle cx="200" cy="475" r="92" fill="url(#dial-inner-face)" />
+    <circle cx="200" cy="475" r="92" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
+    <circle cx="200" cy="475" r="88" fill="none" stroke="#64748b" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Upper Specular Gloss Reflection Arc -->
+    <path d="M 130 435 A 82 82 0 0 1 270 435" fill="none" stroke="#ffffff" stroke-width="4.5" opacity="0.65" stroke-linecap="round" />
+
+    <!-- DETAILED KEYWAY SLOT WITH SEMI-CIRCULAR TUMBLER PINS -->
+    <!-- Center: CX = 200, CY = 475 -->
+    <!-- Outer Dark Keyway Frame -->
+    <rect x="128" y="448" width="140" height="54" rx="1" fill="#09090b" stroke="#334155" stroke-width="3" />
+    <rect x="133" y="453" width="134" height="44" rx="2" fill="url(#keyway-dark)" />
+
+    <!-- Right Half Metal Key Guide Block -->
+    <rect x="202" y="455" width="63" height="40" fill="url(#metal-guide-grad)" rx="3" />
+    <line x1="202" y1="455" x2="202" y2="495" stroke="#475569" stroke-width="3" />
+
+    <!-- Left Half Interlocking Semicircular Tumbler Pins (matching zoomed image!) -->
+    <!-- Top Roof Semicircular Pins pointing DOWN -->
+    <path d="M 144 453 C 146 473, 160 473, 162 453 C 164 473, 178 473, 180 453 C 182 473, 196 473, 198 453 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+
+    <!-- Bottom Floor Semicircular Pins pointing UP -->
+    <path d="M 136 497 C 138 477, 152 477, 154 497 C 156 477, 170 477, 172 497 C 174 477, 188 477, 190 497 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+
+    <!-- Dark Center Passageway Slot Line -->
+    <line x1="135" y1="475" x2="202" y2="475" stroke="#000000" stroke-width="5" />
+  </g>
+</svg>

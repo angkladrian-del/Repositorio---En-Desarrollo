@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <!-- Degradado para la cara superior (con centro ajustado) -->
+    <linearGradient id="gradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE169" />
+      <stop offset="100%" stop-color="#FFC000" />
+    </linearGradient>
+  </defs>
+
+  <!-- Cara superior (Amarilla) - Centro: (100, 65) -->
+  <polygon 
+    points="100,30 170,65 100,100 30,65" 
+    fill="url(#gradTop)" 
+    stroke="#D9A300" 
+    stroke-width="3" 
+    stroke-linejoin="round"
+  />
+
+  <!-- Cara frontal izquierda (Roja) - Centro: (65, 117.5) -->
+  <polygon 
+    points="30,65 100,100 100,170 30,135" 
+    fill="#FF595E" 
+    stroke="#D94C50" 
+    stroke-width="3" 
+    stroke-linejoin="round"
+  />
+
+  <!-- Cara frontal derecha (Azul) - Centro: (135, 117.5) -->
+  <polygon 
+    points="100,100 170,65 170,135 100,170" 
+    fill="#1982C4" 
+    stroke="#156E9F" 
+    stroke-width="3" 
+    stroke-linejoin="round"
+  />
+
+  <!-- Letra "A" (Cara izquierda) -->
+  <g transform="translate(65, 130) skewY(26.5)">
+    <text 
+      x="0" 
+      y="0" 
+      font-family="Arial, Helvetica, sans-serif" 
+      font-weight="bold" 
+      font-size="45" 
+      fill="#FFFFFF" 
+      text-anchor="middle">
+      A
+    </text>
+  </g>
+
+  <!-- Letra "B" (Cara derecha) -->
+  <g transform="translate(137, 133.5) skewY(-26.5)">
+    <text 
+      x="0" 
+      y="0" 
+      font-family="Arial, Helvetica, sans-serif" 
+      font-weight="bold" 
+      font-size="45" 
+      fill="#FFFFFF" 
+      text-anchor="middle">
+      B
+    </text>
+  </g>
+
+  <!-- Estrella (Cara superior) - CORREGIDA: Transformación isométrica plana y proporciones perfectas -->
+  <g transform="translate(100, 63) scale(2, 1.2)">
+    <polygon 
+      points="0,-20 4.7,-6.2 19,-6.2 7.3,2.4 11.8,16.2 0,7.6 -11.8,16.2 -7.3,2.4 -19,-6.2 -4.7,-6.2" 
+      fill="#FFFFFF" 
+    />
+  </g>
+</svg>

@@ -1,0 +1,141 @@
+/**
+ * css/CSSP/styles.css - Estilos Exclusivos para Escritorio / PC (CSSP)
+ * StockMaster POS — Multi-Monitor Adaptive Desktop Stylesheet (2016–2026)
+ * Sin envoltorio externo @media(min-width:1025px) para soportar Modo Escritorio móvil (980px+).
+ */
+@import url('../styles.css');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-global {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 24px;
+    width: 100%;
+}
+
+.btn-toggle,
+#btn-menubarra {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.layout-inferior {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex: 1;
+    position: relative;
+    min-height: calc(100vh - 60px);
+}
+
+.sidebar-fija {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    transform: none !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.sidebar-fija.oculta {
+    width: 0 !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    overflow: hidden !important;
+    border-right: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.area-trabajo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido {
+    width: 100%;
+    flex: 1;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+/* Ocultar componentes táctiles exclusivos de móvil/tablet en PC */
+.app-bottom-nav,
+.admin-launcher-backdrop,
+.admin-launcher-sheet {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Nivel 1: Laptops compactas / Modo Escritorio móvil (<= 1280px) */
+@media (max-width: 1280px) {
+    .sidebar-fija { width: 220px; }
+    .cabecera-global .header-search { flex: 0 1 280px !important; max-width: 340px !important; }
+    .contenido { padding: 20px 24px; max-width: 100%; }
+    [id="grid-promociones"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    #contenedor-mas-vendidos, .grid-mas-vendidos,
+    .products:not(.vista-lista), .grid-productos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* Nivel 2: Laptops estándar HD (1281px a 1536px: 1366x768, 1440x900) */
+@media (min-width: 1281px) and (max-width: 1536px) {
+    .sidebar-fija { width: 240px; }
+    .contenido { max-width: 1360px; padding: 24px 32px; }
+    [id="grid-promociones"], .products:not(.vista-lista), .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    #contenedor-mas-vendidos, .grid-mas-vendidos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+
+/* Nivel 3: Monitores Full HD (1537px a 1920px) */
+@media (min-width: 1537px) and (max-width: 1920px) {
+    .contenido { max-width: 1600px; padding: 28px 40px; }
+    [id="grid-promociones"], .products:not(.vista-lista), .grid-productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+    #contenedor-mas-vendidos, .grid-mas-vendidos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* Nivel 4: Monitores 2K / QHD (1921px a 2560px) */
+@media (min-width: 1921px) and (max-width: 2560px) {
+    .sidebar-fija { width: 260px; }
+    .contenido { max-width: 1850px; padding: 32px 50px; }
+    [id="grid-promociones"] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .products:not(.vista-lista), .grid-productos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+    #contenedor-mas-vendidos, .grid-mas-vendidos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+}
+
+/* Nivel 5: Monitores 4K UHD (> 2560px) */
+@media (min-width: 2561px) {
+    .sidebar-fija { width: 280px; }
+    .contenido { max-width: 2200px; padding: 40px 60px; }
+    [id="grid-promociones"] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; max-width: 1750px; margin: 0 auto; }
+    .products:not(.vista-lista), .grid-productos,
+    #contenedor-mas-vendidos, .grid-mas-vendidos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+}

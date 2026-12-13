@@ -1,0 +1,31 @@
+/**
+ * css/base/variables.css - Tokens Base Responsivos y Áreas Seguras
+ * StockMaster POS — Enterprise Responsive Architecture (2016–2026)
+ */
+:root {
+    /* Safe Area Insets (notch, Dynamic Island, barra de gestos en iOS y Android) */
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+
+    /* Objetivos Táctiles WCAG 2.5.5 */
+    --touch-target-min: 44px;
+    --touch-target-comfort: 48px;
+}
+
+html, body {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* Por defecto en escritorio (CSSP) la barra inferior táctil y el lanzador están ocultos */
+.app-bottom-nav,
+.admin-launcher-backdrop,
+.admin-launcher-sheet {
+    display: none;
+}

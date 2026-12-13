@@ -1,0 +1,203 @@
+{
+    "version_esquema": "1.0",
+    "estandar": "PCI DSS v4.0.1 Req. 11.6.1 & OWASP A03:2025",
+    "generado_el": "2026-12-08 19:37:29",
+    "total_archivos": 39,
+    "archivos": {
+        ".htaccess": {
+            "bytes": 3523,
+            "sha256": "57f8069f30f8264c908af348387968d6a5a57e118a49b1bbe6f4b39ec0188cec",
+            "sri": "sha384-cBvlpeju0r6tBls+ULRyuxfnB7l9kosWy3nhX4UfQqXKlla8b38r4CL1zuUV/07M"
+        },
+        "Dockerfile": {
+            "bytes": 4368,
+            "sha256": "2db3e1a97bcccc2682e83b78a730056791b237ba86b24916e10623efad04b96f",
+            "sri": "sha384-J5fqi1hYRgqKgZcrU2LxaUgV6/jHDeGvufSa5GXtn/1TzF/ta3Vg1SqWPEdWTVas"
+        },
+        "auth/entorno.php": {
+            "bytes": 3686,
+            "sha256": "9a550fa7841df561a7faee9fe41727345c145a0fbf8e687d2f41a139f07f3eb5",
+            "sri": "sha384-imD3hOoyvHn8fTP/eu4voohTvELQJVIh0+Ec0UvgyvDO0cH4Zh0Y0WrKw4qCcT6U"
+        },
+        "auth/seguridad.php": {
+            "bytes": 46277,
+            "sha256": "f7a7ad7685208517d01de98e8a8d19cb88efa37b658fbb228ea8cfdd38c563d4",
+            "sri": "sha384-yG4eR/49KE12203EukLTvDtGOtVG0tIy8UIjlie7+mRyfDyJGpkudNeK3ccpbWfI"
+        },
+        "auth/cifrado_pii.php": {
+            "bytes": 7882,
+            "sha256": "3e1e6de5cbb82ed781aa067faa8c5f74e158a2f35cba266fac90707f1f46da56",
+            "sri": "sha384-N2I6LfZA282/gAi4T84OEwrXEUaBDd6NjaaMOKzkqNNvBwL4exxmSF449mke7iT6"
+        },
+        "auth/totp.php": {
+            "bytes": 13171,
+            "sha256": "95a386ed73cef3f5e10ba0b60d68fe8aacbcda10173bceb8fa31d78faecab20a",
+            "sri": "sha384-Vn3O4YstxcM1Ir4v6AoD0f1rQR+ZbjhRTX727zhUVdRsNSoEcSx+sPPsPxyf0F1O"
+        },
+        "auth/verificar_mfa.php": {
+            "bytes": 8221,
+            "sha256": "9c1d24e6cf118f2c80aee173b12f2641d78e6c64cf774cd58a762734e0bcb0a3",
+            "sri": "sha384-wNZqNJEIbjp+1HmtV5FqwrTLHaf6otubsP1BR9YIBtgaDJqOGXVcdp6yK91mkUZB"
+        },
+        "auth/conexion.php": {
+            "bytes": 8394,
+            "sha256": "8516b8fdccf0759d320a4a2d4194afc693c6b071c958f7aaf26db06fefaddb4d",
+            "sri": "sha384-bijxiY92+UM+xrCLpO8TdHAU0bH574itH/jO1TNKPJy+zESlmzMgDbATqjdSLFmT"
+        },
+        "auth/mailer.php": {
+            "bytes": 8909,
+            "sha256": "142f12c5a3b43c8fbf36dfa45ec6c734c4f83d8f53fd8405b6931a8a95914680",
+            "sri": "sha384-jcZWqTIiwJGn7DxDf1w0PJhol/BBb66ZaL5HKQdAaAkIFlILxlHdBN8MFVyPrn8r"
+        },
+        "auth/sesion.php": {
+            "bytes": 5813,
+            "sha256": "5d505a9ee31251da2f85a563285313fc5ba5808a6a70865a36f98c2016f0d605",
+            "sri": "sha384-lSqIE5cQYoObKatiF3EGhbsS4b0p2AdiBDgydSjlvt88T6M7dgB3Een+tgPSH0RZ"
+        },
+        "auth/registro.php": {
+            "bytes": 6180,
+            "sha256": "2e9f8f77ab16a3ecb5c64a930b6d5060ac412b9bd8477644d15206fed7f05054",
+            "sri": "sha384-ZrgCXWahy5qE9X75W+QjLob7IOD0EPPZPRwTqDQcAm05ffUYy7UZUQuEyfS3cWKS"
+        },
+        "auth/google_auth.php": {
+            "bytes": 8382,
+            "sha256": "dc341b2bcbf67270efe29b1306e59b4dbc6150e4cfce2a32daaa6cb552ec1c67",
+            "sri": "sha384-UPf60So3HK/dxgsDn1IaKhbCrF5gRrf+8GzS8Van9A9YtDrcMKmOBX0L2xYJKKGo"
+        },
+        "tienda/checkout.php": {
+            "bytes": 13978,
+            "sha256": "d98401d42e0c2bbbd7d7053cb5b8bbe7d611d7ec3f8118cb62f7185d26518b83",
+            "sri": "sha384-ClbX9RHhaZUklRENVn96ravqq7rl78OaH0jgpkUKHtlr2+rMRc3HAXqfqgx05Ncs"
+        },
+        "tienda/nota.php": {
+            "bytes": 15075,
+            "sha256": "28802b247e177c5d5bfe90c106b0e0ceafeec070597a3e6177db0f11b082f67b",
+            "sri": "sha384-+6ouvQYMqBrL3LMJuV5HXuVjSFlO+hJ5e5Qo8+gG3lCx+mhbNJy80XTOcJfzjQ03"
+        },
+        "procesos/api_carrito.php": {
+            "bytes": 19335,
+            "sha256": "cc0f88c508a4678d53fadd50d72fc6fbbf9e012c8ea13d91570bb477f3dc3fe7",
+            "sri": "sha384-bKVSOW5k0l504RsUkY0K5TSDONUWTqlN6qQ/l/hlWehqbWmOCRZR+Zck4Z/D8ieU"
+        },
+        "procesos/webhook_mercadopago.php": {
+            "bytes": 5309,
+            "sha256": "5a37be9aa12427a09936399582907bbf69238138e278a9608f59e68df0091df8",
+            "sri": "sha384-fZXbPvPgTugYHc9nZyXq5zLe8MUj1Zych18iOHSpULAImZQIXBTIoFC9hiuTFuj3"
+        },
+        "procesos/api_dashboard.php": {
+            "bytes": 908,
+            "sha256": "239701cd7c2e91ed250f0604469cc9c613a84aaed32894158d8289a827b4b947",
+            "sri": "sha384-IqMsABDcWNKiyory9P5Obi6IGFwB7QCcF2V5khEna6q3BCngo4K7Gh700tdTot0U"
+        },
+        "procesos/drop_order.php": {
+            "bytes": 5389,
+            "sha256": "f4c8517a9d54b727c6f330f4386dad30a85b560dad4fff4f4382325295828937",
+            "sri": "sha384-D3v89aHoF9CJCX8M0KklAuSjEjBDxJPXHwJXHZYY0UgBzwp+ytIKdcIsbmDUXx8O"
+        },
+        "procesos/exportar_excel.php": {
+            "bytes": 1807,
+            "sha256": "4c41d7fd4186e9cfcf6b5c26dad9e21355701f2b6f574bb1e12730416a8b4cc1",
+            "sri": "sha384-VK3GKmLkKosQHterlxd0F+EinkJDUr86Pyf/C5HhT7EEug1kh6gt7USkdcZvG6Td"
+        },
+        "procesos/exportar_usuarios_excel.php": {
+            "bytes": 6056,
+            "sha256": "5bc1e507e8e445bd5febd3b96dd7cbf033e114586e4ecfb31387f7e6926d9e5c",
+            "sri": "sha384-w2zER6sC1J+MFL3/beAp2OAk42YTzydS6puhstZoEtmLuCbRBfE0AW/PDHpNipak"
+        },
+        "procesos/xlsx_engine.php": {
+            "bytes": 29013,
+            "sha256": "fdf0161e653405b5a9632e8d5ce2cea9f450e0bf4316beed7b0560ed9f40ab33",
+            "sri": "sha384-PHA6m2Fgo4sVq+yCcG6v5kOjx1wkyOAlzkKJIQRPX/e3m3/FVLD7CNWNziS20je3"
+        },
+        "procesos/reporte_csp.php": {
+            "bytes": 2041,
+            "sha256": "31cc8c4da780015b4eebac37d50a7f0eea383af1ca7228aaea43e921edb2855b",
+            "sri": "sha384-p8lktTRfXOXXHYvvGeCb1kwPCW813fQJRizQ4lmyd6tkzfSXI9hWDvDI7Lj/n13v"
+        },
+        "procesos/migrar_pii_cifrado.php": {
+            "bytes": 6726,
+            "sha256": "e540528908a1ad7b11257f83884742cc41f21debad6beb6e813bb07e1a5eaf95",
+            "sri": "sha384-PmOsfR6t6G0OO3lXySYRJmFjsvjV9boHc0j+pgDQ5U7Vw6AwDdK+idQLRjmCHOC5"
+        },
+        "procesos/autocalibracion_seguridad.php": {
+            "bytes": 7584,
+            "sha256": "06eb882804cc5f9acb73a4765139f83f0c2a4ce31f717684e4bc67f2fa611e32",
+            "sri": "sha384-Y8jPWr6zQnnLRXhNFS/q6m0ZATsAl+oeLR7Hg1ae/v6sGkvfLHSjmqPbcKiLJAlk"
+        },
+        "respaldos/ajax_sync.php": {
+            "bytes": 11016,
+            "sha256": "2392ccc3d574281045e7763ce8d69bb96eb6826977fd5d48bce4ef4879c854fc",
+            "sri": "sha384-iDpMc+I3kf1ZdAe7TX7OjxYhYUIds1yD9hKvB5kzNK52xKhj6sKQeFr3gGkDJ+t7"
+        },
+        "respaldos/sync_engine.php": {
+            "bytes": 23591,
+            "sha256": "02bf7ceb0649d440463bc182d237b428435e9810e4bd181d3169d1279d2e958c",
+            "sri": "sha384-xhgWwZmQUdxljJ5gjEeySAjSsvYXwC60IWYQL2LW5BJOHf1UB95Vn9MUKdN3gUHn"
+        },
+        "respaldos/worm_uploader.php": {
+            "bytes": 7400,
+            "sha256": "fdb0b95e6520b6ccccc00f5a29ab80d508aa90e50e9ff2a00d1374d5f3bf2753",
+            "sri": "sha384-+QSmMH7wtouVww0cq3punCxOHC7pN7esSN01MMMCyL4mb5BUgSgv6KCUOjECvQJM"
+        },
+        "js/carrito.js": {
+            "bytes": 12176,
+            "sha256": "a87dc81a3812d5759c26a10bfba96706715bc6a0a36faefb2c860c44d3ac1445",
+            "sri": "sha384-Pp8vKrMDdyp+rcFiu2AHQsqR8S+xSM1e6/fsRK8FepQgFAjTBdwVbOOeL3h5tkR7"
+        },
+        "js/checkout.js": {
+            "bytes": 14762,
+            "sha256": "d458755823649f356c1631ea71e7aa8d33437d6383cd5ae6e112dfaa11035753",
+            "sri": "sha384-Ug6dkNogKAqKKBG9bXDqMfAI5wEc8n3frd5ZeA9q87rbAXY8m97pvMiHqL7PV/VE"
+        },
+        "js/app-header.js": {
+            "bytes": 34262,
+            "sha256": "f58359b7cfd48c752234cbd6c06749adbf13dae3ab1a7723b6676098adacd3c6",
+            "sri": "sha384-98QiM3m8ZtGWf+WJZRyU2XmJcAmx6tg0ntMuacJUwTcTb639tfxdu3kHJYFpSjKf"
+        },
+        "js/respaldos.js": {
+            "bytes": 18501,
+            "sha256": "607ecc1ec1686167e86172f77c72b3b81fb51a095d611d23e328383ecc9ed4d6",
+            "sri": "sha384-C4r4NU8y5uXklaEVszEMDbXdongxpt/ty8J3DwNWnB9k5YSnR67Gj05iKO+L5eN+"
+        },
+        "js/alta-manual.js": {
+            "bytes": 16466,
+            "sha256": "0252bf8e4350a18e996485e11a97377dde8410289041889fc732b035411a179f",
+            "sri": "sha384-SfND9pEn3SJEMG2oCUVoZII0HZ0UD6YwBM0isMERVUgzjjhVTsLDLTOAj8UrwtTu"
+        },
+        "js/importar-excel.js": {
+            "bytes": 5033,
+            "sha256": "24b229ed7fc6ca6b8ce52d23e4b3a009095d065843a8d6f83e7e634b83527882",
+            "sri": "sha384-8z8eZ32IeRyLaMcvtUmlrF5XjNF71wM8YcWiOo5KtafyCJbSUsJoAkmk2wGbOO8H"
+        },
+        "js/promos.js": {
+            "bytes": 10159,
+            "sha256": "2dd7ce5e0aa03d027f06bd6b41511756d7551bdf61632076bb7b851e8951204f",
+            "sri": "sha384-lZEacWuU3gUnSidTiynfrjpej4UAH4OFiQxnYQWVly6nnJeKs2XIZPhz4KvNjyHk"
+        },
+        "js/detector-pantalla.js": {
+            "bytes": 17188,
+            "sha256": "59c043e1909ec3861f053544d4dac8bcda84cbc457e1bd13332db915d6a1eb76",
+            "sri": "sha384-bZD5M3YL4IP2S6p3Mo762OBknl/IGWxagl61o3yyuyQXV7lU00WH4t4n+lkt6+GW"
+        },
+        "js/vendor/lucide.min.js": {
+            "bytes": 358106,
+            "sha256": "5de4fffddc1b41ad1226d5e986fcc552adb8ad9efd1566e71dfdcdb664f9a6c2",
+            "sri": "sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM"
+        },
+        "js/vendor/sortable.min.js": {
+            "bytes": 45092,
+            "sha256": "6d0a831fc19b4bae851797ad3393157e861afb7862459c11226359b27e2c4337",
+            "sri": "sha384-HZZ/fukV+9G8gwTNjN7zQDG0Sp7MsZy5DDN6VfY3Be7V9dvQpEpR2jF2HlyFUUjU"
+        },
+        "js/vendor/chart.umd.min.js": {
+            "bytes": 205615,
+            "sha256": "2812cb8825fdc57469eb2f7bb055e9429244e599920511ee477e828499b632cb",
+            "sri": "sha384-zYPBGXwO4633CABX/5Spf6emCKUJCfoOkhOMYyxMsatqQZPnDblmmOewfjsIVWCM"
+        },
+        "seguridad/inventario_scripts_pci.json": {
+            "bytes": 2100,
+            "sha256": "6e51dfb7539fd53da633b3914d7a56ddb9c778dd4df4f05aee4bc6084211aabe",
+            "sri": "sha384-jKg51/Z+IhJSqYZMOqgwSDlTbkpb/a9hAPD4xwVUjHGSAuEyA9oI9wgZehvGus6u"
+        }
+    }
+}

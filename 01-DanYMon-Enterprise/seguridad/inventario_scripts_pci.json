@@ -1,0 +1,43 @@
+{
+    "estandar": "PCI DSS v4.0.1 Req. 6.4.3 — Inventario de Scripts Autorizados en Página de Pago",
+    "pagina_pago": "tienda/checkout.php",
+    "politica_csp": "script-src 'self' 'nonce-<per-request>' (Zero-CDN, 0 handlers inline)",
+    "scripts_autorizados": [
+        {
+            "ruta": "js/vendor/lucide.min.js",
+            "version": "0.469.0",
+            "origen": "self-hosted",
+            "proposito": "Renderizado local de íconos vectoriales SVG sin CDN externo",
+            "sri_sha384": "sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM",
+            "justificacion_negocio": "Reemplaza CDN externo unpkg/jsdelivr para eliminar riesgo Magecart / Supply Chain."
+        },
+        {
+            "ruta": "js/app-header.js",
+            "version": "3.0.0",
+            "origen": "first-party",
+            "proposito": "Interacción de cabecera global, menú lateral y buscador con protección CSRF",
+            "justificacion_negocio": "Navegación estándar del layout comercial sin scripts de terceros."
+        },
+        {
+            "ruta": "js/carrito.js",
+            "version": "3.0.0",
+            "origen": "first-party",
+            "proposito": "Estado local del carrito y drawer <dialog> nativo sin handlers inline",
+            "justificacion_negocio": "Gestión interactiva de cantidades y sincronización en vivo con checkout."
+        },
+        {
+            "ruta": "js/checkout.js",
+            "version": "3.0.0",
+            "origen": "first-party",
+            "proposito": "Validación de stock/cupones contra servidor y generación de nota digital demo",
+            "justificacion_negocio": "Comunicación autenticada con CSRF y Fetch Metadata hacia procesos/api_carrito.php."
+        },
+        {
+            "ruta": "js/activity-logger.js",
+            "version": "3.0.0",
+            "origen": "first-party",
+            "proposito": "Auditoría silenciosa de clics para usuarios autenticados",
+            "justificacion_negocio": "Trazabilidad operativa sujeta a validación de sesión y rate-limiting."
+        }
+    ]
+}

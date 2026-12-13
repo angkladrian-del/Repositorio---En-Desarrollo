@@ -1,0 +1,558 @@
+/**
+ * css/CSST/styles.css - Estilos Exclusivos para Tablets (CSST)
+ * StockMaster POS — Enterprise Tablet Adaptive Suite (2016–2026)
+ * Rango: 600px–1024px y tablets táctiles en vertical/horizontal (iPad, Galaxy Tab, Xiaomi Pad).
+ */
+@import url('../styles.css');
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    scroll-padding-bottom: calc(75px + var(--sab, 0px));
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    touch-action: pan-x pan-y;
+}
+
+/* 1. Ocultamiento estricto del Sidebar lateral y su botón toggle en tablets */
+aside,
+.sidebar-fija,
+.btn-toggle,
+#btn-menubarra,
+.icon-menu,
+.sidebar-overlay {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    pointer-events: none !important;
+}
+
+/* 2. Contenedor principal sin barra lateral y despeje para barra inferior táctil */
+.layout-inferior {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    flex: 1;
+}
+
+.area-trabajo {
+    width: 100% !important;
+    flex: 1;
+    min-width: 0;
+    overflow-y: visible !important;
+    overflow-x: hidden !important;
+    min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px 20px calc(112px + var(--sab, 0px)) 20px !important;
+    padding: 16px clamp(16px, 2.5vw, 32px) calc(112px + var(--sab, 0px)) clamp(16px, 2.5vw, 32px) !important;
+    box-sizing: border-box !important;
+}
+
+.contenedor-productos-scroll {
+    overflow: visible !important;
+    padding-bottom: 24px !important;
+}
+
+/* 3. Cabecera Global Adaptada para Tablets */
+.cabecera-global {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    min-height: 60px !important;
+    height: auto !important;
+    padding: 6px 18px !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.cabecera-global .logo-container {
+    flex-shrink: 0 !important;
+}
+
+.cabecera-global .logo-container h1 {
+    font-size: 20px !important;
+    font-size: clamp(17px, 2.4vw, 22px) !important;
+    white-space: nowrap !important;
+}
+
+.cabecera-global .header-search {
+    order: 0 !important;
+    flex: 1 1 260px !important;
+    flex: 1 1 clamp(220px, 32vw, 420px) !important;
+    max-width: 440px !important;
+    min-width: 160px !important;
+    width: auto !important;
+    margin: 0 8px !important;
+}
+
+.cabecera-global .header-search input[type="search"] {
+    width: 100% !important;
+    height: 38px !important;
+    font-size: 14px !important;
+    padding: 6px 32px 6px 36px !important;
+    border-radius: 18px !important;
+}
+
+.cabecera-global .info-derecha,
+.cabecera-global .acciones-derecha {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    gap: 8px !important;
+}
+
+.cabecera-global .btn-primario,
+.cabecera-global .btn-secundario {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+}
+
+.user-info-text,
+.user-name,
+.user-role-badge {
+    display: none !important;
+}
+
+/* Tablet vertical o estrecha (<= 860px): cabecera limpia en 2 filas para evitar botones apretados */
+@media (max-width: 860px) {
+    .cabecera-global {
+        flex-wrap: wrap !important;
+        padding: 8px 14px !important;
+        row-gap: 8px !important;
+        column-gap: 10px !important;
+    }
+
+    .cabecera-global .logo-container {
+        order: 1 !important;
+    }
+
+    .cabecera-global .info-derecha,
+    .cabecera-global .acciones-derecha {
+        order: 2 !important;
+        margin-left: auto !important;
+        gap: 6px !important;
+    }
+
+    .cabecera-global .header-search {
+        order: 3 !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+}
+
+/* 4. Hero Vitrina proporcional para Tablet */
+.hero-vitrina {
+    padding: 26px 24px !important;
+    margin: 14px 18px 20px !important;
+    border-radius: 16px !important;
+}
+
+.hero-title {
+    font-size: 26px !important;
+    font-size: clamp(22px, 3.2vw, 32px) !important;
+}
+
+.hero-cta-group {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+
+/* 5. Barra de Navegación Inferior Táctil (StockMaster SaaS Blue) */
+.app-bottom-nav {
+    display: flex !important;
+    visibility: visible !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 66px !important;
+    min-height: calc(66px + var(--sab, 0px)) !important;
+    background: var(--fondo-sidebar, rgba(255, 255, 255, 0.96)) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid var(--color-borde, #e2e8f0) !important;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.12) !important;
+    z-index: 2000 !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    padding: 6px 16px 8px 16px !important;
+    padding-bottom: max(8px, var(--sab, 0px)) !important;
+    gap: 8px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .app-bottom-nav {
+        background: rgba(15, 23, 42, 0.96) !important;
+        border-top: 1px solid rgba(59, 130, 246, 0.25) !important;
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45) !important;
+    }
+}
+
+.bottom-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    color: var(--color-texto-suave, #64748b) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    gap: 4px !important;
+    flex: 1 !important;
+    max-width: 140px !important;
+    min-height: 48px !important;
+    padding: 6px 4px !important;
+    border-radius: 12px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.bottom-nav-item svg,
+.bottom-nav-item i {
+    width: 22px !important;
+    height: 22px !important;
+    stroke-width: 2 !important;
+}
+
+.bottom-nav-item:hover {
+    background: var(--fondo-hover, rgba(37, 99, 235, 0.08)) !important;
+    color: var(--color-texto, #0f172a) !important;
+}
+
+.bottom-nav-item.activo {
+    color: var(--accent, #2563eb) !important;
+    background: rgba(37, 99, 235, 0.12) !important;
+    font-weight: 700 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .bottom-nav-item {
+        color: #94a3b8 !important;
+    }
+    .bottom-nav-item:hover {
+        background: rgba(59, 130, 246, 0.12) !important;
+        color: #f8fafc !important;
+    }
+    .bottom-nav-item.activo {
+        color: #60a5fa !important;
+        background: rgba(59, 130, 246, 0.18) !important;
+    }
+}
+
+/* 6. Cuadrículas fluidas de productos y promociones */
+.products:not(.vista-lista),
+.grid-productos,
+#contenedor-mas-vendidos,
+.grid-mas-vendidos,
+#contenedor-cuadernos,
+#contenedor-colores,
+#contenedor-cartulinas,
+#contenedor-helados,
+#contenedor-plu_fue,
+#contenedor-plumas,
+#contenedor-juguetes,
+#contenedor-papeleria,
+#contenedor-productos {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)) !important;
+    gap: 14px !important;
+    gap: clamp(12px, 1.8vw, 18px) !important;
+}
+
+/* Promociones simétricas: 2 cols en tablet vertical (< 960px), 4 cols en horizontal (>= 960px) */
+[id="grid-promociones"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    gap: clamp(12px, 1.8vw, 18px) !important;
+}
+
+@media (min-width: 960px) {
+    [id="grid-promociones"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
+
+.products:not(.vista-lista) .card,
+.products:not(.vista-lista) .card-deslizante,
+.card,
+.card-deslizante,
+.card-categoria {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+
+.products:not(.vista-lista) .img-placeholder,
+.products:not(.vista-lista) .img-container,
+.img-placeholder,
+.img-container {
+    height: 145px !important;
+    height: clamp(130px, 16vw, 165px) !important;
+    aspect-ratio: 1 / 1;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    border-radius: 10px !important;
+}
+
+.card-info h3 {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+}
+
+.card-info p {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+.btn-ver-oferta {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* 7. Widgets flotantes elevados sobre la barra inferior táctil */
+.whatsapp-widget,
+.facebook-widget,
+.mapa-widget {
+    bottom: calc(80px + var(--sab, 0px)) !important;
+    z-index: 1900 !important;
+}
+
+/* 8. Pie de página */
+.pie-pagina {
+    margin-bottom: 14px !important;
+    padding: 14px !important;
+}
+
+/* 9. Popover / Lanzador Táctil de Administración (Tablet — SaaS Blue) */
+.admin-launcher-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 2500 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.22s ease, visibility 0.22s ease !important;
+}
+
+.admin-launcher-backdrop.is-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.admin-launcher-sheet {
+    display: block !important;
+    position: fixed !important;
+    bottom: calc(82px + var(--sab, 0px)) !important;
+    right: 20px !important;
+    width: 440px !important;
+    max-width: calc(100vw - 40px) !important;
+    background: var(--fondo-tarjeta, #ffffff) !important;
+    border: 1px solid var(--color-borde, #cbd5e1) !important;
+    border-radius: 18px !important;
+    padding: 18px !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25) !important;
+    z-index: 2600 !important;
+    transform: translateY(18px) scale(0.96) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .admin-launcher-sheet {
+        background: #0f172a !important;
+        border: 1px solid rgba(59, 130, 246, 0.3) !important;
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6) !important;
+    }
+}
+
+.admin-launcher-sheet.is-visible {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.admin-launcher-handle {
+    display: none !important;
+}
+
+.admin-launcher-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--color-borde, #e2e8f0) !important;
+}
+
+.admin-launcher-title-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.admin-launcher-shield-badge {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    background: rgba(37, 99, 235, 0.14) !important;
+    border: 1px solid rgba(37, 99, 235, 0.3) !important;
+    color: var(--accent, #2563eb) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.admin-launcher-title {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: var(--color-texto, #0f172a) !important;
+}
+
+.admin-launcher-subtitle {
+    margin: 2px 0 0 0 !important;
+    font-size: 11.5px !important;
+    color: var(--color-texto-suave, #64748b) !important;
+}
+
+.admin-launcher-close {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    background: var(--fondo-hover, #f1f5f9) !important;
+    border: 1px solid var(--color-borde, #cbd5e1) !important;
+    color: var(--color-texto, #0f172a) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+}
+
+.admin-launcher-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.admin-launcher-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    background: var(--fondo-principal, #f8fafc) !important;
+    border: 1px solid var(--color-borde, #e2e8f0) !important;
+    text-decoration: none !important;
+    color: var(--color-texto, #0f172a) !important;
+    min-height: 58px !important;
+    transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.admin-launcher-item:hover,
+.admin-launcher-item.activo {
+    background: rgba(37, 99, 235, 0.1) !important;
+    border-color: var(--accent, #2563eb) !important;
+    transform: translateY(-1px) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .admin-launcher-item {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        color: #f8fafc !important;
+    }
+    .admin-launcher-item:hover,
+    .admin-launcher-item.activo {
+        background: rgba(59, 130, 246, 0.16) !important;
+        border-color: #3b82f6 !important;
+    }
+}
+
+.admin-launcher-icon-circle {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.admin-launcher-icon-circle svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.icon-dashboard { background: rgba(37, 99, 235, 0.15) !important; color: #2563eb !important; }
+.icon-almacen   { background: rgba(16, 185, 129, 0.15) !important; color: #10b981 !important; }
+.icon-config    { background: rgba(139, 92, 246, 0.15) !important; color: #8b5cf6 !important; }
+.icon-respaldos { background: rgba(14, 165, 233, 0.15) !important; color: #0ea5e9 !important; }
+
+.admin-launcher-item-info {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+}
+
+.admin-launcher-item-name {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+.admin-launcher-item-desc {
+    font-size: 11px !important;
+    color: var(--color-texto-suave, #64748b) !important;
+    margin-top: 2px !important;
+}

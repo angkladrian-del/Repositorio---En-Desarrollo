@@ -1,0 +1,168 @@
+/**
+ * css/auth-recovery.css - Estilos modulares para Recuperación y Restablecimiento de Contraseñas
+ * StockMaster POS
+ */
+
+/* Wrappers de autenticación */
+.recuperar-wrapper,
+.restablecer-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: var(--fondo-principal);
+}
+
+/* Tarjeta contenedora de formulario */
+.recuperar-card,
+.restablecer-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-borde);
+    text-align: center;
+}
+
+.recuperar-card .form-logo img,
+.restablecer-card .form-logo img {
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.recuperar-card h2,
+.restablecer-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-texto);
+    margin-bottom: 8px;
+}
+
+.recuperar-card p.subtitulo,
+.restablecer-card p.subtitulo {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Cajas de notificación / alertas */
+.alerta-box {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.alerta-box.exito {
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #065f46;
+}
+
+.alerta-box.error {
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #991b1b;
+}
+
+.alerta-box.info {
+    background-color: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #1e40af;
+}
+
+/* Caja de opción para ingresar código */
+.codigo-opcion-box {
+    background-color: var(--fondo-principal);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.codigo-opcion-box p {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+    margin: 0 0 10px 0;
+}
+
+.btn-ingresar-codigo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: var(--color-texto-boton);
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.btn-ingresar-codigo:hover {
+    opacity: 0.9;
+}
+
+/* Botón alternar visibilidad de contraseña */
+.password-toggle-wrapper {
+    position: relative;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-texto-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.password-toggle-btn:hover {
+    color: var(--color-texto);
+}
+
+/* Input especial de código de seguridad */
+.codigo-input {
+    letter-spacing: 6px;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    text-align: center;
+    font-family: monospace;
+}
+
+/* Enlace para volver atrás */
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: color 0.2s ease;
+}
+
+.btn-volver:hover {
+    color: var(--color-texto);
+}

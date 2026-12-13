@@ -1,108 +1,122 @@
 <?php
 /**
  * 01-DanYMon-Enterprise/src-samples/auth/conexion_failover_sample.php
- * Muestra Arquitectónica: Motor de Conexión Resiliente con Conmutación por Error (Auto-Failover)
+ * Muestra Arquitectónica: Motor de Conexión Resiliente Cloud TLS <-> Local (PHP 8.3)
  *
  * Características:
- * - Detección automática de variables de entorno (.env / variables de contenedor)
- * - Priorización inteligente: Intenta Nube (Cluster Aiven Cloud) con SSL
- * - Conmutación transparente (Failover): Si la nube no responde en < 4s, conmuta a réplica local
- * - Manejo controlado de excepciones para evitar caídas fatales de la aplicación
+ * - Resolución centralizada de entorno (.env en local, variables seguras en contenedor)
+ * - Verificación estricta de certificados CA TLS en producción (CWE-295 Fail-Closed)
+ * - Conmutación transparente (Auto-Failover) entre TiDB Cloud / Cloud MySQL y réplica local
+ * - Timeout de consulta acotado (MAX_EXECUTION_TIME) para prevenir agotamiento de recursos
  */
 
-namespace DanYMon\Architecture\Database;
+declare(strict_types=1);
 
-class DatabaseConnector {
+namespace StockMaster\Architecture\Database;
 
-    private static $conexion = null;
-    private static $ambiente = 'desconocido';
+class DatabaseConnector
+{
+    private static ?\mysqli $conexion = null;
+    private static string $ambiente = 'desconocido';
 
-    /**
-     * Establece conexión resiliente con soporte de Failover Nube <-> Local
-     */
-    public static function conectar(bool $preferirNube = true): array {
+    public static function conectar(bool $preferirNube = true): array
+    {
         if (self::$conexion !== null) {
             return [true, self::$conexion, self::$ambiente];
         }
 
         if ($preferirNube) {
-            // 1. Intento primario: Base de datos gestionada en la nube (Aiven MySQL)
             $resNube = self::conectarNube();
             if ($resNube['success']) {
                 self::$conexion = $resNube['cx'];
-                self::$ambiente = 'aiven_cloud';
-                return [true, self::$conexion, 'aiven_cloud'];
+                self::$ambiente = 'cloud_tls';
+                return [true, self::$conexion, self::$ambiente];
             }
 
-            // 2. Conmutación por error: Fallback a instancia local (XAMPP / On-Premise)
             $resLocal = self::conectarLocal();
             if ($resLocal['success']) {
                 self::$conexion = $resLocal['cx'];
                 self::$ambiente = 'local_fallback';
-                return [true, self::$conexion, 'local_fallback'];
+                return [true, self::$conexion, self::$ambiente];
             }
 
             return [false, null, "Fallo en ambos entornos: {$resNube['error']} | {$resLocal['error']}"];
         }
 
-        // Si la prioridad es local (ej. desarrollo offline)
         $resLocal = self::conectarLocal();
         if ($resLocal['success']) {
             self::$conexion = $resLocal['cx'];
             self::$ambiente = 'local';
-            return [true, self::$conexion, 'local'];
+            return [true, self::$conexion, self::$ambiente];
         }
 
         $resNube = self::conectarNube();
         if ($resNube['success']) {
             self::$conexion = $resNube['cx'];
-            self::$ambiente = 'nube_fallback';
-            return [true, self::$conexion, 'nube_fallback'];
+            self::$ambiente = 'cloud_fallback';
+            return [true, self::$conexion, self::$ambiente];
         }
 
-        return [false, null, 'No fue posible establecer conexión a bases de datos.'];
+        return [false, null, 'No fue posible establecer conexión con las bases de datos.'];
     }
 
-    private static function conectarNube(): array {
-        $host = getenv('AIVEN_HOST') ?: 'cloud-cluster.aivencloud.com';
-        $port = intval(getenv('AIVEN_PORT') ?: 15620);
-        $user = getenv('AIVEN_USER') ?: 'app_admin';
-        $pass = getenv('AIVEN_PASSWORD') ?: '';
-        $db   = getenv('AIVEN_DB') ?: 'DanYMonOn';
+    private static function conectarNube(): array
+    {
+        $host = trim((string)(getenv('CLOUD_DB_HOST') ?: getenv('TIDB_HOST') ?: ''));
+        $port = intval(getenv('CLOUD_DB_PORT') ?: getenv('TIDB_PORT') ?: 4000);
+        $user = trim((string)(getenv('CLOUD_DB_USER') ?: getenv('TIDB_USER') ?: ''));
+        $pass = (string)(getenv('CLOUD_DB_PASSWORD') ?: getenv('TIDB_PASSWORD') ?: '');
+        $db   = trim((string)(getenv('CLOUD_DB_NAME') ?: getenv('TIDB_DB') ?: 'stockmaster_db'));
 
-        $cx = mysqli_init();
-        if (!$cx) return ['success' => false, 'error' => 'Error al inicializar MySQLi'];
-
-        $cx->options(MYSQLI_OPT_CONNECT_TIMEOUT, 4); // Timeout ágil de 4 segundos
-
-        // Configuración de cifrado TLS/SSL
-        $caPath = __DIR__ . '/ca.pem';
-        if (file_exists($caPath)) {
-            $cx->ssl_set(null, null, $caPath, null, null);
+        if ($host === '' || $user === '') {
+            return ['success' => false, 'error' => 'Credenciales Cloud no configuradas'];
         }
+
+        $caCandidates = array_values(array_filter([
+            getenv('MYSQL_ATTR_SSL_CA') ?: '',
+            '/etc/ssl/certs/ca-certificates.crt',
+            '/etc/pki/tls/certs/ca-bundle.crt',
+            __DIR__ . '/ca.pem',
+        ], static fn(string $p): bool => $p !== '' && is_file($p)));
+
+        $esProd = strtolower((string)(getenv('APP_ENV') ?: 'local')) === 'production';
+        if ($esProd && empty($caCandidates)) {
+            return ['success' => false, 'error' => 'Certificado CA TLS requerido en producción (Fail-Closed)'];
+        }
+
+        $cx = @mysqli_init();
+        if (!$cx) {
+            return ['success' => false, 'error' => 'Error al inicializar MySQLi'];
+        }
+
+        $cx->options(MYSQLI_OPT_CONNECT_TIMEOUT, 4);
+        $caPath = $caCandidates[0] ?? null;
+        $cx->options(MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, $caPath !== null);
+        $cx->ssl_set(null, null, $caPath, null, null);
 
         $ok = @$cx->real_connect($host, $user, $pass, $db, $port, null, MYSQLI_CLIENT_SSL);
         if ($ok && !$cx->connect_errno) {
             $cx->set_charset('utf8mb4');
+            @$cx->query("SET SESSION MAX_EXECUTION_TIME = 5000");
             return ['success' => true, 'cx' => $cx];
         }
 
-        return ['success' => false, 'error' => $cx->connect_error ?: 'Timeout o rechazo de conexión en la nube'];
+        return ['success' => false, 'error' => $cx->connect_error ?: 'Timeout en conexión Cloud TLS'];
     }
 
-    private static function conectarLocal(): array {
-        $user = getenv('LOCAL_DB_USER') ?: 'root';
-        $pass = getenv('LOCAL_DB_PASSWORD') ?: '';
-        $db   = getenv('LOCAL_DB_NAME') ?: 'danymon';
+    private static function conectarLocal(): array
+    {
+        $user = trim((string)(getenv('LOCAL_DB_USER') ?: 'root'));
+        $pass = (string)(getenv('LOCAL_DB_PASSWORD') ?: '');
+        $db   = trim((string)(getenv('LOCAL_DB_NAME') ?: 'stockmaster_db'));
+        $port = intval(getenv('LOCAL_DB_PORT') ?: 3306);
 
-        $opciones = [
-            ['host' => '127.0.0.1', 'port' => 3306],
-            ['host' => 'localhost', 'port' => 3306]
-        ];
-
-        foreach ($opciones as $opt) {
-            $cx = @new \mysqli($opt['host'], $user, $pass, $db, $opt['port']);
-            if ($cx && !$cx->connect_error) {
+        // Priorizar 127.0.0.1 para evitar latencia de resolución IPv6 (::1) en Windows
+        foreach (['127.0.0.1', 'localhost'] as $host) {
+            $cx = @mysqli_init();
+            if (!$cx) continue;
+            $cx->options(MYSQLI_OPT_CONNECT_TIMEOUT, 2);
+            if (@$cx->real_connect($host, $user, $pass, $db, $port) && !$cx->connect_errno) {
                 $cx->set_charset('utf8mb4');
                 return ['success' => true, 'cx' => $cx];
             }

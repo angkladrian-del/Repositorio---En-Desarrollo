@@ -1,0 +1,165 @@
+/**
+ * css/profile.css - Estilos modulares para la página de Perfil de Usuario
+ * StockMaster POS
+ */
+
+/* Filas informativas de perfil */
+.perfil-fila {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.perfil-fila:last-child {
+    border-bottom: none;
+}
+
+.perfil-fila-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--fondo-principal);
+    border: 1px solid var(--color-borde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.perfil-fila-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.perfil-fila-label {
+    font-size: 11px;
+    color: var(--color-texto-suave);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.perfil-fila-valor {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-texto);
+}
+
+.perfil-fila-vacio {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+    font-style: italic;
+}
+
+/* Zona de peligro (Desactivar/Eliminar cuenta) */
+.zona-peligro {
+    margin-top: 6px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.04);
+}
+
+.zona-peligro h4 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.zona-peligro p {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+    margin: 0 0 14px 0;
+    line-height: 1.55;
+}
+
+.btn-danger-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid rgba(239, 68, 68, 0.45);
+    background: transparent;
+    color: #ef4444;
+    transition: background .2s, border-color .2s;
+}
+
+.btn-danger-outline:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+/* Modal de confirmación para acciones críticas */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.activo {
+    display: flex;
+}
+
+.modal-caja {
+    background: var(--fondo-tarjeta);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 14px;
+    padding: 28px;
+    max-width: 430px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    animation: fadeUp .22s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-caja h3 {
+    margin: 0 0 8px 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-caja p {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+    margin: 0 0 20px;
+    line-height: 1.6;
+}
+
+.modal-botones {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}

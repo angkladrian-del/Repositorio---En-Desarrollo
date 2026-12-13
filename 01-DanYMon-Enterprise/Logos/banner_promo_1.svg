@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="promoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="60%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="240" rx="16" fill="url(#promoGrad1)" />
+
+  <!-- Background decorative geometric circles -->
+  <circle cx="750" cy="40" r="140" fill="#FFFFFF" opacity="0.08" />
+  <circle cx="680" cy="200" r="90" fill="#FFFFFF" opacity="0.05" />
+
+  <!-- Badge -->
+  <rect x="50" y="35" width="130" height="32" rx="16" fill="url(#badgeGrad)" />
+  <text x="115" y="56" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">
+    ★ OFERTA ESPECIAL
+  </text>
+
+  <!-- Title -->
+  <text x="50" y="115" font-family="system-ui, sans-serif" font-weight="900" font-size="36" fill="#FFFFFF">
+    Descuentos de Temporada
+  </text>
+  <text x="50" y="150" font-family="system-ui, sans-serif" font-weight="500" font-size="18" fill="#E0E7FF">
+    Hasta un 30% de ahorro en productos seleccionados de catálogo.
+  </text>
+
+  <!-- CTA Box -->
+  <rect x="50" y="175" width="160" height="40" rx="8" fill="#FFFFFF" />
+  <text x="130" y="200" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#1E40AF" text-anchor="middle">
+    Explorar Catálogo →
+  </text>
+</svg>

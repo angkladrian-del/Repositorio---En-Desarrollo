@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente para los detalles en oro -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="30%" stop-color="#FFF2CD" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="80%" stop-color="#AA8222" />
+      <stop offset="100%" stop-color="#553F00" />
+    </linearGradient>
+    
+    <!-- Gradiente para el cuerpo de la pluma (negro brillante) -->
+    <linearGradient id="blackBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111111" />
+      <stop offset="30%" stop-color="#444444" />
+      <stop offset="50%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    
+    <!-- Filtro para la sombra proyectada -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="10" dy="10" stdDeviation="5" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Grupo principal de la pluma rotado en un ángulo de 45 grados -->
+  <g transform="translate(200, 200) rotate(45) translate(-200, -200)" filter="url(#shadow)">
+    
+    <!-- Barril (cuerpo principal) -->
+    <path d="M 180 60 Q 180 45 200 45 Q 220 45 220 60 L 220 200 L 180 200 Z" fill="url(#blackBody)" />
+    
+    <!-- Anillo dorado principal -->
+    <rect x="178" y="200" width="44" height="12" rx="2" fill="url(#gold)" />
+    
+    <!-- Sección de agarre (grip) -->
+    <path d="M 180 212 L 220 212 L 214 260 L 186 260 Z" fill="url(#blackBody)" />
+    
+    <!-- Anillo dorado pequeño inferior -->
+    <rect x="184" y="260" width="32" height="6" rx="1" fill="url(#gold)" />
+    
+    <!-- Plumín (Nib) -->
+    <path d="M 186 266 L 214 266 Q 212 290 200 330 Q 188 290 186 266 Z" fill="url(#gold)" />
+    
+    <!-- Detalles del plumín -->
+    <!-- Hendidura (Slit) -->
+    <line x1="200" y1="295" x2="200" y2="330" stroke="#222" stroke-width="1.5" />
+    <!-- Agujero de respiración (Breather hole) -->
+    <circle cx="200" cy="293" r="3.5" fill="#222" />
+    
+    <!-- Grabados decorativos en el plumín -->
+    <path d="M 191 280 Q 200 290 209 280" fill="none" stroke="#AA8222" stroke-width="1" />
+    <path d="M 193 273 Q 200 283 207 273" fill="none" stroke="#AA8222" stroke-width="1" />
+    
+    <!-- Brillo sutil (Highlight) superior para dar volumen -->
+    <path d="M 195 50 L 195 258" stroke="#ffffff" stroke-width="3" opacity="0.15" stroke-linecap="round"/>
+  </g>
+</svg>

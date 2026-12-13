@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente para simular la textura cilíndrica/cónica de la madera -->
+    <linearGradient id="coneGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Gradiente de fondo 
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f2f5"/>
+    </linearGradient>-->
+
+    <!-- Sombra para separar la fila delantera de la trasera -->
+    <filter id="shadow" x="-5%" y="-5%" width="120%" height="120%">
+      <feDropShadow dx="-1" dy="3" stdDeviation="4" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Plantilla reutilizable del lápiz (Utiliza 'currentColor' para teñir cada uno) -->
+    <g id="pencil">
+      <!-- Base de madera -->
+      <polygon points="0,100 20,0 40,100" fill="#f3d5b5" />
+      
+      <!-- Cuerpo de color (con borde superior festoneado / curvo) -->
+      <path d="M 0 100 Q 6.6 115 13.3 100 Q 20 115 26.6 100 Q 33.3 115 40 100 L 40 510 L 0 510 Z" fill="currentColor" />
+      
+      <!-- Punta de color -->
+      <path d="M 12 40 Q 20 45 28 40 L 20 0 Z" fill="currentColor" />
+      
+      <!-- Sombra volumétrica de la madera y la punta -->
+      <polygon points="0,100 20,0 40,100" fill="url(#coneGrad)" />
+      
+      <!-- Sombra de la cara izquierda (hexágono) -->
+      <path d="M 0 100 Q 6.6 115 13.3 100 L 13.3 510 L 0 510 Z" fill="#000000" opacity="0.2" />
+      
+      <!-- Brillo de la cara derecha (hexágono) -->
+      <path d="M 26.6 100 Q 33.3 115 40 100 L 40 510 L 26.6 510 Z" fill="#ffffff" opacity="0.25" />
+    </g>
+  </defs>
+
+  <!-- Fondo general -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" />
+
+  <!-- FILA TRASERA (Tonos más oscuros y desaturados) -->
+  <g transform="translate(0, 15)">
+    <use href="#pencil" x="30" y="0" style="color: #4a4a4a" />
+    <use href="#pencil" x="70" y="0" style="color: #3b2f2f" />
+    <use href="#pencil" x="110" y="0" style="color: #5c3a21" />
+    <use href="#pencil" x="150" y="0" style="color: #b5651d" />
+    <use href="#pencil" x="190" y="0" style="color: #d2b48c" />
+    <use href="#pencil" x="230" y="0" style="color: #cda434" />
+    <use href="#pencil" x="270" y="0" style="color: #8b0000" />
+    <use href="#pencil" x="310" y="0" style="color: #c71585" />
+    <use href="#pencil" x="350" y="0" style="color: #9f2b68" />
+    <use href="#pencil" x="390" y="0" style="color: #8e4585" />
+    <use href="#pencil" x="430" y="0" style="color: #4b0082" />
+    <use href="#pencil" x="470" y="0" style="color: #191970" />
+    <use href="#pencil" x="510" y="0" style="color: #00008b" />
+    <use href="#pencil" x="550" y="0" style="color: #006994" />
+    <use href="#pencil" x="590" y="0" style="color: #008080" />
+    <use href="#pencil" x="630" y="0" style="color: #228b22" />
+    <use href="#pencil" x="670" y="0" style="color: #355e3b" />
+    <use href="#pencil" x="710" y="0" style="color: #556b2f" />
+  </g>
+
+  <!-- FILA DELANTERA (Tonos brillantes, con sombra paralela) -->
+  <g transform="translate(0, 50)" filter="url(#shadow)">
+    <use href="#pencil" x="10" y="0" style="color: #f8f9fa" />
+    <use href="#pencil" x="50" y="0" style="color: #ced4da" />
+    <use href="#pencil" x="90" y="0" style="color: #e5b73b" />
+    <use href="#pencil" x="130" y="0" style="color: #ffea00" />
+    <use href="#pencil" x="170" y="0" style="color: #aacc00" />
+    <use href="#pencil" x="210" y="0" style="color: #ffb38a" />
+    <use href="#pencil" x="250" y="0" style="color: #ff7f00" />
+    <use href="#pencil" x="290" y="0" style="color: #e63946" />
+    <use href="#pencil" x="330" y="0" style="color: #ff4d6d" />
+    <use href="#pencil" x="370" y="0" style="color: #ff006e" />
+    <use href="#pencil" x="410" y="0" style="color: #c8b6ff" />
+    <use href="#pencil" x="450" y="0" style="color: #8338ec" />
+    <use href="#pencil" x="490" y="0" style="color: #3a0ca3" />
+    <use href="#pencil" x="530" y="0" style="color: #4361ee" />
+    <use href="#pencil" x="570" y="0" style="color: #4cc9f0" />
+    <use href="#pencil" x="610" y="0" style="color: #00b4d8" />
+    <use href="#pencil" x="650" y="0" style="color: #70e000" />
+    <use href="#pencil" x="690" y="0" style="color: #38b000" />
+  </g>
+</svg>

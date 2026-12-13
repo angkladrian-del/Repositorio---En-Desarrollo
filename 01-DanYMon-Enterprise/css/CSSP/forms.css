@@ -1,0 +1,30 @@
+/**
+ * css/CSSP/forms.css - Formularios para Escritorio / PC (CSSP)
+ * StockMaster POS — Enterprise Desktop Forms Profile
+ */
+@import url('../forms.css');
+
+.body-acceso {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.slider-container {
+    width: 900px !important;
+    min-width: 900px !important;
+    min-height: 740px !important;
+}
+
+.btn-regreso-container {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    z-index: 1000;
+}
+
+.auth-mobile-switcher {
+    display: none !important;
+}
